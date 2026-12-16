@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>谁定义了真相？——从《喜鹊谋杀案》看新闻叙事与事实核查</title>
+<meta name="description" content="新闻传播专业课程展示：从《喜鹊谋杀案》的悬疑叙事出发，讨论拟态环境、议程设置、框架理论、事实核查与媒介伦理。" />
+<style>
+  :root{
+    --crimson:#A3202A; --crimson-light:#C4474F; --deep:#14231F; --ink-green:#1F3B35;
+    --paper:#EFE7D5; --card:#E4D7BC; --cream:#F2E9D6; --line:#C9BDA4;
+    --ink:#1C2422; --body:#3E4A45; --muted:#6C716A; --pale:#D9C9A6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{background:#0D1715;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;}
+  #stage{position:fixed;inset:0;--scale:1;}
+  .slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;
+    transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;
+    opacity:0;visibility:hidden;transition:opacity .35s ease;background:var(--paper);}
+  .slide.active{opacity:1;visibility:visible;}
+  .slide.paper{padding:60px;}
+  .slide.dark{background:var(--deep);}
+  .slide.red{background:var(--crimson);}
+  .inner{position:absolute;left:60px;top:60px;width:1160px;height:600px;}
+  .pos{position:absolute;}
+  .serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+  .kicker{font-size:15px;font-weight:700;color:var(--crimson);letter-spacing:3px;line-height:1.4;}
+  .kicker-light{font-size:15px;font-weight:700;color:#F0D8C4;letter-spacing:4px;line-height:1.4;}
+  .kicker-dark{font-size:15px;font-weight:700;color:var(--crimson-light);letter-spacing:4px;line-height:1.4;}
+  .h1{font-size:36px;font-weight:700;color:var(--ink);line-height:1.25;margin-top:10px;}
+  .h1-hero{font-size:82px;font-weight:700;color:var(--cream);line-height:1.16;}
+  .h1-red{font-size:44px;font-weight:700;color:var(--cream);line-height:1.25;margin-top:12px;}
+  .h2{font-size:24px;font-weight:700;color:var(--ink);line-height:1.3;}
+  .body{font-size:18px;color:var(--body);line-height:1.6;}
+  .body-sm{font-size:15px;color:var(--muted);line-height:1.5;}
+  .bar{position:absolute;left:0;width:1160px;height:56px;padding-left:24px;display:flex;align-items:center;
+    font-size:18px;font-weight:700;letter-spacing:.5px;}
+  .bar.red{background:var(--crimson);color:var(--cream);}
+  .bar.green{background:var(--ink-green);color:var(--cream);}
+  .card{background:var(--card);border:1px solid var(--line);padding:28px;}
+  .card-tight{background:var(--card);border:1px solid var(--line);padding:20px;}
+  .num{font-size:68px;font-weight:700;line-height:1.1;}
+  .num.red{color:var(--crimson);}
+  .num.green{color:var(--ink-green);}
+  .num.big{font-size:88px;}
+  .foot{position:absolute;top:670px;font-size:14px;color:var(--muted);}
+  .rule{position:absolute;left:0;width:1160px;height:1px;background:var(--crimson);}
+  .ui{position:fixed;right:22px;bottom:18px;z-index:20;display:flex;align-items:center;gap:12px;
+    color:#D9C9A6;font-size:13px;letter-spacing:1px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;}
+  .ui button{width:36px;height:36px;border:1px solid rgba(242,233,214,.35);border-radius:50%;
+    background:rgba(20,35,31,.7);color:var(--cream);font-size:20px;line-height:1;cursor:pointer;transition:.2s;}
+  .ui button:hover{background:var(--crimson);border-color:var(--crimson);}
+  .ui .count{min-width:68px;text-align:center;font-variant-numeric:tabular-nums;}
+  .ui .hint{opacity:.55;margin-right:6px;}
+  @media (max-width:640px){ .ui .hint{display:none;} }
+  @media print{
+    @page{size:1280px 720px;margin:0;}
+    html,body{height:auto;background:#fff;overflow:visible;}
+    #stage{position:static;display:block;}
+    .slide{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;
+      page-break-after:always;break-after:page;}
+    .ui{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 01 封面 -->
+  <section class="slide dark active">
+    <div class="pos" style="left:650px;top:70px;width:560px;height:560px;">
+      <svg width="560" height="560" viewBox="0 0 560 560" aria-label="喜鹊与打字机剪纸剪影">
+        <circle cx="370" cy="205" r="155" fill="#A3202A"/>
+        <circle cx="370" cy="205" r="118" fill="#8E1B24" opacity="0.55"/>
+        <path d="M20 455 Q170 405 310 440 Q440 470 545 410" fill="none" stroke="#0A1210" stroke-width="16"/>
+        <path d="M285 270 Q200 285 112 350 Q205 318 292 310 Z" fill="#0A1210"/>
+        <path d="M300 245 Q365 222 405 262 Q432 296 390 330 Q332 352 297 308 Q281 272 300 245 Z" fill="#0A1210"/>
+        <path d="M330 280 Q372 278 394 300 Q384 332 348 330 Q321 313 330 280 Z" fill="#EFE7D5"/>
+        <circle cx="422" cy="232" r="39" fill="#0A1210"/>
+        <path d="M452 228 L505 241 L452 250 Z" fill="#E4D7BC"/>
+        <circle cx="434" cy="223" r="5" fill="#EFE7D5"/>
+        <path d="M312 260 Q368 238 402 276 Q360 296 316 294 Z" fill="#EFE7D5" opacity="0.94"/>
+        <path d="M340 330 L334 405 M372 322 L378 398" fill="none" stroke="#0A1210" stroke-width="8"/>
+        <path d="M310 405 L362 405 M352 398 L404 398" fill="none" stroke="#0A1210" stroke-width="6"/>
+        <path d="M60 500 L185 478 L185 548 L60 570 Z" fill="#E4D7BC" opacity="0.92"/>
+        <path d="M80 518 L165 505 M80 534 L150 523 M80 550 L165 537" fill="none" stroke="#9C8D70" stroke-width="3"/>
+        <path d="M225 508 L320 494 L320 552 L225 566 Z" fill="#EFE7D5" opacity="0.85"/>
+        <path d="M243 524 L303 516 M243 538 L303 530" fill="none" stroke="#9C8D70" stroke-width="3"/>
+        <path d="M170 470 Q300 430 405 455" fill="none" stroke="#A3202A" stroke-width="2" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="pos kicker-dark serif" style="left:80px;top:92px;width:540px;">CASE FILE / 新闻传播专业课程展示</div>
+    <div class="pos h1-hero serif" style="left:80px;top:146px;width:545px;">谁定义了<br/>真相？</div>
+    <div class="pos" style="left:82px;top:372px;width:520px;font-size:25px;color:var(--pale);line-height:1.5;">从《喜鹊谋杀案》看新闻叙事与事实核查</div>
+    <div class="pos" style="left:82px;top:592px;width:520px;font-size:15px;color:#9BA49C;line-height:1.5;">一份关于「版本、证据与呈现方式」的调查卷宗</div>
+  </section>
+
+  <!-- 02 目录 -->
+  <section class="slide paper">
+    <div class="inner">
+      <div class="pos" style="left:0;top:0;width:760px;">
+        <div class="kicker">CONTENTS / CASE FILES</div>
+        <div class="h1 serif" style="font-size:38px;">卷宗目录</div>
+      </div>
+      <div class="pos" style="left:900px;top:12px;width:260px;height:110px;">
+        <svg width="260" height="110" viewBox="0 0 260 110" aria-label="放大镜与红线">
+          <circle cx="196" cy="50" r="34" fill="none" stroke="#A3202A" stroke-width="2"/>
+          <path d="M220 74 L250 104" stroke="#A3202A" stroke-width="5"/>
+          <path d="M40 62 Q110 30 180 55" fill="none" stroke="#B9A98A" stroke-width="2"/>
+          <circle cx="40" cy="62" r="5" fill="#A3202A"/>
+        </svg>
+      </div>
+      <div class="rule" style="top:104px;"></div>
+      <div class="pos" style="left:0;top:140px;width:1160px;height:432px;">
+        <div class="pos" style="left:0;top:0;width:1160px;height:96px;display:flex;align-items:center;border-bottom:1px solid var(--line);">
+          <div style="width:88px;font-size:34px;font-weight:700;color:var(--crimson);">01</div>
+          <div class="serif" style="width:780px;font-size:26px;font-weight:700;">双重现场：同一事件，两套叙事</div>
+          <div style="width:260px;text-align:right;font-size:16px;color:var(--muted);">P.03</div>
+        </div>
+        <div class="pos" style="left:0;top:104px;width:1160px;height:96px;display:flex;align-items:center;border-bottom:1px solid var(--line);">
+          <div style="width:88px;font-size:34px;font-weight:700;color:var(--crimson);">02</div>
+          <div class="serif" style="width:780px;font-size:26px;font-weight:700;">理论透镜：三条线索指向同一个「真相」</div>
+          <div style="width:260px;text-align:right;font-size:16px;color:var(--muted);">P.04</div>
+        </div>
+        <div class="pos" style="left:0;top:208px;width:1160px;height:96px;display:flex;align-items:center;border-bottom:1px solid var(--line);">
+          <div style="width:88px;font-size:34px;font-weight:700;color:var(--crimson);">03</div>
+          <div class="serif" style="width:780px;font-size:26px;font-weight:700;">证据链与标题实验：核查四步</div>
+          <div style="width:260px;text-align:right;font-size:16px;color:var(--muted);">P.05–06</div>
+        </div>
+        <div class="pos" style="left:0;top:312px;width:1160px;height:96px;display:flex;align-items:center;">
+          <div style="width:88px;font-size:34px;font-weight:700;color:var(--crimson);">04</div>
+          <div class="serif" style="width:780px;font-size:26px;font-weight:700;">伦理边界：报道的得与失</div>
+          <div style="width:260px;text-align:right;font-size:16px;color:var(--muted);">P.07</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 双重现场 -->
+  <section class="slide paper">
+    <div class="inner">
+      <div class="pos" style="left:0;top:0;width:900px;">
+        <div class="kicker">EXHIBIT 01 / 双重现场</div>
+        <div class="h1 serif">同一事件，两套叙事</div>
+      </div>
+      <div class="rule" style="top:92px;"></div>
+      <div class="pos card" style="left:0;top:128px;width:540px;height:390px;">
+        <div class="num red serif">1955</div>
+        <div class="h2 serif" style="margin-top:14px;">手稿里的谋杀</div>
+        <div class="body" style="margin-top:16px;">侦探 Atticus Pünd 走进虚构的 Saxby-on-Avon：乡宅、遗嘱与心怀怨恨的邻居。线索藏在填字格、章节标题和手稿留白里，读者被引导相信文字已经给出全部答案。</div>
+      </div>
+      <div class="pos card" style="left:620px;top:128px;width:540px;height:390px;">
+        <div class="num green serif">NOW</div>
+        <div class="h2 serif" style="margin-top:14px;">现实里的死亡</div>
+        <div class="body" style="margin-top:16px;">编辑 Susan Ryeland 追查作者 Alan Conway 之死与失踪的最后一章。现实中每个憎恨作者的人，都在小说里有一个对应角色；同一演员分饰两角，让版本与事实不断错位。</div>
+      </div>
+      <div class="pos" style="left:560px;top:258px;width:60px;height:60px;border-radius:30px;background:var(--crimson);display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:20px;font-weight:700;">VS</div>
+      <div class="bar red serif" style="top:540px;">结论：我们接触的从来不是事件本身，而是被媒介转述的「拟态环境」——李普曼</div>
+    </div>
+    <div class="foot" style="left:60px;">MAGPIE FILE · 新闻传播课程展示</div>
+    <div class="foot" style="left:1060px;width:100px;text-align:right;">03 / 08</div>
+  </section>
+
+  <!-- 04 理论透镜 -->
+  <section class="slide paper">
+    <div class="inner">
+      <div class="pos" style="left:0;top:0;width:1000px;">
+        <div class="kicker">EXHIBIT 02 / 理论透镜</div>
+        <div class="h1 serif">三条线索，指向同一个「真相」</div>
+      </div>
+      <div class="rule" style="top:92px;"></div>
+      <div class="pos" style="left:0;top:128px;width:1160px;height:396px;">
+        <div class="pos" style="left:320px;top:73px;width:150px;height:117px;">
+          <svg width="150" height="117" viewBox="0 0 150 117"><path d="M0 0 Q70 10 150 117" fill="none" stroke="#A3202A" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="#A3202A"/></svg>
+        </div>
+        <div class="pos" style="left:320px;top:200px;width:150px;height:33px;">
+          <svg width="150" height="33" viewBox="0 0 150 33"><path d="M0 33 Q75 5 150 10" fill="none" stroke="#A3202A" stroke-width="2"/><circle cx="0" cy="33" r="6" fill="#A3202A"/></svg>
+        </div>
+        <div class="pos" style="left:690px;top:120px;width:150px;height:65px;">
+          <svg width="150" height="65" viewBox="0 0 150 65"><path d="M150 5 Q70 15 0 65" fill="none" stroke="#A3202A" stroke-width="2"/><circle cx="150" cy="5" r="6" fill="#A3202A"/></svg>
+        </div>
+        <div class="pos card-tight" style="left:0;top:8px;width:320px;height:150px;">
+          <div class="h2 serif" style="color:var(--ink-green);">议程设置</div>
+          <div class="body" style="margin-top:12px;font-size:18px;line-height:1.55;">媒介未必能告诉你怎么想，却能决定你最常想什么。</div>
+        </div>
+        <div class="pos card-tight" style="left:0;top:168px;width:320px;height:150px;">
+          <div class="h2 serif" style="color:var(--ink-green);">框架理论</div>
+          <div class="body" style="margin-top:12px;font-size:18px;line-height:1.55;">定义问题、诊断原因、道德评估、提出对策。</div>
+        </div>
+        <div class="pos card-tight" style="left:840px;top:50px;width:320px;height:150px;">
+          <div class="h2 serif" style="color:var(--ink-green);">拟态环境</div>
+          <div class="body" style="margin-top:12px;font-size:18px;line-height:1.55;">媒介构建的象征世界，会反过来影响人在现实中的判断与行动。</div>
+        </div>
+        <div class="pos" style="left:470px;top:104px;width:220px;height:180px;border-radius:110px;background:var(--crimson);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);">
+          <div class="serif" style="font-size:40px;font-weight:700;">真相</div>
+          <div style="font-size:15px;margin-top:8px;letter-spacing:2px;">被呈现之后</div>
+        </div>
+      </div>
+      <div class="bar green serif" style="top:540px;">判断：呈现方式本身就是立场——先问「谁在讲」，再问「讲了什么」</div>
+    </div>
+    <div class="foot" style="left:60px;">MAGPIE FILE · 新闻传播课程展示</div>
+    <div class="foot" style="left:1060px;width:100px;text-align:right;">04 / 08</div>
+  </section>
+
+  <!-- 05 证据链 -->
+  <section class="slide paper">
+    <div class="inner">
+      <div class="pos" style="left:0;top:0;width:1000px;">
+        <div class="kicker">EXHIBIT 03 / 证据链</div>
+        <div class="h1 serif">从事实到报道的四道关口</div>
+      </div>
+      <div class="rule" style="top:92px;"></div>
+      <div class="pos card-tight" style="left:0;top:140px;width:248px;height:310px;">
+        <div class="num red serif" style="font-size:52px;">01</div>
+        <div class="h2 serif" style="margin-top:12px;">信源定位</div>
+        <div class="body" style="margin-top:14px;">先分清谁在说：当事人、目击者，还是转述者。一手材料优先于二手评论。</div>
+      </div>
+      <div class="pos card-tight" style="left:288px;top:140px;width:248px;height:310px;">
+        <div class="num red serif" style="font-size:52px;">02</div>
+        <div class="h2 serif" style="margin-top:12px;">交叉验证</div>
+        <div class="body" style="margin-top:14px;">至少两个独立信源互证。剧中的填字格与章节标题彼此呼应，正是一次小型互证。</div>
+      </div>
+      <div class="pos card-tight" style="left:576px;top:140px;width:248px;height:310px;">
+        <div class="num red serif" style="font-size:52px;">03</div>
+        <div class="h2 serif" style="margin-top:12px;">证据分级</div>
+        <div class="body" style="margin-top:14px;">原始记录与文件，高于可靠转述，高于传闻。等级决定表述的强度。</div>
+      </div>
+      <div class="pos card-tight" style="left:864px;top:140px;width:248px;height:310px;">
+        <div class="num red serif" style="font-size:52px;">04</div>
+        <div class="h2 serif" style="margin-top:12px;">叙事呈现</div>
+        <div class="body" style="margin-top:14px;">区分事实、推断与评论，留下可复核的路径，让读者自己能把线索走一遍。</div>
+      </div>
+      <div class="pos" style="left:248px;top:278px;width:40px;height:34px;"><svg width="40" height="34" viewBox="0 0 40 34"><path d="M2 17 L34 17 M26 7 L36 17 L26 27" fill="none" stroke="#A3202A" stroke-width="3"/></svg></div>
+      <div class="pos" style="left:536px;top:278px;width:40px;height:34px;"><svg width="40" height="34" viewBox="0 0 40 34"><path d="M2 17 L34 17 M26 7 L36 17 L26 27" fill="none" stroke="#A3202A" stroke-width="3"/></svg></div>
+      <div class="pos" style="left:824px;top:278px;width:40px;height:34px;"><svg width="40" height="34" viewBox="0 0 40 34"><path d="M2 17 L34 17 M26 7 L36 17 L26 27" fill="none" stroke="#A3202A" stroke-width="3"/></svg></div>
+      <div class="bar red serif" style="top:490px;">结论：核查不是给出答案，而是展示答案如何得出。</div>
+    </div>
+    <div class="foot" style="left:60px;">MAGPIE FILE · 新闻传播课程展示</div>
+    <div class="foot" style="left:1060px;width:100px;text-align:right;">05 / 08</div>
+  </section>
+
+  <!-- 06 标题实验 -->
+  <section class="slide red">
+    <div class="pos" style="left:80px;top:66px;width:900px;">
+      <div class="kicker-light">EXHIBIT 04 / 标题实验</div>
+      <div class="h1-red serif">同一事实，三种「真相」</div>
+    </div>
+    <div class="pos" style="left:82px;top:172px;width:1100px;font-size:18px;color:var(--pale);">事实底本：一名编辑在作家死后，追查其失踪的最后一章。</div>
+    <div class="pos" style="left:80px;top:246px;width:340px;height:232px;padding:20px;background:var(--paper);">
+      <div style="font-size:15px;font-weight:700;color:var(--crimson);letter-spacing:2px;">客观陈述式</div>
+      <div class="serif" style="font-size:22px;font-weight:700;line-height:1.35;margin-top:16px;">编辑追查作家遗作缺失章节</div>
+      <div class="body-sm" style="margin-top:18px;">事实要素完整，情绪词最少。</div>
+    </div>
+    <div class="pos" style="left:460px;top:214px;width:360px;height:232px;padding:20px;background:var(--card);">
+      <div style="font-size:15px;font-weight:700;color:var(--crimson);letter-spacing:2px;">冲突煽动式</div>
+      <div class="serif" style="font-size:22px;font-weight:700;line-height:1.35;margin-top:16px;">畅销作家死亡背后：编辑揭开惊人秘密</div>
+      <div class="body-sm" style="margin-top:16px;">悬念前置，暗示因果关系。</div>
+    </div>
+    <div class="pos" style="left:860px;top:258px;width:340px;height:232px;padding:20px;background:var(--paper);">
+      <div style="font-size:15px;font-weight:700;color:var(--crimson);letter-spacing:2px;">立场引导式</div>
+      <div class="serif" style="font-size:22px;font-weight:700;line-height:1.35;margin-top:16px;">傲慢作家之死，早有预兆</div>
+      <div class="body-sm" style="margin-top:18px;">评价先行，读者被导向结论。</div>
+    </div>
+    <div class="pos serif" style="left:80px;top:556px;width:1120px;font-size:42px;font-weight:700;color:var(--cream);line-height:1.25;">换一个框架，就换一个「真相」。</div>
+  </section>
+
+  <!-- 07 伦理边界 -->
+  <section class="slide paper">
+    <div class="inner">
+      <div class="pos" style="left:0;top:0;width:1000px;">
+        <div class="kicker">EXHIBIT 05 / 媒介伦理</div>
+        <div class="h1 serif">报道的得与失</div>
+      </div>
+      <div class="rule" style="top:92px;"></div>
+      <div class="pos" style="left:0;top:128px;width:350px;height:400px;padding:28px;background:var(--ink-green);">
+        <div class="num big serif" style="color:var(--crimson-light);">04</div>
+        <div class="serif" style="font-size:34px;font-weight:700;color:var(--cream);margin-top:20px;">伦理边界</div>
+        <div style="font-size:19px;color:#BFCBC3;line-height:1.55;margin-top:16px;">谁有资格书写他人的故事，又该写到哪一步。</div>
+      </div>
+      <div class="pos" style="left:390px;top:128px;width:770px;height:400px;">
+        <div class="pos" style="left:0;top:0;width:770px;height:94px;border-bottom:1px solid var(--line);">
+          <div class="serif" style="font-size:22px;font-weight:700;color:var(--crimson);">知情权 vs 隐私权</div>
+          <div class="body" style="margin-top:8px;font-size:18px;line-height:1.5;">公共人物的私生活并非全部属于公共议题，判断标准是是否与公共利益相关。</div>
+        </div>
+        <div class="pos" style="left:0;top:102px;width:770px;height:94px;border-bottom:1px solid var(--line);">
+          <div class="serif" style="font-size:22px;font-weight:700;color:var(--crimson);">避免二次伤害</div>
+          <div class="body" style="margin-top:8px;font-size:18px;line-height:1.5;">对受害者及家属使用匿名与克制表述，不把创伤变成可消费的细节。</div>
+        </div>
+        <div class="pos" style="left:0;top:204px;width:770px;height:94px;border-bottom:1px solid var(--line);">
+          <div class="serif" style="font-size:22px;font-weight:700;color:var(--crimson);">警惕舆论审判</div>
+          <div class="body" style="margin-top:8px;font-size:18px;line-height:1.5;">侦查阶段不提前给出道德判决，让司法与报道各守其位。</div>
+        </div>
+        <div class="pos" style="left:0;top:306px;width:770px;height:94px;">
+          <div class="serif" style="font-size:22px;font-weight:700;color:var(--crimson);">透明与更正</div>
+          <div class="body" style="margin-top:8px;font-size:18px;line-height:1.5;">保留材料、标明不确定性，允许被更正——这是可信度的真正来源。</div>
+        </div>
+      </div>
+      <div class="bar red serif" style="top:546px;height:52px;">剧集自问：谁有资格书写他人的故事？报道同样要回答。</div>
+    </div>
+    <div class="foot" style="left:60px;">MAGPIE FILE · 新闻传播课程展示</div>
+    <div class="foot" style="left:1060px;width:100px;text-align:right;">07 / 08</div>
+  </section>
+
+  <!-- 08 结尾 -->
+  <section class="slide dark">
+    <div class="pos" style="left:800px;top:130px;width:430px;height:430px;">
+      <svg width="430" height="430" viewBox="0 0 430 430" aria-label="喜鹊栖枝剪影">
+        <circle cx="250" cy="160" r="118" fill="#A3202A" opacity="0.92"/>
+        <path d="M20 360 Q160 320 300 350 Q370 365 420 330" fill="none" stroke="#0A1210" stroke-width="14"/>
+        <path d="M205 205 Q140 215 75 268 Q150 242 212 238 Z" fill="#0A1210"/>
+        <path d="M218 185 Q270 168 302 200 Q324 226 292 250 Q246 266 216 232 Q204 210 218 185 Z" fill="#0A1210"/>
+        <path d="M240 214 Q275 212 292 228 Q284 250 256 249 Q235 238 240 214 Z" fill="#EFE7D5"/>
+        <circle cx="315" cy="180" r="31" fill="#0A1210"/>
+        <path d="M340 177 L382 188 L340 196 Z" fill="#E4D7BC"/>
+        <circle cx="325" cy="173" r="4" fill="#EFE7D5"/>
+        <path d="M228 198 Q272 181 300 211 Q265 226 230 224 Z" fill="#EFE7D5" opacity="0.94"/>
+        <path d="M246 250 L240 315 M270 246 L276 310" fill="none" stroke="#0A1210" stroke-width="7"/>
+        <path d="M50 390 L160 375 L160 425 L50 440 Z" fill="#E4D7BC" opacity="0.85"/>
+        <path d="M68 405 L145 395 M68 418 L130 409" fill="none" stroke="#9C8D70" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="pos kicker-dark" style="left:80px;top:170px;width:695px;">THE END / 卷宗归档</div>
+    <div class="pos serif" style="left:80px;top:222px;width:690px;font-size:48px;font-weight:700;color:var(--cream);line-height:1.32;">真相不是被发现的，<br/>是被建构的。</div>
+    <div class="pos" style="left:82px;top:420px;width:680px;font-size:22px;color:var(--pale);line-height:1.5;">所以每一步，都要留下可复核的线索。</div>
+    <div class="pos" style="left:82px;top:600px;width:680px;font-size:16px;color:#9BA49C;letter-spacing:1px;">新闻传播专业 · 课程展示　|　参考文本：安东尼·霍洛维茨《喜鹊谋杀案》</div>
+  </section>
+
+</div>
+
+<div class="ui" role="navigation" aria-label="幻灯片导航">
+  <span class="hint">← → 翻页</span>
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="count" id="count">01 / 08</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var countEl = document.getElementById('count');
+  var stage = document.getElementById('stage');
+  var index = 0;
+  var touchX = 0;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function show(n) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === index); });
+    countEl.textContent = pad(index + 1) + ' / ' + pad(slides.length);
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + (index + 1));
+    } else {
+      location.hash = String(index + 1);
+    }
+  }
+
+  function resize() {
+    var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+    stage.style.setProperty('--scale', scale);
+  }
+
+  document.getElementById('prev').addEventListener('click', function () { show(index - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(index + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault(); show(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+      e.preventDefault(); show(index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    }
+  });
+
+  document.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  var hashNum = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isNaN(hashNum) ? 0 : hashNum - 1);
+})();
+</script>
+</body>
+</html>
