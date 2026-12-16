@@ -3,781 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="传播学互动教材：沉默的螺旋——图文讲解、离线动画微课与可操作的螺旋形成模拟器。">
-<title>沉默的螺旋 · 互动课堂 | 传播学</title>
+<meta name="description" content="新媒体交互设计课程作业索引 · 2025106059 何江鑫">
+<title>作业索引 | 2025106059 何江鑫</title>
 <style>
   :root{
-    --bg:#f6f4ee; --card:#ffffff; --ink:#1e2a3a; --muted:#5d6a7d;
-    --line:#e3e0d7; --brand:#1f4e79; --brand2:#2f6fb0;
-    --major:#2f6fb0; --minor:#e07b39; --silent:#9aa4b2;
-    --ok:#2e7d5b; --bad:#b4463b; --soft:#eef2f7; --accentbg:#fff6ec;
-    --shadow:0 6px 22px rgba(30,42,58,.08);
-    --radius:14px;
+    --paper:#F4EDE0; --ink:#3A3128; --seal:#B23A2E; --muted:#8C8172;
+    --line:#D9CDB8; --card:#FBF7EF;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.75; -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    line-height:1.8; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(58,49,40,.035) 1px,transparent 1px);
+    background-size:6px 6px;
   }
-  a{color:var(--brand2)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header.hero{
-    background:linear-gradient(135deg,#1f4e79 0%,#2f6fb0 100%);
-    color:#fff;padding:44px 0 36px;
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;text-align:center;border-bottom:2px solid var(--line)}
+  .seal{
+    width:78px;height:78px;margin:0 auto 20px;border:3px solid var(--seal);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:var(--seal);font-size:22px;font-weight:700;letter-spacing:2px;
+    transform:rotate(-6deg);box-shadow:inset 0 0 0 4px var(--paper);
   }
-  .hero .kicker{font-size:13px;letter-spacing:.14em;opacity:.85;text-transform:uppercase}
-  .hero h1{font-size:clamp(28px,5vw,44px);margin:8px 0 6px;line-height:1.25}
-  .hero h1 small{display:block;font-size:.45em;font-weight:500;opacity:.85;margin-top:6px;letter-spacing:.05em}
-  .hero p{margin:10px 0 0;max-width:760px;opacity:.94}
-  .badges{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:99px;font-size:12px}
-  nav.toc{
-    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
-    border-bottom:1px solid var(--line);backdrop-filter:blur(8px);
+  h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:2px}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .sub b{color:var(--seal);font-weight:600}
+  main{padding:44px 0 72px}
+  .lead{text-align:center;color:var(--muted);margin:0 0 36px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  a.card{
+    display:block;text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;padding:24px 22px;
+    box-shadow:0 6px 18px rgba(58,49,40,.07);position:relative;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
   }
-  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 18px}
-  nav.toc a{white-space:nowrap;font-size:13px;padding:5px 11px;border-radius:8px;text-decoration:none;color:var(--muted)}
-  nav.toc a:hover{background:var(--soft);color:var(--brand)}
-  main section{padding:38px 0;border-bottom:1px solid var(--line)}
-  main section:nth-of-type(even){background:rgba(255,255,255,.5)}
-  h2{font-size:24px;margin:0 0 6px;color:var(--brand)}
-  h2 .num{font-size:14px;color:var(--muted);font-weight:600;margin-right:8px}
-  .lead{color:var(--muted);margin:0 0 20px;max-width:820px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-  .grid{display:grid;gap:16px}
-  .g2{grid-template-columns:repeat(2,1fr)}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  ul.clean{margin:8px 0 0;padding-left:20px}
-  ul.clean li{margin:6px 0}
-  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:6px;background:var(--soft);color:var(--brand);margin-right:6px}
-  .concept b.t{display:block;color:var(--brand);font-size:17px;margin-bottom:2px}
-  .concept .en{font-size:12px;color:var(--muted);letter-spacing:.03em}
-
-  /* 时间轴 */
-  .timeline{position:relative;margin-top:8px;padding-left:26px}
-  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .tl-item{position:relative;margin:0 0 10px}
-  .tl-year{font-weight:700;color:var(--brand)}
-  .tl-dot{position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brand2);cursor:pointer;padding:0}
-  .tl-dot[aria-expanded="true"]{background:var(--minor);border-color:var(--minor)}
-  .tl-panel{display:none;font-size:14px;color:var(--muted);margin-top:2px}
-  .tl-panel.open{display:block}
-
-  /* 播放器 */
-  .player{overflow:hidden}
-  .screen{position:relative;background:#0f2237;aspect-ratio:16/9;width:100%}
-  .screen canvas{width:100%;height:100%;display:block}
-  .subtitle{
-    position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#fff;
-    font-size:clamp(12px,2vw,17px);text-shadow:0 2px 6px rgba(0,0,0,.7);padding:0 12px;pointer-events:none;
-  }
-  .controls{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap;background:var(--card)}
-  button.btn{
-    font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
-    padding:7px 14px;border-radius:9px;transition:.15s;
-  }
-  button.btn:hover{background:var(--soft);border-color:var(--brand2)}
-  button.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-  button.btn.primary:hover{background:#173d5f}
-  button.btn:focus-visible,.tl-dot:focus-visible,input:focus-visible{outline:3px solid #f0b27a;outline-offset:2px}
-  input[type=range]{accent-color:var(--brand2);cursor:pointer}
-  .controls .seek{flex:1;min-width:140px}
-  .time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);min-width:86px;text-align:right}
-  .switch{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
-  .hint{font-size:13px;color:var(--muted);margin:10px 2px 0}
-
-  /* 模拟器 */
-  .sim-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
-  .panel h3{margin:0 0 10px;font-size:17px;color:var(--brand)}
-  .field{margin:12px 0}
-  .field label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px}
-  .field label span{color:var(--brand2);font-variant-numeric:tabular-nums}
-  .field input[type=range]{width:100%}
-  .field small{color:var(--muted);font-size:12px}
-  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
-  .stat{background:var(--soft);border-radius:10px;padding:9px 11px}
-  .stat .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-  .stat .k{font-size:12px;color:var(--muted)}
-  .dotlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
-  .dotlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-  .crowd{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:10px}
-  .person{aspect-ratio:1;border-radius:50%;transition:background .35s,opacity .35s,transform .35s}
-  .person.A{background:var(--major)}
-  .person.B{background:var(--minor)}
-  .person.S{background:transparent;border:2px solid var(--silent);opacity:.65;transform:scale(.8)}
-  .chartbox{margin-top:6px}
-  .spiralbox{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
-  .spiral-label{font-size:12px;color:var(--muted)}
-  .note{font-size:12.5px;color:var(--muted);background:var(--accentbg);border-left:3px solid var(--minor);padding:9px 12px;border-radius:6px;margin-top:12px}
-
-  /* 练习 */
-  .quiz-card{margin-bottom:14px}
-  .qtitle{font-weight:650;margin-bottom:8px}
-  .opts{display:grid;gap:8px}
-  .opt{
-    text-align:left;font:inherit;font-size:14px;padding:9px 13px;border:1px solid var(--line);
-    border-radius:9px;background:#fff;cursor:pointer;transition:.15s;
-  }
-  .opt:hover:not(:disabled){background:var(--soft)}
-  .opt.correct{background:#e7f4ee;border-color:var(--ok);color:var(--ok)}
-  .opt.wrong{background:#fbecea;border-color:var(--bad);color:var(--bad)}
-  .opt:disabled{cursor:default}
-  .fb{margin-top:9px;font-size:14px;display:none;padding:10px 12px;border-radius:8px;background:var(--soft)}
-  .fb.show{display:block}
-  .fb.ok{background:#e7f4ee;color:#1f6148}
-  .fb.no{background:#fbecea;color:#8d342c}
-  .score{font-weight:700;color:var(--brand)}
-
-  footer{padding:26px 0 40px;color:var(--muted);font-size:13px}
-  .src{font-size:13.5px;color:var(--muted);word-break:break-all}
-  .src li{margin:7px 0}
-  details summary{cursor:pointer;font-weight:600;color:var(--brand)}
-
-  @media(max-width:820px){
-    .g2,.g3,.sim-grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    main section{padding:28px 0}
-    .hero{padding:32px 0 26px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important;animation:none!important}
-  }
+  a.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(58,49,40,.14);border-color:var(--seal)}
+  .no{position:absolute;top:14px;right:18px;font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;font-size:12px;color:var(--seal);border:1px solid var(--seal);
+    border-radius:99px;padding:2px 10px;margin-bottom:12px}
+  .card h2{font-size:21px;margin:0 0 8px;letter-spacing:1px}
+  .card p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
+  .soon{opacity:.6;border-style:dashed}
+  .soon .tag{color:var(--muted);border-color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 40px;border-top:1px solid var(--line)}
+  code{font-family:ui-monospace,monospace;background:#ece2cf;padding:1px 6px;border-radius:4px;font-size:12px}
 </style>
 </head>
 <body>
-
-<header class="hero">
+<header>
   <div class="wrap">
-    <div class="kicker">传播学 · 互动课堂</div>
-    <h1>沉默的螺旋<small>The Spiral of Silence · 舆论是如何"一边倒"的</small></h1>
-    <p>为什么明明有人不同意，评论区却像"全体赞同"？德国学者伊丽莎白·诺尔-诺依曼用"沉默的螺旋"解释了这种舆论现象：人们会先观察意见气候，若发现自己属于少数，便因害怕孤立而沉默；一方的沉默又让另一方的声音显得更强——如此循环，形成螺旋。</p>
-    <div class="badges">
-      <span class="badge">图文讲解</span>
-      <span class="badge">离线动画微课</span>
-      <span class="badge">可操作模拟器</span>
-      <span class="badge">反馈练习</span>
-      <span class="badge">无需联网 · 单文件</span>
-    </div>
+    <div class="seal">交互</div>
+    <h1>新媒体交互设计 · 作业索引</h1>
+    <p class="sub">2025106059 <b>何江鑫</b> ｜ 每次作业独立目录，永久链接互不覆盖</p>
   </div>
 </header>
-
-<nav class="toc" aria-label="页面导航">
-  <div class="wrap">
-    <a href="#goals">学习目标</a>
-    <a href="#intro">理论速览</a>
-    <a href="#concepts">核心概念</a>
-    <a href="#timeline">理论年表</a>
-    <a href="#video">动画微课</a>
-    <a href="#sim">螺旋模拟器</a>
-    <a href="#quiz">自测练习</a>
-    <a href="#sources">来源与声明</a>
+<main class="wrap">
+  <p class="lead">点击下方卡片查看各次作业。所有作业均为独立子目录，链接固定不变。</p>
+  <div class="grid">
+    <a class="card" href="2025106059何江鑫/任务1/">
+      <span class="no">01</span><span class="tag">已上线</span>
+      <h2>《活着》名著解读</h2>
+      <p>一分钟名著解读口播视频：分镜策划、生图提示词与成片展示。</p>
+    </a>
+    <a class="card" href="2025106059何江鑫/个人灵感库/">
+      <span class="no">02</span><span class="tag">待补充</span>
+      <h2>个人灵感库</h2>
+      <p>第二次作业。文件尚未上传至本仓库，链接预留中。</p>
+    </a>
+    <a class="card" href="2025106059何江鑫/谁定义了真相/">
+      <span class="no">03</span><span class="tag">历史恢复</span>
+      <h2>谁定义了真相？</h2>
+      <p>从《喜鹊谋杀案》看新闻叙事与事实核查，8 页演示网页。</p>
+    </a>
+    <a class="card" href="2025106059何江鑫/沉默的螺旋/">
+      <span class="no">04</span><span class="tag">已上线</span>
+      <h2>沉默的螺旋</h2>
+      <p>传播学互动课堂：图文讲解、动画微课与螺旋形成模拟器。</p>
+    </a>
+    <a class="card soon" href="2025106059何江鑫/assignment5/">
+      <span class="no">05</span><span class="tag">筹备中</span>
+      <h2>个人简历 · 作品集</h2>
+      <p>期末大作业，个人简历与作品集展示网站。</p>
+    </a>
   </div>
-</nav>
-
-<main>
-  <section id="goals">
-    <div class="wrap">
-      <h2><span class="num">01</span>学习目标</h2>
-      <p class="lead">学完本页，你应当能够完成下面三件事。每一项目标都配有一个可以亲手操作的活动。</p>
-      <div class="grid g3">
-        <div class="card"><span class="tag">目标一</span><b>说出理论的三个核心概念</b><p style="margin:6px 0 0;color:var(--muted);font-size:14px">能在"核心概念"区点开讲解，区分害怕孤立、意见气候与准感官统计。</p></div>
-        <div class="card"><span class="tag">目标二</span><b>解释螺旋如何形成</b><p style="margin:6px 0 0;color:var(--muted);font-size:14px">通过动画微课与模拟器，描述"感知→沉默→增势→再沉默"的循环。</p></div>
-        <div class="card"><span class="tag">目标三</span><b>辨认现实中的舆论现象</b><p style="margin:6px 0 0;color:var(--muted);font-size:14px">用理论分析案例，并在自测练习中检验理解，能指出理论的局限。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="intro">
-    <div class="wrap">
-      <h2><span class="num">02</span>理论速览</h2>
-      <p class="lead">先建立整体印象，再进入交互环节。以下内容对照公开资料核对，出处见页末。</p>
-      <div class="grid g2">
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--brand)">一句话概括</h3>
-          <p>当人们感到自己的观点属于<strong>少数</strong>或处于<strong>劣势</strong>时，为了避免被孤立，往往选择<strong>沉默</strong>；而沉默又使"优势意见"显得更加强大，促使更多人沉默。如此循环往复，便形成"一方越来越大声疾呼，另一方越来越沉默"的螺旋式过程。</p>
-          <p style="color:var(--muted);font-size:14px;margin-bottom:0">关键点：这里说的"多数/少数"，往往不是客观真实分布，而是人们<strong>感知到</strong>的意见气候——这正是理论最容易被误解的地方。</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--brand)">一个经典观察</h3>
-          <p>诺尔-诺依曼注意到：一位女学生早晨戴着某政党徽章到她办公室，下午却把徽章摘下了——因为佩戴的人"太少了"，继续戴着让她感到孤立。这个细节成为理论的灵感来源之一。</p>
-          <p style="margin-bottom:0"><span class="tag">延伸</span>大众传播通过<strong>共鸣效果、累积效果、遍在效果</strong>塑造意见气候，使媒介上反复出现的观点被当作"多数人的想法"。</p>
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3 style="margin-top:0;color:var(--brand)">螺旋的四步机制</h3>
-        <div class="grid g2" style="gap:10px">
-          <ul class="clean">
-            <li><b>① 感知气候：</b>个体借助"准感官统计"判断周围哪种意见占上风。</li>
-            <li><b>② 评估风险：</b>若自己的意见与"优势意见"相左，担心被孤立。</li>
-          </ul>
-          <ul class="clean">
-            <li><b>③ 选择沉默：</b>少数意见者不再公开表达，公开声量此消彼长。</li>
-            <li><b>④ 螺旋增势：</b>沉默造成优势意见更强，推动更多人沉默——循环放大。</li>
-          </ul>
-        </div>
-        <p class="note" style="margin-bottom:0">课堂提示：请特别区分"<b>真实分布</b>"与"<b>公开表达</b>"。本页模拟器会把这两条线同时画出来，你会看到它们如何越走越远。</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="concepts">
-    <div class="wrap">
-      <h2><span class="num">03</span>三个核心概念</h2>
-      <p class="lead">理论的解释力来自这三个环环相扣的概念。点击卡片下方的按钮查看要点。</p>
-      <div class="grid g3" id="conceptGrid"></div>
-    </div>
-  </section>
-
-  <section id="timeline">
-    <div class="wrap">
-      <h2><span class="num">04</span>理论年表</h2>
-      <p class="lead">点击年份旁的小圆点，展开该节点的说明（键盘可用 Tab 聚焦、回车展开）。</p>
-      <div class="card">
-        <div class="timeline" id="timelineList"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="video">
-    <div class="wrap">
-      <h2><span class="num">05</span>动画微课</h2>
-      <p class="lead">一段约 28 秒的离线动画，把螺旋形成过程讲一遍。可播放/暂停、拖动进度条定位、重播；勾选"减少动态效果"可获得更静态的逐场景呈现。</p>
-      <div class="card player">
-        <div class="screen">
-          <canvas id="videoCanvas" width="960" height="540" role="img" aria-label="沉默的螺旋动画微课画面"></canvas>
-          <div class="subtitle" id="subtitle" aria-live="polite">1974 年，诺尔-诺依曼提出"沉默的螺旋"</div>
-        </div>
-        <div class="controls">
-          <button class="btn primary" id="playBtn" aria-label="播放或暂停">▶ 播放</button>
-          <button class="btn" id="replayBtn" aria-label="从头重播">⟲ 重播</button>
-          <input class="seek" id="seek" type="range" min="0" max="28" step="0.1" value="0" aria-label="视频进度，可拖动定位">
-          <span class="time" id="time">00:00 / 00:28</span>
-          <label class="switch"><input type="checkbox" id="reduceMotion"> 减少动态效果</label>
-        </div>
-        <p class="hint">说明：这是用网页画布逐帧绘制的动画演示，不依赖任何外部视频文件或网络；低分辨率设备或开启"减少动态效果"时体验更佳。</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="sim">
-    <div class="wrap">
-      <h2><span class="num">06</span>螺旋形成模拟器</h2>
-      <p class="lead">调节三个条件，看看"真实意见"和"公开声音"会不会分叉。这是理解本课重点的核心活动。</p>
-      <div class="card">
-        <div class="sim-grid">
-          <!-- 左：人群 + 螺旋 -->
-          <div class="panel">
-            <h3>意见广场 · 谁还在发声？</h3>
-            <div class="crowd" id="crowd" aria-label="人群意见分布点阵"></div>
-            <div class="dotlegend">
-              <span><i style="background:var(--major)"></i>支持 A（优势意见）</span>
-              <span><i style="background:var(--minor)"></i>支持 B（少数意见）</span>
-              <span><i style="background:transparent;border:2px solid var(--silent)"></i>已沉默</span>
-            </div>
-            <div class="spiralbox">
-              <span class="spiral-label">B 声音</span>
-              <svg id="spiral" width="230" height="150" viewBox="0 0 230 150" aria-label="螺旋示意图：A 的声音越来越粗，B 的声音越来越细">
-                <path id="spiralB" fill="none" stroke="#e07b39" stroke-linecap="round"></path>
-                <path id="spiralA" fill="none" stroke="#2f6fb0" stroke-linecap="round"></path>
-              </svg>
-              <span class="spiral-label">A 声音</span>
-            </div>
-            <div class="stats" id="stats" aria-live="polite"></div>
-          </div>
-          <!-- 右：参数 + 图表 -->
-          <div class="panel">
-            <h3>调节条件</h3>
-            <div class="field">
-              <label for="pTrueA">真实支持 A 的比例 <span id="vTrueA">60%</span></label>
-              <input type="range" id="pTrueA" min="50" max="90" step="1" value="60">
-              <small>社会中实际支持优势意见 A 的人数；B 为其余数。</small>
-            </div>
-            <div class="field">
-              <label for="pFear">害怕孤立程度 <span id="vFear">75%</span></label>
-              <input type="range" id="pFear" min="0" max="100" step="1" value="75">
-              <small>越高，与自己意见不一致的人越容易选择沉默。设为 0 可观察"理论失效"的对照。</small>
-            </div>
-            <div class="field">
-              <label for="pBias">媒体偏向 <span id="vBias">+40</span></label>
-              <input type="range" id="pBias" min="-100" max="100" step="1" value="40">
-              <small>正值偏向 A、负值偏向 B、0 为中立。媒体塑造"意见气候"的强弱。</small>
-            </div>
-            <div class="btns">
-              <button class="btn primary" id="simPlay">▶ 开始模拟</button>
-              <button class="btn" id="simStep">单步 →</button>
-              <button class="btn" id="simReset">⟲ 重置</button>
-            </div>
-            <div class="chartbox">
-              <svg id="chart" viewBox="0 0 360 210" width="100%" role="img" aria-label="折线图：真实意见、公开表达与感知气候随轮次的变化"></svg>
-              <div class="dotlegend">
-                <span><i style="background:#8a94a6"></i>真实 A（固定）</span>
-                <span><i style="background:var(--major)"></i>公开 A</span>
-                <span><i style="background:var(--minor)"></i>感知气候</span>
-              </div>
-            </div>
-            <div class="note">模型说明：这是为教学演示设计的<b>简化确定性模型</b>，用一条 S 形曲线近似"沉默概率"，并假设<b>一旦沉默便不再发声</b>（螺旋单向强化），并非原著中的数学公式。它用于展示机制方向，不能用于预测真实舆论。</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="quiz">
-    <div class="wrap">
-      <h2><span class="num">07</span>自测练习</h2>
-      <p class="lead">共 4 题。作答后立即显示对错与解析，可重试。当前得分：<span class="score" id="score">0 / 4</span></p>
-      <div id="quizList"></div>
-      <button class="btn" id="resetQuiz" style="margin-top:8px">⟲ 重做全部题目</button>
-    </div>
-  </section>
-
-  <section id="sources">
-    <div class="wrap">
-      <h2><span class="num">08</span>来源与审核声明</h2>
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--brand)">知识来源</h3>
-        <ul class="src">
-          <li>百度百科"沉默的螺旋"词条：<a href="https://baike.baidu.com/item/%E6%B2%89%E9%BB%98%E7%9A%84%E8%9E%BA%E6%97%8B/1697890" target="_blank" rel="noopener">https://baike.baidu.com/item/沉默的螺旋/1697890</a>（用于核心概念、提出年份、经典观察的核对）</li>
-          <li>百度百科"伊丽莎白·诺埃尔-诺伊曼"词条：<a href="https://baike.baidu.com/item/%E4%BC%8A%E4%B8%BD%E8%8E%8E%E7%99%BD%C2%B7%E8%AF%BA%E5%9F%83%E5%B0%94-%E8%AF%BA%E4%BC%8A%E6%9B%BC/3408458" target="_blank" rel="noopener">https://baike.baidu.com/item/伊丽莎白·诺埃尔-诺伊曼/3408458</a></li>
-          <li>学术出处（供教师进一步核实）：Noelle-Neumann, E. (1974). The Spiral of Silence: A Theory of Public Opinion. <i>Journal of Communication</i>, 24(4), 43–51.</li>
-          <li>动画微课脚本、模拟器模型、练习题为本页作者依据上述理论整理与改写；模拟器参数为教学设定。</li>
-        </ul>
-        <details style="margin-top:14px">
-          <summary>审核状态与局限（请在使用前展开阅读）</summary>
-          <p style="color:var(--muted);font-size:14px;margin-bottom:0">本页知识要点已对照上述公开资料核对，但<strong>尚未经任课教师审核</strong>，请勿标注为"已审核"。理论在互联网时代的适用性（匿名性、意见领袖、算法推荐与信息茧房）存在争议，本页仅作简要提示。模拟器是简化模型，参数无 empirical 依据，不能作为研究结论。动画微课中的人物与场景为示意图形，非真实事件再现。</p>
-        </details>
-      </div>
-    </div>
-  </section>
 </main>
-
 <footer>
-  <div class="wrap">沉默的螺旋 · 互动课堂 ｜ 单文件离线页面 ｜ 学习记录（本题得分）仅保存在当前浏览器本地，不上传。建议按学习目标的顺序使用各模块。</div>
+  <div class="wrap">路径规范：<code>https://hhhjjx.github.io/2025106059何江鑫/作业名/</code></div>
 </footer>
-
-<script>
-"use strict";
-(function(){
-  // ---------- 通用工具 ----------
-  const $ = id => document.getElementById(id);
-  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
-  const el = (tag,cls,text) => {
-    const n = document.createElement(tag);
-    if(cls) n.className = cls;
-    if(text !== undefined) n.textContent = text; // 安全渲染：不使用 innerHTML 拼接内容
-    return n;
-  };
-  const reduceQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---------- 核心概念 ----------
-  const concepts = [
-    {t:"害怕孤立",en:"Fear of isolation",body:"人是社会性动物，害怕被群体排斥。诺尔-诺依曼认为，这种对孤立的恐惧驱使我们不断观察环境，并在必要时隐藏自己的真实看法。这是螺旋启动的心理动力。",ex:"课堂例子：看到同学都不认同某观点，即使自己认同，也可能不举手。"},
-    {t:"意见气候",en:"Opinion climate",body:"指一个人所处环境中意见的分布状况，既包括当下「谁占上风」，也包括对未来的预期。它未必等于客观事实，而常常是经媒介放大后的「拟态环境」。",ex:"课堂例子：社交平台上刷屏的观点，容易让人误以为「所有人都这么想」。"},
-    {t:"准感官统计",en:"Quasi-statistical sense",body:"人并非用精确统计，而是凭借一种近乎直觉的能力，感知周围哪种意见在增强、哪种在减弱，据此决定自己是否发声。诺尔-诺依曼称之为「准感官统计」。",ex:"课堂例子：你不用数票数，也能「感觉」到班里的主流态度。"}
-  ];
-  const cg = $("conceptGrid");
-  concepts.forEach((c,i)=>{
-    const card = el("div","card concept");
-    const b = el("b","t",c.t); card.appendChild(b);
-    card.appendChild(el("div","en",c.en));
-    card.appendChild(el("p",null,c.body));
-    const btn = el("button","btn","查看要点");
-    btn.setAttribute("aria-expanded","false");
-    const panel = el("div","fb");
-    panel.style.marginTop = "10px";
-    panel.appendChild(el("strong",null,"举例："));
-    panel.appendChild(document.createTextNode(" " + c.ex));
-    btn.addEventListener("click",()=>{
-      const open = panel.classList.toggle("show");
-      btn.setAttribute("aria-expanded", open ? "true":"false");
-      btn.textContent = open ? "收起要点":"查看要点";
-    });
-    card.appendChild(btn); card.appendChild(panel);
-    cg.appendChild(card);
-  });
-
-  // ---------- 时间轴 ----------
-  const events = [
-    {y:"1965",t:"阿伦斯巴赫研究所对德国议会选举开展调查，观察到选民在投票前出现「倒向胜利者」的态度变化，为理论提供经验线索。"},
-    {y:"1974",t:"诺尔-诺依曼在《传播学刊》(Journal of Communication) 发表论文，首次提出「沉默的螺旋」概念。"},
-    {y:"1980",t:"出版德文专著《沉默的螺旋：舆论——我们的社会皮肤》，系统阐述理论。"},
-    {y:"1986",t:"英译本 The Spiral of Silence: Public Opinion—Our Social Skin 由芝加哥大学出版社出版，理论进入国际学界。"},
-    {y:"互联网时代",t:"匿名表达、意见领袖与算法推荐改变了意见气候的形成方式，理论的适用性出现新争论：网络既可能削弱孤立恐惧，也可能通过信息茧房强化螺旋。（AI 扩展说明，待教师核实）"}
-  ];
-  const tl = $("timelineList");
-  events.forEach((e,i)=>{
-    const item = el("div","tl-item");
-    const dot = el("button","tl-dot");
-    dot.setAttribute("aria-label","展开 " + e.y + " 的说明");
-    dot.setAttribute("aria-expanded","false");
-    const head = el("div"); head.appendChild(el("span","tl-year",e.y));
-    const panel = el("div","tl-panel",e.t);
-    panel.id = "tlp"+i;
-    dot.addEventListener("click",()=>{
-      const open = panel.classList.toggle("open");
-      dot.setAttribute("aria-expanded", open ? "true":"false");
-    });
-    item.appendChild(dot); item.appendChild(head); item.appendChild(panel);
-    tl.appendChild(item);
-  });
-
-  // ---------- 动画微课（Canvas） ----------
-  const vc = $("videoCanvas"), ctx = vc.getContext("2d");
-  const W = 960, H = 540, DUR = 28;
-  (function setupHiDPI(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    vc.width = W*dpr; vc.height = H*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  })();
-  const subs = [
-    [0,4,"1974 年，诺尔-诺依曼提出「沉默的螺旋」"],
-    [4,9,"个体会先观察周围的「意见气候」，再决定要不要发声"],
-    [9,14,"若发现自己是少数，因害怕孤立而选择沉默"],
-    [14,20,"一方的沉默造成另一方意见增势，循环往复形成螺旋"],
-    [20,25,"最终：优势意见越来越强，劣势意见越来越沉默"],
-    [25,28,"启示：公开的声量，未必等于真实的民意"]
-  ];
-  const seg = (t,a,b)=>clamp((t-a)/(b-a),0,1);
-  const rgba = (hex,a)=>{
-    const h = hex.replace('#','');
-    const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
-    return 'rgba('+r+','+g+','+b+','+a+')';
-  };
-  function label(text,x,y,size,color,align){
-    ctx.fillStyle = color; ctx.font = '600 '+size+'px -apple-system,"Microsoft YaHei",sans-serif';
-    ctx.textAlign = align || 'left'; ctx.fillText(text,x,y); ctx.textAlign='left';
-  }
-  function person(x,y,r,color,alpha){
-    ctx.globalAlpha = alpha===undefined?1:alpha;
-    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-  function spiralPath(cx,cy,turns,rMax,phase,steps){
-    const pts=[]; steps = steps||160;
-    for(let i=0;i<=steps;i++){
-      const u=i/steps, a=phase+u*turns*Math.PI*2, r=u*rMax;
-      pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]);
-    }
-    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
-    for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
-    ctx.stroke();
-  }
-  function bg(){
-    const g = ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,'#123a5e'); g.addColorStop(1,'#0b1c2e');
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='rgba(255,255,255,.04)';
-    for(let x=40;x<W;x+=80) ctx.fillRect(x,0,1,H);
-  }
-  function heading(txt){
-    label(txt,60,86,34,'#ffffff');
-    ctx.fillStyle='#e07b39'; ctx.fillRect(60,100,60,3);
-  }
-  const peopleLayout=[];
-  for(let r=0;r<3;r++) for(let c=0;c<7;c++) peopleLayout.push([300+c*62, 250+r*80]);
-  function drawVideoFrame(t){
-    bg();
-    const red = $("reduceMotion").checked;
-    let alpha=1;
-    if(t<4){
-      alpha = seg(t,0,1);
-      ctx.globalAlpha=alpha;
-      label("沉默的螺旋",W/2,240,64,'#ffffff','center');
-      label("The Spiral of Silence",W/2,296,24,'#9fc0e0','center');
-      label("伊丽莎白·诺尔-诺依曼  ·  1974",W/2,350,20,'#e0b78f','center');
-      ctx.globalAlpha=1;
-    } else if(t<9){
-      heading("① 感知意见气候");
-      const p=seg(t,4,9);
-      peopleLayout.forEach((pt,i)=>{
-        const isB = (i%5===0);
-        const wobble = red?0:Math.sin(t*3+i)*3;
-        person(pt[0],pt[1]+wobble,20,isB?'#e07b39':'#2f6fb0', alpha*clamp(p*2,0,1));
-      });
-      ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(255,255,255,.35)';
-      ctx.beginPath(); ctx.arc(peopleLayout[0][0],peopleLayout[0][1],46,0,Math.PI*2); ctx.stroke();
-      ctx.setLineDash([]);
-      label("咦……好像大家都支持 A？",peopleLayout[0][0]+10,peopleLayout[0][1]-56,18,'#ffd9b8');
-    } else if(t<14){
-      heading("② 害怕孤立 → 选择沉默");
-      const p=seg(t,9,14);
-      peopleLayout.forEach((pt,i)=>{
-        const isB=(i%5===0);
-        const gone = isB && p > (0.15 + (i/peopleLayout.length)*0.6);
-        if(gone){ person(pt[0],pt[1],19,'#5c6b7d',.75); }
-        else { person(pt[0],pt[1],20,isB?'#e07b39':'#2f6fb0',1); }
-      });
-      label("我不说了……",peopleLayout[0][0]+10,peopleLayout[0][1]-56,18,'#c9d4e2');
-      label("公开声量：A ↑   B ↓",W/2,470,20,'#9fc0e0','center');
-    } else if(t<20){
-      heading("③ 沉默的螺旋开始转动");
-      const p=seg(t,14,20);
-      const rot = red?0:t*0.25;
-      ctx.save(); ctx.translate(W/2,H/2+20); ctx.rotate(rot);
-      ctx.lineWidth = 3+11*0.75; ctx.strokeStyle=rgba('#2f6fb0',.9);
-      spiralPath(0,0,3.2,150,0,Math.floor(160*p)+2);
-      ctx.lineWidth = 3+11*0.25; ctx.strokeStyle=rgba('#e07b39',.9);
-      spiralPath(0,0,3.2,150,Math.PI,Math.floor(160*p)+2);
-      ctx.restore();
-      label("优势意见越来越响",W/2,470,20,'#9fc0e0','center');
-    } else if(t<25){
-      heading("④ 舆论呈现一边倒");
-      const p=seg(t,20,25);
-      const aW = 220 + 380*p, bW = 600 - 380*p;
-      ctx.fillStyle='#2f6fb0'; ctx.fillRect(180,230,aW,44);
-      ctx.fillStyle='#e07b39'; ctx.fillRect(180,300,bW,44);
-      label("A 的公开声量",180,220,18,'#ffffff');
-      label("B 的公开声量",180,290,18,'#ffffff');
-      label("注意：公开的声音 ≠ 真实的分布",W/2,420,22,'#ffd9b8','center');
-    } else {
-      ctx.globalAlpha = clamp((28-t)/2.5,0,1);
-      label("看清螺旋，",W/2,240,46,'#ffffff','center');
-      label("才不被意见气候裹挟",W/2,300,46,'#ffffff','center');
-      label("传播学 · 沉默的螺旋",W/2,370,18,'#9fc0e0','center');
-      ctx.globalAlpha=1;
-    }
-    // 进度刻度（画面顶部）
-    ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,0,W*(t/DUR),4);
-    ctx.fillStyle='#e07b39'; ctx.fillRect(0,0,W*(t/DUR),4);
-  }
-  let vTime=0, vPlaying=false, vRAF=null, vLast=0;
-  function updateVideoUI(){
-    $("playBtn").textContent = vPlaying ? "⏸ 暂停":"▶ 播放";
-    $("seek").value = vTime.toFixed(1);
-    const s = Math.floor(vTime), ss = String(s).padStart(2,'0');
-    $("time").textContent = "00:"+ss+" / 00:28";
-    const row = subs.find(x=>vTime>=x[0] && vTime<x[1]) || subs[subs.length-1];
-    $("subtitle").textContent = row[2];
-  }
-  function tick(now){
-    if(!vPlaying) return;
-    if(!vLast) vLast = now;
-    vTime += (now-vLast)/1000; vLast = now;
-    if(vTime>=DUR){ vTime=DUR; vPlaying=false; }
-    drawVideoFrame(vTime); updateVideoUI();
-    if(vPlaying) vRAF = requestAnimationFrame(tick);
-  }
-  function playVideo(){
-    if(vPlaying) return;
-    if(vTime>=DUR) vTime=0;
-    vPlaying=true; vLast=0; $("playBtn").textContent="⏸ 暂停";
-    vRAF = requestAnimationFrame(tick);
-  }
-  function pauseVideo(){
-    vPlaying=false; if(vRAF) cancelAnimationFrame(vRAF);
-    $("playBtn").textContent="▶ 播放";
-  }
-  $("playBtn").addEventListener("click",()=> vPlaying?pauseVideo():playVideo());
-  $("replayBtn").addEventListener("click",()=>{ pauseVideo(); vTime=0; drawVideoFrame(0); updateVideoUI(); playVideo(); });
-  $("seek").addEventListener("input",e=>{
-    pauseVideo(); vTime = clamp(parseFloat(e.target.value)||0,0,DUR);
-    drawVideoFrame(vTime); updateVideoUI();
-  });
-  $("reduceMotion").checked = reduceQuery;
-  $("reduceMotion").addEventListener("change",()=>drawVideoFrame(vTime));
-  drawVideoFrame(0); updateVideoUI();
-
-  // ---------- 螺旋模拟器 ----------
-  const N = 120, COLS = 12, MAXR = 12;
-  const S = { trueA:60, fear:75, bias:40, t:0, publicA:60, history:[], population:null, timer:null, everSilent:null };
-  function seeded(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
-  function buildPopulation(){
-    const rnd = seeded(20240517);
-    const nA = Math.round(N*S.trueA/100);
-    const sides = [];
-    for(let i=0;i<N;i++) sides.push(i<nA?'A':'B');
-    for(let i=sides.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); const tmp=sides[i]; sides[i]=sides[j]; sides[j]=tmp; }
-    const courage = sides.map(()=>rnd());
-    S.population = {sides, courage};
-  }
-  function sigmoid(x,k){ return 1/(1+Math.exp(-x/k)); }
-  function perceived(publicA){ return S.mediaWeight*(50+S.bias/2) + (1-S.mediaWeight)*publicA; }
-  S.mediaWeight = 0.35;
-  function probsAt(publicA){
-    const p = perceived(publicA), f = S.fear/100;
-    return { p, sA: sigmoid(50-p,9)*f, sB: sigmoid(p-50,9)*f };
-  }
-  function recordAt(t, perceivedIn, silentMask){
-    const mask = silentMask || new Array(N).fill(false);
-    const countA = S.population.sides.reduce((n,s)=>n+(s==='A'?1:0),0);
-    const countB = N - countA;
-    let silentA=0, silentB=0;
-    S.population.sides.forEach((side,i)=>{ if(mask[i]){ if(side==='A') silentA++; else silentB++; } });
-    const voiceA = countA - silentA, voiceB = countB - silentB;
-    const pub = (voiceA+voiceB)>0 ? voiceA/(voiceA+voiceB)*100 : 50;
-    return { t, publicA:pub, perceived:perceivedIn, silentMask:mask };
-  }
-  function resetSim(){
-    if(S.timer){ clearInterval(S.timer); S.timer=null; $("simPlay").textContent="▶ 开始模拟"; }
-    S.t=0; S.publicA=S.trueA;
-    buildPopulation();
-    S.everSilent = new Array(N).fill(false);
-    S.history = [ recordAt(0, perceived(S.trueA)) ];
-    renderSim();
-  }
-  function stepSim(){
-    if(S.t>=MAXR){ pauseSim(); return; }
-    const pr = probsAt(S.publicA);
-    // 沉默一旦发生便不再恢复：把本轮新沉默者并入 everSilent（理论中螺旋是单向强化的）
-    S.population.sides.forEach((side,i)=>{
-      if(S.everSilent[i]) return;
-      const th = side==='A'?pr.sA:pr.sB;
-      if(S.population.courage[i] < th) S.everSilent[i] = true;
-    });
-    const mask = S.everSilent.slice();
-    const rec = recordAt(S.t+1, pr.p, mask);
-    S.history.push(rec); S.publicA = rec.publicA; S.t = rec.t;
-    renderSim();
-    if(S.t>=MAXR) pauseSim();
-  }
-  function playSim(){
-    if(S.timer) return;
-    if(S.t>=MAXR) resetSim();
-    $("simPlay").textContent="⏸ 暂停";
-    S.timer = setInterval(stepSim, 900);
-  }
-  function pauseSim(){
-    if(S.timer){ clearInterval(S.timer); S.timer=null; }
-    $("simPlay").textContent="▶ 开始模拟";
-  }
-  function renderSim(){
-    const rec = S.history[S.t];
-    // 人群点阵
-    const crowd = $("crowd");
-    if(crowd.children.length !== N){
-      crowd.textContent="";
-      for(let i=0;i<N;i++){ const d=el("div","person"); crowd.appendChild(d); }
-    }
-    const mask = rec.silentMask;
-    for(let i=0;i<N;i++){
-      const node = crowd.children[i];
-      const side = S.population.sides[i];
-      node.className = "person " + (mask[i] ? "S" : side);
-      node.title = "第"+(i+1)+"位：支持"+(side==='A'?'A':'B')+(mask[i]?'（已沉默）':'（发声中）');
-    }
-    // 统计
-    const silentCount = mask.filter(Boolean).length;
-    const st = [
-      ["第 "+S.t+" 轮","进度（共 "+MAXR+" 轮）"],
-      [Math.round(rec.perceived)+"%","感知到的 A 占比"],
-      [Math.round(rec.publicA)+"%","公开表达 A 占比"],
-      [S.trueA+"%","真实 A 占比（不变）"],
-      [silentCount+" 人","已沉默人数"],
-      [Math.round(100-S.trueA)+"%","真实 B 占比（不变）"]
-    ];
-    const box = $("stats"); box.textContent="";
-    st.forEach((x,i)=>{
-      const d=el("div","stat");
-      const v=el("div","v",x[0]); if(i===2) v.style.color="var(--major)";
-      d.appendChild(v); d.appendChild(el("div","k",x[1])); box.appendChild(d);
-    });
-    // 螺旋
-    const cx=115, cy=75;
-    const wa = 2 + 9*(rec.publicA/100), wb = 2 + 9*((100-rec.publicA)/100);
-    const spA=$("spiralA"), spB=$("spiralB");
-    function spiralPts(phase){
-      const pts=[]; for(let i=0;i<=120;i++){ const u=i/120, a=phase+u*3.1*Math.PI*2, r=u*68; pts.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
-      return 'M'+pts.join(' L');
-    }
-    spA.setAttribute("d", spiralPts(0)); spB.setAttribute("d", spiralPts(Math.PI));
-    spA.setAttribute("stroke-width", wa.toFixed(1)); spB.setAttribute("stroke-width", wb.toFixed(1));
-    // 折线图
-    drawChart();
-  }
-  function drawChart(){
-    const svg = $("chart"); svg.textContent="";
-    const X0=44, Y0=12, PW=300, PH=170;
-    const mk = (tag,attrs)=>{ const n=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs) n.setAttribute(k,attrs[k]); return n; };
-    // 网格
-    [0,25,50,75,100].forEach(y=>{
-      const yy = Y0+PH-(y/100)*PH;
-      svg.appendChild(mk('line',{x1:X0,y1:yy,x2:X0+PW,y2:yy,stroke:'#e3e0d7','stroke-width':1}));
-      const tx=mk('text',{x:X0-8,y:yy+4,'text-anchor':'end','font-size':11,fill:'#8a94a6'}); tx.textContent=String(y); svg.appendChild(tx);
-    });
-    svg.appendChild(mk('line',{x1:X0,y1:Y0+PH,x2:X0+PW,y2:Y0+PH,stroke:'#c8cdd5'}));
-    const px = t => X0 + (t/MAXR)*PW;
-    const py = v => Y0+PH-(clamp(v,0,100)/100)*PH;
-    const series = [
-      {key:'trueA', color:'#8a94a6', dash:'6 4', val:()=>S.trueA},
-      {key:'perceived', color:'#e07b39', dash:'4 3', val:r=>r.perceived},
-      {key:'publicA', color:'#2f6fb0', dash:'', val:r=>r.publicA}
-    ];
-    series.forEach(s=>{
-      const pts = S.history.map((r,i)=> px(r.t).toFixed(1)+','+py(s.val(r)).toFixed(1)).join(' ');
-      svg.appendChild(mk('polyline',{points:pts,fill:'none',stroke:s.color,'stroke-width':2.6,'stroke-dasharray':s.dash,'stroke-linejoin':'round'}));
-      const last = S.history[S.history.length-1];
-      svg.appendChild(mk('circle',{cx:px(last.t),cy:py(s.val(last)),r:3.6,fill:s.color}));
-    });
-    const tx=mk('text',{x:X0+PW/2,y:204,'text-anchor':'middle','font-size':11,fill:'#8a94a6'});
-    tx.textContent='轮次 t →'; svg.appendChild(tx);
-  }
-  $("pTrueA").addEventListener("input",e=>{
-    S.trueA = parseInt(e.target.value,10); $("vTrueA").textContent=S.trueA+"%"; resetSim();
-  });
-  $("pFear").addEventListener("input",e=>{
-    S.fear = parseInt(e.target.value,10); $("vFear").textContent=S.fear+"%"; resetSim();
-  });
-  $("pBias").addEventListener("input",e=>{
-    S.bias = parseInt(e.target.value,10);
-    $("vBias").textContent = (S.bias>0?"+":"")+S.bias;
-    resetSim();
-  });
-  $("simPlay").addEventListener("click",()=> S.timer?pauseSim():playSim());
-  $("simStep").addEventListener("click",()=>{ pauseSim(); stepSim(); });
-  $("simReset").addEventListener("click",resetSim);
-  resetSim();
-
-  // ---------- 自测练习 ----------
-  const questions = [
-    {q:"「沉默的螺旋」理论由谁在何时提出？", opts:["卡茨，1957 年","伊丽莎白·诺尔-诺依曼，1974 年","拉斯韦尔，1948 年","施拉姆，1961 年"], a:1, why:"诺尔-诺依曼于 1974 年在《传播学刊》发表论文首次提出该概念，1980 年在专著中系统阐述。"},
-    {q:"下列哪一项不属于理论的三个核心概念？", opts:["害怕孤立","意见气候","准感官统计","议程设置"], a:3, why:"三个核心概念为害怕孤立、意见气候、准感官统计。「议程设置」是另一个独立的传播效果理论。"},
-    {q:"根据理论，当个体发现自己的观点属于少数时，最可能发生什么？", opts:["更积极公开发言","因害怕孤立而趋于沉默","立刻改变自己的真实看法","主动离开所在群体"], a:1, why:"理论认为个体因害怕孤立而隐藏观点；注意——他未必改变内心真实看法，改变的往往是公开表达。"},
-    {q:"若把模拟器中的「害怕孤立程度」调到 0，最可能出现的结果是？", opts:["螺旋迅速形成","公开意见与真实意见基本一致","B 阵营全部沉默","媒体偏向完全失效"], a:1, why:"害怕孤立是螺旋的心理动力。设为 0 时无人因压力而沉默，公开表达更接近真实分布——这正是理论的对照条件。"}
-  ];
-  let answered = questions.map(()=>false), gotRight = questions.map(()=>false), score=0;
-  const ql = $("quizList");
-  questions.forEach((item,qi)=>{
-    const card = el("div","card quiz-card");
-    const qt = el("div","qtitle"); qt.textContent = (qi+1)+". "+item.q.replace(/<[^>]*>/g,'');
-    card.appendChild(qt);
-    const opts = el("div","opts");
-    const fb = el("div","fb");
-    const retry = el("button","btn","↻ 重试本题"); retry.style.marginTop="8px"; retry.style.display="none";
-    item.opts.forEach((o,oi)=>{
-      const b = el("button","opt", o);
-      b.addEventListener("click",()=>{
-        if(answered[qi]) return;
-        answered[qi]=true;
-        const ok = oi===item.a;
-        [...opts.children].forEach((n,i)=>{
-          n.disabled=true;
-          if(i===item.a) n.classList.add("correct");
-          else if(i===oi) n.classList.add("wrong");
-        });
-        fb.className = "fb show " + (ok?"ok":"no");
-        fb.textContent = (ok?"✓ 正确。":"✗ 不正确。") + " " + item.why;
-        retry.style.display="inline-block";
-        if(ok){ score++; gotRight[qi]=true; $("score").textContent = score+" / "+4; try{ localStorage.setItem('silenceQuizScore',String(score)); }catch(e){} }
-      });
-      opts.appendChild(b);
-    });
-    retry.addEventListener("click",()=>{
-      if(!answered[qi]) return;
-      if(gotRight[qi]){ score--; gotRight[qi]=false; }
-      answered[qi]=false;
-      [...opts.children].forEach(n=>{ n.disabled=false; n.classList.remove("correct","wrong"); });
-      fb.className="fb"; fb.textContent=""; retry.style.display="none";
-      $("score").textContent = score+" / "+4;
-      try{ localStorage.setItem('silenceQuizScore',String(score)); }catch(e){}
-    });
-    card.appendChild(opts); card.appendChild(fb); card.appendChild(retry);
-    ql.appendChild(card);
-  });
-})();
-</script>
 </body>
 </html>
