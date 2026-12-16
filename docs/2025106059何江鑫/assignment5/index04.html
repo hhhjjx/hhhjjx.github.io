@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作品三：谁定义了真相——新闻叙事与事实核查演示网页">
+<title>谁定义了真相？ | 何江鑫</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail-hero{padding:60px 0 30px;text-align:center}
+  .detail-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal)}
+  .detail-hero h1{font-size:var(--fs-1);margin-top:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:20px}
+  .detail-box{padding:26px 28px}
+  .detail-box h3{font-size:var(--fs-3);margin-bottom:14px}
+  .detail-box p,.detail-box li{font-size:var(--fs-5);color:var(--muted)}
+  .detail-box ul{padding-left:20px;margin:0}
+  .detail-box li{margin-bottom:8px}
+  .slides{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+  .slide{padding:18px 20px}
+  .slide .n{font-family:var(--serif);color:var(--seal);font-size:var(--fs-6);font-weight:700}
+  .slide h4{font-size:var(--fs-4);margin:6px 0 2px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag-row span{font-size:var(--fs-6);border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-5);color:var(--muted);margin-top:8px}
+  .back-link:hover{color:var(--seal)}
+  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;flex-wrap:wrap}
+  @media(max-width:768px){.detail-grid,.slides{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html" class="active">作品集</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="detail-hero reveal">
+    <div class="kicker">作品 03 · 视觉设计 / 演示网页</div>
+    <h1>谁定义了真相？</h1>
+    <a class="back-link" href="index01.html">← 返回作品集</a>
+  </div>
+
+  <div class="detail-grid">
+    <div class="paper-card detail-box reveal">
+      <h3>项目概述</h3>
+      <p>以剧集《喜鹊谋杀案》为切口，制作一份关于新闻叙事与事实核查的 8 页演示网页。全篇采用统一的红黑白剪纸视觉语言，把抽象传播理论可视化。</p>
+      <div class="tag-row">
+        <span>视觉叙事</span><span>信息可视化</span><span>单文件网页</span><span>键盘翻页</span>
+      </div>
+    </div>
+
+    <div class="paper-card detail-box reveal">
+      <h3>设计要点</h3>
+      <ul>
+        <li><b>风格贯穿</b>：取剧集片头的剪纸语言，喜鹊剪影、打字机、红线线索板统一全篇。</li>
+        <li><b>结构清晰</b>：封面 → 目录 → 双重现场 → 理论透镜 → 核查四步 → 框架实验 → 媒介伦理 → 收尾。</li>
+        <li><b>自包含</b>：单文件 HTML，无外链依赖，可直接托管与打印。</li>
+        <li><b>多端可用</b>：支持键盘、触屏翻页与缩放适配。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slides">
+    <div class="slide paper-card reveal"><div class="n">01 / 08</div><h4>封面</h4></div>
+    <div class="slide paper-card reveal"><div class="n">02 / 08</div><h4>卷宗目录</h4></div>
+    <div class="slide paper-card reveal"><div class="n">03 / 08</div><h4>双重现场 · 拟态环境</h4></div>
+    <div class="slide paper-card reveal"><div class="n">04 / 08</div><h4>理论透镜</h4></div>
+    <div class="slide paper-card reveal"><div class="n">05 / 08</div><h4>事实核查四步</h4></div>
+    <div class="slide paper-card reveal"><div class="n">06 / 08</div><h4>标题框架实验</h4></div>
+    <div class="slide paper-card reveal"><div class="n">07 / 08</div><h4>媒介伦理</h4></div>
+    <div class="slide paper-card reveal"><div class="n">08 / 08</div><h4>收尾金句</h4></div>
+  </div>
+
+  <div class="pager">
+    <a class="btn btn-ghost" href="index03.html">← 上一个</a>
+    <a class="btn btn-primary" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E8%B0%81%E5%AE%9A%E4%B9%89%E4%BA%86%E7%9C%9F%E7%9B%B8/" target="_blank" rel="noopener">查看在线作品 ↗</a>
+    <a class="btn btn-ghost" href="index05.html">下一个：沉默的螺旋 →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">交互</div>
+  <div>何江鑫 · 2025106059 · 新媒体交互设计</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

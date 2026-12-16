@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作品四：沉默的螺旋互动课堂">
+<title>沉默的螺旋 | 何江鑫</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail-hero{padding:60px 0 30px;text-align:center}
+  .detail-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal)}
+  .detail-hero h1{font-size:var(--fs-1);margin-top:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:20px}
+  .detail-box{padding:26px 28px}
+  .detail-box h3{font-size:var(--fs-3);margin-bottom:14px}
+  .detail-box p,.detail-box li{font-size:var(--fs-5);color:var(--muted)}
+  .detail-box ul{padding-left:20px;margin:0}
+  .detail-box li{margin-bottom:8px}
+  .mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:34px}
+  .mod{padding:24px}
+  .mod .num{font-family:var(--serif);color:var(--seal);font-size:var(--fs-3);font-weight:700}
+  .mod h4{font-size:var(--fs-4);margin:8px 0 6px}
+  .mod p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag-row span{font-size:var(--fs-6);border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-5);color:var(--muted);margin-top:8px}
+  .back-link:hover{color:var(--seal)}
+  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;flex-wrap:wrap}
+  @media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html" class="active">作品集</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="detail-hero reveal">
+    <div class="kicker">作品 04 · 交互设计 / 互动课堂</div>
+    <h1>沉默的螺旋</h1>
+    <a class="back-link" href="index01.html">← 返回作品集</a>
+  </div>
+
+  <div class="detail-grid">
+    <div class="paper-card detail-box reveal">
+      <h3>项目概述</h3>
+      <p>把传播学经典理论"沉默的螺旋"做成一页可操作的互动教材。读者不仅能读，还能亲手调节参数、观察螺旋形成过程，把抽象理论变成可体验的现象。</p>
+      <div class="tag-row">
+        <span>互动教材</span><span>Canvas 动画</span><span>模拟器</span><span>形成性练习</span>
+      </div>
+    </div>
+
+    <div class="paper-card detail-box reveal">
+      <h3>设计要点</h3>
+      <ul>
+        <li><b>四种模块</b>：图文讲解、动画微课、模拟器、反馈练习，层层递进。</li>
+        <li><b>可调参数</b>：真实意见比例、害怕孤立程度、媒体偏向三参数驱动模拟。</li>
+        <li><b>双线对比</b>：真实意见 vs 公开表达同屏呈现，直观看到沉默过程。</li>
+        <li><b>无障碍</b>：支持播放控制、进度拖拽与"减少动态效果"。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mod-grid">
+    <div class="mod paper-card reveal"><div class="num">01</div><h4>理论速览</h4><p>图文讲解与概念拆解</p></div>
+    <div class="mod paper-card reveal"><div class="num">02</div><h4>动画微课</h4><p>约 28 秒可视化讲解</p></div>
+    <div class="mod paper-card reveal"><div class="num">03</div><h4>螺旋模拟器</h4><p>三参数交互实验</p></div>
+    <div class="mod paper-card reveal"><div class="num">04</div><h4>反馈练习</h4><p>四道题即时反馈</p></div>
+  </div>
+
+  <div class="pager">
+    <a class="btn btn-ghost" href="index04.html">← 上一个</a>
+    <a class="btn btn-primary" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E6%B2%89%E9%BB%98%E7%9A%84%E8%9E%BA%E6%97%8B/" target="_blank" rel="noopener">查看在线作品 ↗</a>
+    <a class="btn btn-ghost" href="index01.html">全部作品 →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">交互</div>
+  <div>何江鑫 · 2025106059 · 新媒体交互设计</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

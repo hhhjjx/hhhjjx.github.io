@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作品二：我的个人灵感库">
+<title>我的个人灵感库 | 何江鑫</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail-hero{padding:60px 0 30px;text-align:center}
+  .detail-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal)}
+  .detail-hero h1{font-size:var(--fs-1);margin-top:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:20px}
+  .detail-box{padding:26px 28px}
+  .detail-box h3{font-size:var(--fs-3);margin-bottom:14px}
+  .detail-box p,.detail-box li{font-size:var(--fs-5);color:var(--muted)}
+  .detail-box ul{padding-left:20px;margin:0}
+  .detail-box li{margin-bottom:8px}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:34px}
+  .feature{padding:22px;text-align:center}
+  .feature .ico{font-family:var(--serif);font-size:34px;color:var(--seal);opacity:.6}
+  .feature h4{font-size:var(--fs-4);margin:10px 0 4px}
+  .feature p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag-row span{font-size:var(--fs-6);border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-5);color:var(--muted);margin-top:8px}
+  .back-link:hover{color:var(--seal)}
+  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;flex-wrap:wrap}
+  @media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html" class="active">作品集</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="detail-hero reveal">
+    <div class="kicker">作品 02 · 交互设计 / 灵感管理</div>
+    <h1>我的个人灵感库</h1>
+    <a class="back-link" href="index01.html">← 返回作品集</a>
+  </div>
+
+  <div class="detail-grid">
+    <div class="paper-card detail-box reveal">
+      <h3>项目概述</h3>
+      <p>一个面向创作者的个人灵感管理工具。把散落的想法、参考与素材按主题归类，用卡片式界面集中呈现，让"随手记、随时找"变得简单。</p>
+      <div class="tag-row">
+        <span>信息架构</span><span>分类导航</span><span>搜索</span><span>卡片界面</span>
+      </div>
+    </div>
+
+    <div class="paper-card detail-box reveal">
+      <h3>设计要点</h3>
+      <ul>
+        <li><b>左侧分类树</b>：按文件夹层级组织灵感，一眼看清全貌。</li>
+        <li><b>即时搜索</b>：顶部搜索框快速定位，减少翻找成本。</li>
+        <li><b>卡片预览</b>：关键信息前置，点击即可查看详情。</li>
+        <li><b>状态统计</b>：侧边栏显示条目数量，给使用者进度感。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature paper-card reveal"><div class="ico">类</div><h4>分类导航</h4><p>层级清晰，快速切换</p></div>
+    <div class="feature paper-card reveal"><div class="ico">搜</div><h4>关键词搜索</h4><p>即输即筛，精准定位</p></div>
+    <div class="feature paper-card reveal"><div class="ico">卡</div><h4>卡片浏览</h4><p>信息前置，一眼看懂</p></div>
+    <div class="feature paper-card reveal"><div class="ico">计</div><h4>数据概览</h4><p>数量统计，心中有数</p></div>
+  </div>
+
+  <div class="pager">
+    <a class="btn btn-ghost" href="index02.html">← 上一个</a>
+    <a class="btn btn-primary" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E4%B8%AA%E4%BA%BA%E7%81%B5%E6%84%9F%E5%BA%93/" target="_blank" rel="noopener">查看在线作品 ↗</a>
+    <a class="btn btn-ghost" href="index04.html">下一个：谁定义了真相 →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">交互</div>
+  <div>何江鑫 · 2025106059 · 新媒体交互设计</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

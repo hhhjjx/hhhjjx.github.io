@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作品集总览 · 何江鑫的新媒体交互设计课程作业">
+<title>作品集 | 何江鑫 · 新媒体交互设计</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* 本页专属样式 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;justify-content:center}
+  .filter-bar button{
+    font-family:var(--sans);font-size:var(--fs-6);padding:8px 18px;cursor:pointer;
+    background:var(--paper-2);color:var(--ink);border:1px solid var(--line);
+    border-radius:99px;transition:all .2s;
+  }
+  .filter-bar button:hover{border-color:var(--seal);color:var(--seal)}
+  .filter-bar button.active{background:var(--seal);color:var(--paper);border-color:var(--seal)}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+  .work{overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .work:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .work-cover{
+    aspect-ratio:16/10;display:grid;place-items:center;position:relative;
+    background:linear-gradient(135deg,#efe6d4,#e7dbc4);
+    border-bottom:1px solid var(--line);overflow:hidden;
+  }
+  .work-cover .glyph{font-family:var(--serif);font-size:64px;color:var(--seal);opacity:.35;transition:transform .4s}
+  .work:hover .work-cover .glyph{transform:scale(1.12) rotate(-6deg)}
+  .work-cover .num{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:13px;color:var(--muted)}
+  .work-body{padding:20px 22px 24px}
+  .work-cat{font-size:var(--fs-6);color:var(--seal);letter-spacing:.1em}
+  .work-body h3{font-size:var(--fs-3);margin:6px 0 10px}
+  .work-body p{font-size:var(--fs-5);color:var(--muted);margin:0 0 18px}
+  .work-body .more{font-size:var(--fs-5);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .work-body .more::after{content:"→";transition:transform .2s}
+  .work:hover .more::after{transform:translateX(5px)}
+  .page-hero{text-align:center;padding:66px 0 34px}
+  .page-hero h1{font-size:var(--fs-1)}
+  .page-hero p{color:var(--muted);margin:14px auto 0;max-width:620px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html" class="active">作品集</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero reveal">
+    <h1>作品集</h1>
+    <p>新媒体交互设计课程四次作业。每一件都是一次从问题到交互的完整实践。</p>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="filter-bar reveal" role="group" aria-label="作品分类筛选">
+      <button data-filter="all" class="active">全部 (4)</button>
+      <button data-filter="video">视频</button>
+      <button data-filter="interactive">交互设计</button>
+      <button data-filter="visual">视觉设计</button>
+    </div>
+
+    <div class="works">
+      <!-- 作品1 -->
+      <article class="work paper-card reveal" data-category="video">
+        <div class="work-cover"><span class="num">NO.01</span><span class="glyph">活</span></div>
+        <div class="work-body">
+          <span class="work-cat">视频 · 名著解读</span>
+          <h3>《活着》一分钟解读</h3>
+          <p>余华《活着》的短视频策划：从选题、12 镜头分镜到 AI 生图与成片合成。</p>
+          <a class="more" href="index02.html">查看详情</a>
+        </div>
+      </article>
+
+      <!-- 作品2 -->
+      <article class="work paper-card reveal" data-category="interactive">
+        <div class="work-cover"><span class="num">NO.02</span><span class="glyph">感</span></div>
+        <div class="work-body">
+          <span class="work-cat">交互设计 · 灵感管理</span>
+          <h3>我的个人灵感库</h3>
+          <p>带分类导航、关键词搜索与卡片浏览的个人灵感管理系统，信息架构清晰。</p>
+          <a class="more" href="index03.html">查看详情</a>
+        </div>
+      </article>
+
+      <!-- 作品3 -->
+      <article class="work paper-card reveal" data-category="visual">
+        <div class="work-cover"><span class="num">NO.03</span><span class="glyph">真</span></div>
+        <div class="work-body">
+          <span class="work-cat">视觉设计 · 演示网页</span>
+          <h3>谁定义了真相？</h3>
+          <p>从《喜鹊谋杀案》看新闻叙事与事实核查，8 页单文件交互演示网页。</p>
+          <a class="more" href="index04.html">查看详情</a>
+        </div>
+      </article>
+
+      <!-- 作品4 -->
+      <article class="work paper-card reveal" data-category="interactive">
+        <div class="work-cover"><span class="num">NO.04</span><span class="glyph">默</span></div>
+        <div class="work-body">
+          <span class="work-cat">交互设计 · 互动课堂</span>
+          <h3>沉默的螺旋</h3>
+          <p>传播学互动教材：图文讲解、Canvas 动画微课与可操作的螺旋形成模拟器。</p>
+          <a class="more" href="index05.html">查看详情</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">交互</div>
+  <div>何江鑫 · 2025106059 · 新媒体交互设计</div>
+</footer>
+
+<button class="btn btn-primary" data-to-top style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .3s" aria-label="返回顶部">↑ 顶部</button>
+<script src="js/main.js"></script>
+<script>
+  // 返回顶部按钮显隐（本页内联，避免影响其他页）
+  var t=document.querySelector('[data-to-top]');
+  if(t){window.addEventListener('scroll',function(){var s=window.scrollY>500;t.style.opacity=s?'1':'0';t.style.pointerEvents=s?'auto':'none'},
+    {passive:true});}
+</script>
+</body>
+</html>

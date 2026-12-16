@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="何江鑫 · 西北大学新闻传播学院网络与新媒体专业 · 个人简历与作品集">
+<title>何江鑫 · 个人简历与作品集</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ---------- 首页 Hero ---------- */
+  .hero{padding:78px 0 56px;position:relative;overflow:hidden}
+  .hero-inner{display:flex;align-items:center;gap:46px;flex-wrap:wrap}
+  .hero-copy{flex:1 1 380px}
+  .hero .kicker{font-size:var(--fs-6);letter-spacing:.24em;color:var(--seal);text-transform:uppercase}
+  .hero h1{font-size:clamp(40px,8vw,68px);margin:14px 0 6px;letter-spacing:4px}
+  .hero h1 .dot{color:var(--seal)}
+  .hero .role{font-size:var(--fs-4);color:var(--muted);margin:0 0 20px}
+  .hero .role b{color:var(--ink)}
+  .hero .intro{font-size:var(--fs-5);color:var(--muted);max-width:520px;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{flex:0 0 240px;display:grid;place-items:center}
+  .big-seal{
+    width:210px;height:210px;font-size:56px;line-height:1;
+    box-shadow:0 12px 30px rgba(178,58,46,.16);
+    animation:sealFloat 6s ease-in-out infinite;
+  }
+  .big-seal small{font-size:15px;letter-spacing:6px;display:block;margin-top:8px}
+  @keyframes sealFloat{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-10px)}}
+
+  /* ---------- 关于我 ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:stretch}
+  .about-text{padding:30px 32px}
+  .about-text p{color:var(--muted);margin:0 0 14px}
+  .about-text p:last-child{margin-bottom:0}
+  .facts{padding:26px 28px}
+  .fact{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .fact:last-child{border-bottom:none}
+  .fact .k{font-family:var(--serif);color:var(--seal);font-weight:700;min-width:52px}
+  .fact .v{color:var(--muted);font-size:var(--fs-5)}
+
+  /* ---------- 技能 ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .skill-group{padding:26px 26px 28px}
+  .skill-group h3{font-size:var(--fs-4);margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .skill-group h3 .ico{
+    width:30px;height:30px;border:1px solid var(--seal);border-radius:50%;
+    display:grid;place-items:center;font-size:14px;color:var(--seal);
+  }
+  .skill-group ul{list-style:none;padding:0;margin:0}
+  .skill-group li{
+    position:relative;padding-left:18px;margin-bottom:9px;
+    font-size:var(--fs-5);color:var(--muted);
+  }
+  .skill-group li::before{
+    content:"";position:absolute;left:0;top:11px;width:6px;height:6px;
+    border-radius:50%;background:var(--seal);opacity:.6;
+  }
+  .skill-group li b{color:var(--ink);font-weight:600}
+
+  /* ---------- 经历时间线 ---------- */
+  .timeline{position:relative;padding-left:30px;margin-top:8px}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:6px;bottom:6px;
+    width:2px;background:var(--line);
+  }
+  .tl-item{position:relative;padding:0 0 26px 4px}
+  .tl-item::before{
+    content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;
+    border-radius:50%;background:var(--paper);border:3px solid var(--seal);
+  }
+  .tl-item h4{font-size:var(--fs-4);margin-bottom:4px}
+  .tl-item .meta{font-size:var(--fs-6);color:var(--seal);margin-bottom:8px}
+  .tl-item p{font-size:var(--fs-5);color:var(--muted);margin:0}
+
+  /* ---------- 联系 ---------- */
+  .contact-wrap{text-align:center;padding:38px 30px}
+  .contact-wrap h3{font-size:var(--fs-3);margin-bottom:12px}
+  .contact-wrap p{color:var(--muted);margin:0 auto 22px;max-width:520px}
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .copy-btn.copied{background:#2e7d5b;border-color:#2e7d5b}
+
+  @media(max-width:768px){
+    .about-grid{grid-template-columns:1fr}
+    .hero-art{flex:1 1 100%;padding-top:10px}
+    .big-seal{width:150px;height:150px;font-size:40px}
+    .big-seal small{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html" class="active" data-section="top">简历</a>
+      <a href="index01.html">作品集</a>
+      <a href="#contact" data-section="contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top" data-nav-section>
+    <div class="wrap hero-inner">
+      <div class="hero-copy reveal">
+        <div class="kicker">Portfolio & Résumé · 2026</div>
+        <h1>何江鑫<span class="dot">.</span></h1>
+        <p class="role">西北大学 · 新闻传播学院 · <b>网络与新媒体专业</b></p>
+        <p class="intro">用内容连接人，用工具放大创意。这里是我四次课程作业与个人能力的集中展示。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index01.html">浏览作品集 →</a>
+          <a class="btn btn-ghost" href="#contact">联系我</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="seal big-seal">何江鑫<small>新媒体</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section class="section wrap" id="about" data-nav-section>
+    <div class="section-head reveal"><h2>关于我</h2><span class="en">About</span></div>
+    <div class="about-grid">
+      <div class="paper-card about-text reveal">
+        <p>我就读于<strong>西北大学新闻传播学院网络与新媒体专业</strong>，关注内容在数字媒介中的生产与传播方式，对短视频、交互叙事与 AIGC 工具的应用抱有持续兴趣。</p>
+        <p>在课程实践中，我习惯把想法落地成可体验的作品：从策划、设计到实现，完整走通一条创作链路。我相信好的新媒体作品既要有内容的温度，也要有交互的巧思。</p>
+      </div>
+      <div class="paper-card facts reveal">
+        <div class="fact"><span class="k">姓名</span><span class="v">何江鑫</span></div>
+        <div class="fact"><span class="k">学号</span><span class="v">2025106059</span></div>
+        <div class="fact"><span class="k">学院</span><span class="v">新闻传播学院</span></div>
+        <div class="fact"><span class="k">专业</span><span class="v">网络与新媒体</span></div>
+        <div class="fact"><span class="k">学校</span><span class="v">西北大学</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section class="section wrap" id="skills" data-nav-section>
+    <div class="section-head reveal"><h2>技能与工具</h2><span class="en">Skills & Tools</span></div>
+    <div class="skill-groups">
+      <div class="paper-card skill-group reveal">
+        <h3><span class="ico">AI</span> AI 大模型应用</h3>
+        <ul>
+          <li><b>豆包 · DeepSeek</b>：熟练运用大语言模型进行内容策划、文案撰写与思路发散</li>
+          <li><b>即梦</b>：AI 图像与视频生成，辅助视觉创意落地</li>
+          <li><b>WorkBuddy</b>：借助 AI 智能体完成代码编写、文档处理与自动化任务</li>
+          <li><b>提示词设计</b>：能围绕画面与叙事目标编写结构化生成提示词</li>
+        </ul>
+      </div>
+      <div class="paper-card skill-group reveal">
+        <h3><span class="ico">内</span> 内容创作</h3>
+        <ul>
+          <li><b>短视频策划</b>：选题、脚本、分镜与节奏设计</li>
+          <li><b>口播文案</b>：信息压缩与情绪钩子的设计</li>
+          <li><b>视觉叙事</b>：用统一视觉语言组织信息</li>
+          <li><b>事实核查</b>：新闻叙事与信息真伪辨识</li>
+        </ul>
+      </div>
+      <div class="paper-card skill-group reveal">
+        <h3><span class="ico">技</span> 技术与实现</h3>
+        <ul>
+          <li><b>HTML / CSS / JavaScript</b>：原生前端开发，响应式布局</li>
+          <li><b>交互设计</b>：筛选、反馈、动效与无障碍细节</li>
+          <li><b>GitHub Pages</b>：静态站点部署与版本管理</li>
+          <li><b>AIGC 工作流</b>：生图—生视频—剪辑的整合实践</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 经历 -->
+  <section class="section wrap" id="experience" data-nav-section>
+    <div class="section-head reveal"><h2>课程实践</h2><span class="en">Experience</span></div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <h4>《活着》一分钟名著解读视频</h4>
+        <div class="meta">课程作业 01 · 视频策划与 AIGC 生产</div>
+        <p>完成选题论证、12 镜头分镜设计与 AI 生图提示词，走通从策划到成片的短视频创作链路。</p>
+      </div>
+      <div class="tl-item reveal">
+        <h4>我的个人灵感库</h4>
+        <div class="meta">课程作业 02 · 交互设计</div>
+        <p>设计带分类导航、关键词搜索与卡片浏览的灵感管理工具，练习信息架构与界面设计。</p>
+      </div>
+      <div class="tl-item reveal">
+        <h4>谁定义了真相？</h4>
+        <div class="meta">课程作业 03 · 视觉设计与信息可视化</div>
+        <p>制作 8 页单文件演示网页，用统一的剪纸视觉语言呈现新闻叙事与事实核查主题。</p>
+      </div>
+      <div class="tl-item reveal">
+        <h4>沉默的螺旋 · 互动课堂</h4>
+        <div class="meta">课程作业 04 · 互动教材开发</div>
+        <p>将传播学理论做成可操作的互动网页，含 Canvas 动画微课与三参数螺旋形成模拟器。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="section wrap" id="contact" data-nav-section>
+    <div class="paper-card contact-wrap reveal">
+      <div class="seal seal-sm" style="margin-bottom:16px">联系</div>
+      <h3>期待与你交流</h3>
+      <p>如果你对我的作品或想法感兴趣，欢迎通过下面的方式联系我。</p>
+      <div class="contact-actions">
+        <button class="btn btn-primary copy-btn" data-copy-email="your.email@example.com" aria-label="复制邮箱">
+          <span class="copy-label">复制邮箱</span>
+        </button>
+        <a class="btn btn-ghost" href="https://github.com/hhhjjx" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+        <a class="btn btn-ghost" href="index01.html">查看作品集 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">何</div>
+  <div>何江鑫 · 2025106059 · 西北大学网络与新媒体 · 新媒体交互设计期末作业</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

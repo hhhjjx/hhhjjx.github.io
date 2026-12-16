@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作品一：《活着》一分钟名著解读视频">
+<title>《活着》一分钟解读 | 何江鑫</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail-hero{padding:60px 0 30px;text-align:center}
+  .detail-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal)}
+  .detail-hero h1{font-size:var(--fs-1);margin-top:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:20px}
+  .detail-box{padding:26px 28px}
+  .detail-box h3{font-size:var(--fs-3);margin-bottom:14px}
+  .detail-box p,.detail-box li{font-size:var(--fs-5);color:var(--muted)}
+  .detail-box ul{padding-left:20px;margin:0}
+  .detail-box li{margin-bottom:8px}
+  .shot-list{counter-reset:shot;list-style:none;padding:0;margin:0}
+  .shot-list li{position:relative;padding-left:34px;margin-bottom:10px;font-size:var(--fs-5);color:var(--muted)}
+  .shot-list li::before{
+    counter-increment:shot;content:"镜 " counter(shot);
+    position:absolute;left:0;top:1px;font-size:11px;color:var(--seal);
+    font-family:var(--serif);font-weight:700;
+  }
+  .full-section{margin-top:34px;padding:28px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag-row span{font-size:var(--fs-6);border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-5);color:var(--muted);margin-top:8px}
+  .back-link:hover{color:var(--seal)}
+  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;flex-wrap:wrap}
+  @media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html" class="active">作品集</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="detail-hero reveal">
+    <div class="kicker">作品 01 · 视频 / 名著解读</div>
+    <h1>《活着》一分钟解读</h1>
+    <a class="back-link" href="index01.html">← 返回作品集</a>
+  </div>
+
+  <div class="detail-grid">
+    <div class="paper-card detail-box reveal">
+      <h3>项目概述</h3>
+      <p>选取余华《活着》，把一部当代文学经典压缩成 1 分钟口播短视频。以福贵一生的坎坷为线索，讲述苦难与生命的韧性，面向普通观众做名著普及。</p>
+      <p style="margin-top:14px">从选题论证、分镜策划、AI 生图提示词，到字幕配音与成片合成，完整走通一条 AIGC 短视频生产链路。</p>
+      <div class="tag-row">
+        <span>选题策划</span><span>分镜设计</span><span>AI 生图</span><span>视频剪辑</span>
+      </div>
+    </div>
+
+    <div class="paper-card detail-box reveal">
+      <h3>设计要点</h3>
+      <ul>
+        <li><b>钩子前置</b>：开口即抛出"如果你觉得日子已经够难"，用情绪反差留人。</li>
+        <li><b>镜头节奏</b>：12 个镜头对应 6 段字幕，高潮段拆成 6 个独立事件镜头。</li>
+        <li><b>风格统一</b>：所有画面用符合时代背景的现实主义风格，保证视觉连贯。</li>
+        <li><b>竖屏适配</b>：9:16 画幅，时长控制在 1 分钟以内。</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="paper-card full-section reveal">
+    <h3 style="font-size:var(--fs-3);margin-bottom:16px">分镜结构</h3>
+    <ol class="shot-list">
+      <li>开场钩子：一句反问建立共情</li>
+      <li>人物登场：沧桑老人与昏黄老屋</li>
+      <li>命运转折：一系列事件镜头推进叙事</li>
+      <li>情绪高潮：苦难叠加，节奏最快</li>
+      <li>收束回望：生命韧性的落点</li>
+      <li>片尾点题：回扣书名，留有余味</li>
+    </ol>
+  </section>
+
+  <div class="pager">
+    <a class="btn btn-ghost" href="index01.html">← 全部作品</a>
+    <a class="btn btn-primary" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E4%BB%BB%E5%8A%A11/" target="_blank" rel="noopener">查看在线作品 ↗</a>
+    <a class="btn btn-ghost" href="index03.html">下一个：个人灵感库 →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">交互</div>
+  <div>何江鑫 · 2025106059 · 新媒体交互设计</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
