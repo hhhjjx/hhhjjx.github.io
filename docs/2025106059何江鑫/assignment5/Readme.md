@@ -22,13 +22,28 @@ assignment5/
 ├── index05.html        # 作品4 · 沉默的螺旋
 ├── css/style.css       # 全站样式与响应式
 ├── js/main.js          # 全站交互脚本
-├── Readme.md           # 本文件
-├── Brief.md            # 项目任务书
+├── Readme.md           # 说明书（本文件）
+├── Brief.md            # 任务书
 ├── PRD.md              # 产品需求文档
 ├── Plan.md             # 项目计划
 ├── Design.md           # 设计规范
+├── Skills.md           # 技能清单
+├── Agent.md            # Agent 行为准则
+├── Handoff.md          # 交接说明
+├── info.md             # 简历信息数据源
 └── 讲稿.md             # 汇报展示讲稿
 ```
+
+## 文档索引
+
+| 文档 | 作用 | 对应评分项 |
+|---|---|---|
+| Readme.md | 说明书 | 项目文档 · 说明书（5 分） |
+| Plan.md | 项目计划 | 项目文档 · 项目计划（5 分） |
+| Design.md | 设计规范 | 项目文档 · 设计规范（5 分） |
+| Brief.md / PRD.md / Skills.md / Agent.md / Handoff.md | 任务书、需求、技能、协作准则、交接说明 | 项目文档 · 其它 |
+| info.md | 简历信息数据源 | 数据 |
+| 讲稿.md | 汇报讲稿 | 汇报展示（20 分） |
 
 ## 本地运行
 
