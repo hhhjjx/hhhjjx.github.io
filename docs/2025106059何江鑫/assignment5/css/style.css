@@ -167,6 +167,24 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
   100%{transform:scale(1);opacity:.4}
 }
 
+/* ---------- 猫爪印点缀 ---------- */
+.paw{
+  position:absolute;display:block;background:var(--seal);pointer-events:none;user-select:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Cellipse cx='50' cy='64' rx='25' ry='21'/%3E%3Cellipse cx='20' cy='42' rx='9' ry='12' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='39' cy='25' rx='9' ry='13' transform='rotate(-8 39 25)'/%3E%3Cellipse cx='61' cy='25' rx='9' ry='13' transform='rotate(8 61 25)'/%3E%3Cellipse cx='80' cy='42' rx='9' ry='12' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Cellipse cx='50' cy='64' rx='25' ry='21'/%3E%3Cellipse cx='20' cy='42' rx='9' ry='12' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='39' cy='25' rx='9' ry='13' transform='rotate(-8 39 25)'/%3E%3Cellipse cx='61' cy='25' rx='9' ry='13' transform='rotate(8 61 25)'/%3E%3Cellipse cx='80' cy='42' rx='9' ry='12' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:.14;z-index:1;
+}
+/* 一串走过的脚印 */
+.paw-trail{position:absolute;left:5%;bottom:9%;display:flex;gap:18px;transform:rotate(-26deg);opacity:.15;pointer-events:none;z-index:1}
+.paw-trail .paw{position:relative;width:24px;height:24px;opacity:1}
+.paw-trail .paw:nth-child(even){transform:translateY(13px) rotate(9deg)}
+.paw-trail .paw:nth-child(odd){transform:rotate(-7deg)}
+/* 散落单爪 */
+.paw-a{top:7%;left:3%;width:34px;height:34px;transform:rotate(-20deg)}
+.paw-b{top:30%;right:4%;width:26px;height:26px;transform:rotate(16deg);opacity:.1}
+.paw-c{bottom:14%;right:7%;width:30px;height:30px;transform:rotate(-12deg)}
+@media(max-width:768px){.paw-trail{left:2%;bottom:6%;gap:12px}.paw-trail .paw{width:18px;height:18px}}
+
 /* 章节小提示 */
 .section-tip{font-size:var(--fs-6);color:var(--muted);margin:-18px 0 22px;letter-spacing:.05em}
 

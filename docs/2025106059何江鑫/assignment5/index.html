@@ -33,29 +33,40 @@
   .hero .role b{color:var(--ink)}
   .hero .intro{font-size:var(--fs-5);color:var(--muted);max-width:520px;margin:0 0 26px}
 
-  /* ---------- Hero 手作印章装饰（无照片） ---------- */
-  .hero-art{flex:0 0 250px;display:flex;justify-content:center;position:relative;z-index:2}
-  .seal-art{
-    width:236px;height:236px;position:relative;
-    display:grid;place-items:center;transform:rotate(-6deg);
-    transition:transform .5s cubic-bezier(.2,.7,.3,1);
+  /* ---------- Hero 拍立得照片 ---------- */
+  .hero-art{flex:0 0 262px;display:flex;justify-content:center;position:relative;z-index:2}
+  .polaroid{
+    width:236px;position:relative;background:#fbf8f1;padding:13px 13px 44px;
+    border:1px solid var(--line);box-shadow:0 16px 34px rgba(58,49,40,.18);
+    transform:rotate(3.5deg);transition:transform .5s cubic-bezier(.2,.7,.3,1);
   }
-  .hero-art:hover .seal-art{transform:rotate(0deg) scale(1.03)}
-  .seal-art .ring{position:absolute;inset:0;border:3px double var(--seal);border-radius:50%;opacity:.85}
-  .seal-art .ring.inner{inset:14px;border-width:1px;opacity:.5}
-  .seal-art .word{
-    font-family:var(--serif);font-weight:700;color:var(--seal);
-    font-size:46px;line-height:1.25;letter-spacing:8px;text-align:center;
+  .polaroid:hover{transform:rotate(-1deg) translateY(-6px) scale(1.02)}
+  .polaroid .pin{
+    position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    width:18px;height:18px;border-radius:50%;background:var(--seal);
+    box-shadow:inset -3px -3px 0 rgba(0,0,0,.14),0 3px 5px rgba(58,49,40,.25);z-index:3;
   }
-  .seal-art .word small{display:block;font-size:13px;letter-spacing:5px;margin-top:6px;color:var(--muted)}
-  .seal-art .orbit{position:absolute;font-size:18px;color:var(--seal);opacity:.6}
-  .seal-art .o1{top:-6px;left:50%}
-  .seal-art .o2{bottom:14px;right:-6px}
-  .seal-art .o3{bottom:8px;left:-4px;color:var(--muted)}
-  .seal-art .scribble{
-    position:absolute;bottom:-30px;font-family:"KaiTi","STKaiti","楷体",cursive;
-    color:var(--seal);font-size:15px;transform:rotate(4deg);white-space:nowrap;opacity:.8;
+  .polaroid img{
+    width:100%;height:250px;object-fit:cover;object-position:center 32%;
+    display:block;filter:saturate(.96) contrast(1.02);
   }
+  .polaroid .hand{
+    position:absolute;left:0;right:0;bottom:12px;text-align:center;
+    font-family:"KaiTi","STKaiti","楷体",cursive;color:var(--ink);
+    font-size:15px;transform:rotate(-2deg);letter-spacing:.04em;
+  }
+  .polaroid .seal-mini{
+    position:absolute;right:-18px;bottom:24px;width:56px;height:56px;
+    border:2px solid var(--seal);border-radius:50%;display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:22px;color:var(--seal);
+    transform:rotate(14deg);background:rgba(251,248,241,.9);
+    box-shadow:inset 0 0 0 3px rgba(251,248,241,.9),inset 0 0 0 4px var(--seal);
+  }
+  .polaroid .note-cat{
+    position:absolute;left:-52px;top:-16px;font-family:"KaiTi","STKaiti","楷体",cursive;
+    color:var(--seal);font-size:15px;transform:rotate(-12deg);white-space:nowrap;z-index:3;
+  }
+  .polaroid .note-arrow{position:absolute;left:-58px;top:12px;width:60px;height:34px;z-index:3;pointer-events:none}
 
   /* ---------- 章节序号徽章 ---------- */
   .section-head{display:flex;align-items:center;gap:14px;margin-bottom:30px}
@@ -126,9 +137,10 @@
 
   @media(max-width:768px){
     .about-grid{grid-template-columns:1fr}
-    .hero-art{flex:1 1 100%;padding-top:18px}
-    .seal-art{width:180px;height:180px}
-    .seal-art .word{font-size:34px}
+    .hero-art{flex:1 1 100%;padding-top:22px}
+    .polaroid{width:210px}
+    .polaroid img{height:222px}
+    .note-cat,.note-arrow{display:none}
     .section-head .en{display:none}
     .tl-head{flex-wrap:wrap}
     .tl-head .meta{margin-left:0;width:100%}
@@ -160,6 +172,9 @@
     <span class="doodle star star-a" aria-hidden="true">✦</span>
     <span class="doodle star star-b" aria-hidden="true">✧</span>
     <span class="doodle star star-c" aria-hidden="true">✦</span>
+    <span class="paw paw-a" aria-hidden="true"></span>
+    <span class="paw paw-b" aria-hidden="true"></span>
+    <div class="paw-trail" aria-hidden="true"><i class="paw"></i><i class="paw"></i><i class="paw"></i><i class="paw"></i></div>
     <div class="wrap hero-inner">
       <div class="hero-copy reveal">
         <div class="kicker">Portfolio & Résumé · 2026</div>
@@ -172,13 +187,18 @@
           <a class="btn btn-ghost" href="#contact">联系我</a>
         </div>
       </div>
-      <div class="hero-art reveal" aria-hidden="true">
-        <div class="seal-art">
-          <span class="ring"></span><span class="ring inner"></span>
-          <span class="word">何江鑫<small>NEW MEDIA</small></span>
-          <span class="orbit o1">✦</span><span class="orbit o2">✧</span><span class="orbit o3">✦</span>
-          <span class="scribble">一印一世界 · 一页一作品</span>
-        </div>
+      <div class="hero-art reveal">
+        <figure class="polaroid">
+          <span class="pin" aria-hidden="true"></span>
+          <span class="note-cat" aria-hidden="true">我的小猫 ✿</span>
+          <svg class="note-arrow" viewBox="0 0 60 34" fill="none" aria-hidden="true">
+            <path d="M6 4 C 20 6, 32 14, 46 26" stroke="var(--seal)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M40 24 L47 27 L43 19" stroke="var(--seal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <img src="assets/cat.jpg" alt="一只眯眼微笑、抱着爪子的布偶小猫">
+          <figcaption class="hand">它说：慢一点也没关系 ☺</figcaption>
+          <span class="seal-mini" aria-hidden="true">喵</span>
+        </figure>
       </div>
     </div>
   </section>
@@ -295,7 +315,8 @@
   <div class="wrap"><div class="ornament reveal" aria-hidden="true"><span>✦ ✦ ✦</span></div></div>
 
   <!-- 联系 -->
-  <section class="section wrap" id="contact" data-nav-section>
+  <section class="section wrap" id="contact" data-nav-section style="position:relative">
+    <span class="paw paw-c" aria-hidden="true"></span>
     <div class="paper-card contact-wrap reveal">
       <div class="postmark" aria-hidden="true">POST<br>2026<br>西北大学</div>
       <div class="seal seal-sm" style="margin-bottom:16px">联系</div>
