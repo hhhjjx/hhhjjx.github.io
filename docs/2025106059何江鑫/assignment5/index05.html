@@ -25,7 +25,6 @@
   .tag-row span{font-size:var(--fs-6);border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--muted)}
   .back-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-5);color:var(--muted);margin-top:8px}
   .back-link:hover{color:var(--seal)}
-  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;flex-wrap:wrap}
   @media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -85,9 +84,9 @@
   </div>
 
   <div class="pager">
-    <a class="btn btn-ghost" href="index04.html">← 上一个</a>
-    <a class="btn btn-primary" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E6%B2%89%E9%BB%98%E7%9A%84%E8%9E%BA%E6%97%8B/" target="_blank" rel="noopener">查看在线作品 ↗</a>
-    <a class="btn btn-ghost" href="index01.html">全部作品 →</a>
+    <a class="page-nav prev" href="index04.html" data-key="prev"><span class="pn-arrow">‹</span><span class="pn-text"><span class="pn-label">← 上一件</span><span class="pn-name">谁定义了真相</span></span></a>
+    <a class="btn btn-primary online-btn" href="https://hhhjjx.github.io/2025106059%E4%BD%95%E6%B1%9F%E9%91%AB/%E6%B2%89%E9%BB%98%E7%9A%84%E8%9E%BA%E6%97%8B/" target="_blank" rel="noopener">查看在线作品 ↗</a>
+    <a class="page-nav next placeholder" href="index01.html"><span class="pn-arrow">›</span><span class="pn-text"><span class="pn-label">已是最后一件</span><span class="pn-name">返回作品集</span></span></a>
   </div>
 </main>
 

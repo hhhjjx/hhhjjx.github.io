@@ -44,6 +44,65 @@
   .work.is-hidden{display:none}
   .work{animation:cardIn .4s ease both}
   @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- 翻页导览 ---------- */
+  .flipper{margin:8px 0 46px}
+  .flipper-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .flipper-head h2{font-size:var(--fs-3)}
+  .flipper-head .hint{font-size:var(--fs-6);color:var(--muted)}
+  .flip-stage{
+    position:relative;overflow:hidden;border:1px solid var(--line);
+    background:var(--paper-2);box-shadow:var(--shadow);border-radius:var(--radius);
+    min-height:260px;touch-action:pan-y;
+  }
+  .flip-slide{
+    display:grid;grid-template-columns:1fr 1.25fr;gap:0;
+    opacity:0;transform:translateX(34px);position:absolute;inset:0;
+    transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.3,1);
+    pointer-events:none;
+  }
+  .flip-slide.active{opacity:1;transform:none;position:relative;pointer-events:auto}
+  .flip-slide.out-left{transform:translateX(-34px)}
+  .flip-art{
+    background:linear-gradient(135deg,#efe6d4,#e3d4b8);
+    display:grid;place-items:center;position:relative;min-height:260px;
+    border-right:1px solid var(--line);overflow:hidden;
+  }
+  .flip-art::before{
+    content:"";position:absolute;width:190px;height:190px;border:2px dashed rgba(178,58,46,.25);border-radius:50%;
+  }
+  .flip-art .big-char{font-family:var(--serif);font-size:96px;color:var(--seal);opacity:.55;position:relative}
+  .flip-art .no{position:absolute;top:16px;left:18px;font-family:var(--serif);font-size:13px;color:var(--muted)}
+  .flip-art .star{position:absolute;bottom:18px;right:20px;font-size:20px;color:var(--seal);opacity:.5}
+  .flip-copy{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+  .flip-copy .cat{font-size:var(--fs-6);color:var(--seal);letter-spacing:.12em}
+  .flip-copy h3{font-size:var(--fs-2);margin:8px 0 12px}
+  .flip-copy p{font-size:var(--fs-5);color:var(--muted);margin:0 0 20px}
+  .flip-copy .btn{align-self:flex-start}
+  /* 控制条 */
+  .flip-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+  .flip-btn{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--seal);
+    background:var(--paper-2);color:var(--seal);font-size:20px;cursor:pointer;
+    display:grid;place-items:center;transition:all .2s;
+  }
+  .flip-btn:hover{background:var(--seal);color:var(--paper);transform:scale(1.08)}
+  .flip-dots{display:flex;gap:10px}
+  .flip-dot{
+    width:11px;height:11px;border-radius:50%;border:1px solid var(--seal);
+    background:transparent;cursor:pointer;padding:0;transition:all .25s;
+  }
+  .flip-dot.active{background:var(--seal);transform:scale(1.25)}
+  .flip-count{font-family:var(--serif);font-size:var(--fs-6);color:var(--muted);min-width:52px;text-align:center}
+  @media(max-width:768px){
+    .flip-slide{grid-template-columns:1fr}
+    .flip-art{min-height:150px;border-right:none;border-bottom:1px solid var(--line)}
+    .flip-art .big-char{font-size:64px}
+    .flip-art::before{width:120px;height:120px}
+    .flip-copy{padding:20px 22px}
+    .flip-head .hint{display:none}
+    .flipper-head{flex-direction:column;gap:2px}
+  }
 </style>
 </head>
 <body>
@@ -71,6 +130,43 @@
     <h1>作品集</h1>
     <p>新媒体交互设计课程四次作业。每一件都是一次从问题到交互的完整实践。</p>
   </div>
+
+  <!-- 翻页导览 -->
+  <section class="flipper reveal" aria-roledescription="轮播" aria-label="作品翻页导览">
+    <div class="flipper-head"><h2>作品导览</h2><span class="hint">← 点击按钮、按方向键或在手机上滑动切换 →</span></div>
+    <div class="flip-stage" id="flipStage">
+      <article class="flip-slide active" data-index="0">
+        <div class="flip-art"><span class="no">NO.01</span><span class="big-char">活</span><span class="star">✦</span></div>
+        <div class="flip-copy"><span class="cat">视频 · 名著解读</span><h3>《活着》一分钟解读</h3>
+          <p>余华《活着》的短视频策划：从选题、12 镜头分镜到 AI 生图与成片合成。</p>
+          <a class="btn btn-primary" href="index02.html">查看详情 →</a></div>
+      </article>
+      <article class="flip-slide" data-index="1">
+        <div class="flip-art"><span class="no">NO.02</span><span class="big-char">感</span><span class="star">✧</span></div>
+        <div class="flip-copy"><span class="cat">交互设计 · 灵感管理</span><h3>我的个人灵感库</h3>
+          <p>带分类导航、关键词搜索与卡片浏览的个人灵感管理系统，信息架构清晰。</p>
+          <a class="btn btn-primary" href="index03.html">查看详情 →</a></div>
+      </article>
+      <article class="flip-slide" data-index="2">
+        <div class="flip-art"><span class="no">NO.03</span><span class="big-char">真</span><span class="star">✦</span></div>
+        <div class="flip-copy"><span class="cat">视觉设计 · 演示网页</span><h3>谁定义了真相？</h3>
+          <p>从《喜鹊谋杀案》看新闻叙事与事实核查，8 页单文件交互演示网页。</p>
+          <a class="btn btn-primary" href="index04.html">查看详情 →</a></div>
+      </article>
+      <article class="flip-slide" data-index="3">
+        <div class="flip-art"><span class="no">NO.04</span><span class="big-char">默</span><span class="star">✧</span></div>
+        <div class="flip-copy"><span class="cat">交互设计 · 互动课堂</span><h3>沉默的螺旋</h3>
+          <p>传播学互动教材：图文讲解、Canvas 动画微课与可操作的螺旋形成模拟器。</p>
+          <a class="btn btn-primary" href="index05.html">查看详情 →</a></div>
+      </article>
+    </div>
+    <div class="flip-controls">
+      <button class="flip-btn" id="flipPrev" aria-label="上一件作品">‹</button>
+      <div class="flip-dots" id="flipDots" role="tablist" aria-label="选择作品"></div>
+      <button class="flip-btn" id="flipNext" aria-label="下一件作品">›</button>
+      <span class="flip-count" id="flipCount">01 / 04</span>
+    </div>
+  </section>
 
   <section class="section" style="padding-top:20px">
     <div class="filter-bar reveal" role="group" aria-label="作品分类筛选">

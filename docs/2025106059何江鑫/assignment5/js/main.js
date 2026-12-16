@@ -161,6 +161,94 @@
     });
   });
 
+  /* ---------- 作品翻页导览：点击 / 圆点 / 键盘 / 触摸滑动 ---------- */
+  var stage = document.getElementById('flipStage');
+  if (stage) {
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.flip-slide'));
+    var dotsBox = document.getElementById('flipDots');
+    var counter = document.getElementById('flipCount');
+    var prevBtn = document.getElementById('flipPrev');
+    var nextBtn = document.getElementById('flipNext');
+    var idx = 0, total = slides.length;
+
+    // 生成圆点
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.className = 'flip-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 件作品');
+      dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      dot.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(dot);
+    });
+    var dots = Array.prototype.slice.call(dotsBox.children);
+
+    function go(n) {
+      idx = (n + total) % total; // 循环翻页
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === idx);
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === idx);
+        d.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      if (counter) counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    }
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+
+    // 键盘左右键（仅当导览在视口内时响应，避免干扰页面其它操作）
+    document.addEventListener('keydown', function (e) {
+      var rect = stage.getBoundingClientRect();
+      var inView = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+      if (!inView) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    });
+
+    // 触摸滑动切换
+    var startX = null, startY = null;
+    stage.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+      startX = startY = null;
+    }, { passive: true });
+  }
+
+  /* ---------- 详情页：键盘 / 滑动翻页 ---------- */
+  var pager = document.querySelector('.pager');
+  if (pager) {
+    var prevLink = pager.querySelector('.page-nav.prev:not(.placeholder)');
+    var nextLink = pager.querySelector('.page-nav.next:not(.placeholder)');
+    // 键盘左右键翻页（忽略在链接/按钮上按方向键的默认值）
+    document.addEventListener('keydown', function (e) {
+      var target = e.target.tagName;
+      if (target === 'INPUT' || target === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft' && prevLink) { window.location.href = prevLink.href; }
+      else if (e.key === 'ArrowRight' && nextLink) { window.location.href = nextLink.href; }
+    });
+    // 触摸横向滑动翻页
+    var sx = null, sy = null;
+    document.addEventListener('touchstart', function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0 && nextLink) window.location.href = nextLink.href;
+        else if (dx > 0 && prevLink) window.location.href = prevLink.href;
+      }
+      sx = sy = null;
+    }, { passive: true });
+  }
+
   /* ---------- 星星点击彩蛋 ---------- */
   document.querySelectorAll('.star').forEach(function (star) {
     star.removeAttribute('aria-hidden');

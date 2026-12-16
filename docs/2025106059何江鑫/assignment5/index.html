@@ -33,22 +33,29 @@
   .hero .role b{color:var(--ink)}
   .hero .intro{font-size:var(--fs-5);color:var(--muted);max-width:520px;margin:0 0 26px}
 
-  /* 手写批注 + 箭头（指向照片） */
-  .scribble-note{position:absolute;font-family:"KaiTi","STKaiti","楷体",cursive;color:var(--seal);font-size:15px;transform:rotate(-8deg);white-space:nowrap;pointer-events:none;z-index:3}
-  .note-me{right:-30px;top:34%}
-  .note-arrow{position:absolute;right:-88px;top:calc(34% + 20px);width:88px;height:46px;z-index:3;pointer-events:none}
-
-  /* ---------- 照片位 ---------- */
+  /* ---------- Hero 手作印章装饰（无照片） ---------- */
   .hero-art{flex:0 0 250px;display:flex;justify-content:center;position:relative;z-index:2}
-  .photo-frame{width:220px;height:264px;position:relative;background:var(--paper-2);border:1px solid var(--line);padding:10px 10px 42px;box-shadow:0 14px 30px rgba(58,49,40,.14);transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.2,.7,.3,1)}
-  .photo-frame:hover{transform:rotate(0deg) translateY(-4px)}
-  .photo-frame .photo-window{width:100%;height:100%;overflow:hidden;position:relative;background:repeating-linear-gradient(45deg,rgba(178,58,46,.05) 0 8px,transparent 8px 16px),var(--paper);display:grid;place-items:center}
-  .photo-frame .photo-window img{width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0;z-index:2}
-  .photo-frame .photo-hint{text-align:center;color:var(--muted);font-size:var(--fs-6);font-family:var(--serif);line-height:2;z-index:1;padding:0 8px}
-  .photo-frame .photo-hint .big{font-size:34px;display:block;color:var(--seal);opacity:.5}
-  .photo-frame figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--serif);font-size:var(--fs-6);color:var(--muted);letter-spacing:.12em}
-  .photo-frame .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--seal);box-shadow:inset -2px -2px 0 rgba(0,0,0,.12),0 2px 4px rgba(58,49,40,.2)}
-  .paperclip{position:absolute;right:-14px;top:-16px;width:22px;height:62px;z-index:4;pointer-events:none;transform:rotate(18deg)}
+  .seal-art{
+    width:236px;height:236px;position:relative;
+    display:grid;place-items:center;transform:rotate(-6deg);
+    transition:transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  .hero-art:hover .seal-art{transform:rotate(0deg) scale(1.03)}
+  .seal-art .ring{position:absolute;inset:0;border:3px double var(--seal);border-radius:50%;opacity:.85}
+  .seal-art .ring.inner{inset:14px;border-width:1px;opacity:.5}
+  .seal-art .word{
+    font-family:var(--serif);font-weight:700;color:var(--seal);
+    font-size:46px;line-height:1.25;letter-spacing:8px;text-align:center;
+  }
+  .seal-art .word small{display:block;font-size:13px;letter-spacing:5px;margin-top:6px;color:var(--muted)}
+  .seal-art .orbit{position:absolute;font-size:18px;color:var(--seal);opacity:.6}
+  .seal-art .o1{top:-6px;left:50%}
+  .seal-art .o2{bottom:14px;right:-6px}
+  .seal-art .o3{bottom:8px;left:-4px;color:var(--muted)}
+  .seal-art .scribble{
+    position:absolute;bottom:-30px;font-family:"KaiTi","STKaiti","楷体",cursive;
+    color:var(--seal);font-size:15px;transform:rotate(4deg);white-space:nowrap;opacity:.8;
+  }
 
   /* ---------- 章节序号徽章 ---------- */
   .section-head{display:flex;align-items:center;gap:14px;margin-bottom:30px}
@@ -120,8 +127,8 @@
   @media(max-width:768px){
     .about-grid{grid-template-columns:1fr}
     .hero-art{flex:1 1 100%;padding-top:18px}
-    .photo-frame{width:190px;height:228px}
-    .scribble-note,.note-arrow{display:none}
+    .seal-art{width:180px;height:180px}
+    .seal-art .word{font-size:34px}
     .section-head .en{display:none}
     .tl-head{flex-wrap:wrap}
     .tl-head .meta{margin-left:0;width:100%}
@@ -165,24 +172,14 @@
           <a class="btn btn-ghost" href="#contact">联系我</a>
         </div>
       </div>
-      <figure class="hero-art reveal">
-        <span class="scribble-note note-me">这就是我 ↘</span>
-        <svg class="note-arrow" viewBox="0 0 90 46" fill="none" aria-hidden="true">
-          <path d="M6 6 C 30 4, 58 14, 78 34" stroke="var(--seal)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M70 32 L79 36 L74 26" stroke="var(--seal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="photo-frame">
-          <span class="pin" aria-hidden="true"></span>
-          <svg class="paperclip" viewBox="0 0 22 62" fill="none" aria-hidden="true">
-            <path d="M11 54 V14 a7 7 0 0 1 14 0 V44 a11 11 0 0 1 -22 0 V18" stroke="#9a9080" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <div class="photo-window">
-            <div class="photo-hint"><span class="big">✦</span>照片位<br>把照片放到<br>assets/photo.jpg</div>
-            <img src="assets/photo.jpg" alt="何江鑫的照片" onerror="this.style.display='none'">
-          </div>
-          <figcaption>HE JIANGXIN · 2026</figcaption>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="seal-art">
+          <span class="ring"></span><span class="ring inner"></span>
+          <span class="word">何江鑫<small>NEW MEDIA</small></span>
+          <span class="orbit o1">✦</span><span class="orbit o2">✧</span><span class="orbit o3">✦</span>
+          <span class="scribble">一印一世界 · 一页一作品</span>
         </div>
-      </figure>
+      </div>
     </div>
   </section>
 

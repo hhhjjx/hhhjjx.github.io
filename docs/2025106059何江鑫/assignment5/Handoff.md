@@ -50,6 +50,6 @@ git push origin organize-assignments:main
 
 ## 五、已知事项
 
-- 首页 Hero 右侧预留照片位，默认显示占位图 `assets/photo.jpg`；用户可自行在 GitHub 网页把照片改名为 `photo.jpg` 上传覆盖即可显示，无需改代码。详细步骤见 `如何换照片.md`。
+- 首页 Hero 右侧为纯手作朱砂印章装饰，不使用个人照片；如需更换视觉元素，改 `index.html` 的 `.seal-art` 区块即可。
 - 邮箱已替换为真实地址 `2662795539@qq.com`，联系区同时展示明文并支持一键复制。
 - 测试基线：Playwright 验证 3 个代表页面零 JS 错误、390px 无溢出、筛选交互正确。改动后应重新跑一遍。
