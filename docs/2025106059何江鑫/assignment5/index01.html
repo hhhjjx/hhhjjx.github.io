@@ -34,12 +34,22 @@
   .work-body .more{font-size:var(--fs-5);font-weight:600;display:inline-flex;align-items:center;gap:6px}
   .work-body .more::after{content:"→";transition:transform .2s}
   .work:hover .more::after{transform:translateX(5px)}
-  .page-hero{text-align:center;padding:66px 0 34px}
+  .page-hero{text-align:center;padding:66px 0 34px;position:relative}
   .page-hero h1{font-size:var(--fs-1)}
   .page-hero p{color:var(--muted);margin:14px auto 0;max-width:620px}
+  /* 筛选结果提示 */
+  .filter-count{text-align:center;font-size:var(--fs-6);color:var(--muted);margin:-16px 0 22px;min-height:18px}
+  .filter-count b{color:var(--seal)}
+  /* 卡片筛选退场/入场 */
+  .work.is-hidden{display:none}
+  .work{animation:cardIn .4s ease both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<!-- 滚动进度条 -->
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap nav">
@@ -55,6 +65,9 @@
 
 <main class="wrap">
   <div class="page-hero reveal">
+    <span class="doodle star star-a" aria-hidden="true">✦</span>
+    <span class="doodle star star-b" aria-hidden="true">✧</span>
+    <span class="doodle star star-c" aria-hidden="true">✦</span>
     <h1>作品集</h1>
     <p>新媒体交互设计课程四次作业。每一件都是一次从问题到交互的完整实践。</p>
   </div>
@@ -66,6 +79,7 @@
       <button data-filter="interactive">交互设计</button>
       <button data-filter="visual">视觉设计</button>
     </div>
+    <p class="filter-count reveal" aria-live="polite">共 <b>4</b> 件作品</p>
 
     <div class="works">
       <!-- 作品1 -->

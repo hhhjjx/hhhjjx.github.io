@@ -140,6 +140,36 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
   transform:rotate(-9deg);
 }
 
+/* ---------- 滚动进度条 ---------- */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:var(--seal);box-shadow:0 0 6px rgba(178,58,46,.5);
+  transition:width .1s linear;
+}
+
+/* ---------- 手作星星点缀 ---------- */
+.doodle{position:absolute;color:var(--seal);pointer-events:none;user-select:none;line-height:1}
+.star{animation:twinkle 4s ease-in-out infinite}
+.star-a{top:16%;right:6%;font-size:30px;transform:rotate(12deg)}
+.star-b{top:40%;left:3%;font-size:20px;animation-delay:1.2s;color:var(--muted)}
+.star-c{bottom:12%;right:12%;font-size:24px;animation-delay:2.1s;transform:rotate(-15deg)}
+/* 只改透明度、不改位置，保证星星可稳定点击 */
+@keyframes twinkle{
+  0%,100%{opacity:.3}
+  50%{opacity:.85}
+}
+/* 星级点击彩蛋：装饰星可被点一下，弹出更多星 */
+.star{pointer-events:auto;cursor:pointer}
+.star.burst{animation:burst .6s ease-out}
+@keyframes burst{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.8) rotate(40deg);opacity:1}
+  100%{transform:scale(1);opacity:.4}
+}
+
+/* 章节小提示 */
+.section-tip{font-size:var(--fs-6);color:var(--muted);margin:-18px 0 22px;letter-spacing:.05em}
+
 /* ---------- 入场动效 ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}

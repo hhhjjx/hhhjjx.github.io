@@ -103,19 +103,28 @@
     });
   }
 
-  /* ---------- 作品分类筛选 ---------- */
+  /* ---------- 作品分类筛选（含结果计数） ---------- */
   var filterBtns = document.querySelectorAll('[data-filter]');
   var workCards = document.querySelectorAll('[data-category]');
+  var filterCount = document.querySelector('.filter-count');
   if (filterBtns.length && workCards.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var cat = btn.getAttribute('data-filter');
         filterBtns.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
+        var shown = 0;
         workCards.forEach(function (card) {
           var show = cat === 'all' || card.getAttribute('data-category') === cat;
           card.hidden = !show;
+          card.classList.toggle('is-hidden', !show);
+          if (show) shown++;
         });
+        if (filterCount) {
+          var label = btn.textContent.replace(/\s*\(\d+\)\s*/, '').trim();
+          filterCount.innerHTML = '当前显示 <b>' + shown + '</b> 件作品' +
+            (cat === 'all' ? '' : '（分类：' + label + '）');
+        }
       });
     });
   }
@@ -130,4 +139,62 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
+
+  /* ---------- 滚动进度条 ---------- */
+  var progress = document.querySelector('.scroll-progress');
+  if (progress) {
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+      progress.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+  /* ---------- 时间线 details 展开：给父级加样式类 ---------- */
+  document.querySelectorAll('.tl-item').forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      item.classList.toggle('open', item.open);
+    });
+  });
+
+  /* ---------- 星星点击彩蛋 ---------- */
+  document.querySelectorAll('.star').forEach(function (star) {
+    star.removeAttribute('aria-hidden');
+    star.setAttribute('role', 'button');
+    star.setAttribute('tabindex', '0');
+    star.setAttribute('aria-label', '点亮星星');
+    function spark() {
+      if (star.classList.contains('burst')) return;
+      star.classList.add('burst');
+      // 生成几颗小星四散
+      if (!reduceMotion) {
+        var rect = star.getBoundingClientRect();
+        for (var i = 0; i < 4; i++) {
+          var s = document.createElement('span');
+          s.className = 'doodle';
+          s.textContent = i % 2 ? '✧' : '✦';
+          s.style.cssText = 'position:fixed;left:' + (rect.left + rect.width / 2) + 'px;top:' +
+            (rect.top + rect.height / 2) + 'px;font-size:14px;color:var(--seal);z-index:99;pointer-events:none;transition:all .7s ease-out;opacity:1';
+          document.body.appendChild(s);
+          (function (el, ang) {
+            requestAnimationFrame(function () {
+              var dx = Math.cos(ang) * 46, dy = Math.sin(ang) * 46;
+              el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.4)';
+              el.style.opacity = '0';
+            });
+          })(s, (Math.PI * 2 / 4) * i);
+          window.setTimeout((function (el) { return function () { el.remove(); }; })(s), 800);
+        }
+      }
+      window.setTimeout(function () { star.classList.remove('burst'); }, 650);
+    }
+    star.addEventListener('click', spark);
+    star.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spark(); }
+    });
+  });
 })();

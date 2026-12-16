@@ -8,24 +8,60 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
   /* ---------- 首页 Hero ---------- */
-  .hero{padding:78px 0 56px;position:relative;overflow:hidden}
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden}
   .hero-inner{display:flex;align-items:center;gap:46px;flex-wrap:wrap}
-  .hero-copy{flex:1 1 380px}
+  .hero-copy{flex:1 1 380px;position:relative;z-index:2}
   .hero .kicker{font-size:var(--fs-6);letter-spacing:.24em;color:var(--seal);text-transform:uppercase}
-  .hero h1{font-size:clamp(40px,8vw,68px);margin:14px 0 6px;letter-spacing:4px}
-  .hero h1 .dot{color:var(--seal)}
-  .hero .role{font-size:var(--fs-4);color:var(--muted);margin:0 0 20px}
-  .hero .role b{color:var(--ink)}
-  .hero .intro{font-size:var(--fs-5);color:var(--muted);max-width:520px;margin:0 0 28px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-art{flex:0 0 240px;display:grid;place-items:center}
-  .big-seal{
-    width:210px;height:210px;font-size:56px;line-height:1;
-    box-shadow:0 12px 30px rgba(178,58,46,.16);
-    animation:sealFloat 6s ease-in-out infinite;
+  /* 主标题改为一句态度短句，名字退为署名，不再是大号 h1 */
+  .hero h1{font-size:clamp(28px,4.6vw,40px);margin:16px 0 10px;letter-spacing:1px;line-height:1.45}
+  .hero h1 em{font-style:normal;color:var(--seal);position:relative;white-space:nowrap}
+  .hero .byline{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:var(--serif);font-size:var(--fs-5);color:var(--ink);margin:0 0 6px;
   }
-  .big-seal small{font-size:15px;letter-spacing:6px;display:block;margin-top:8px}
-  @keyframes sealFloat{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-10px)}}
+  .hero .byline .name{
+    border-bottom:2px solid var(--seal);padding-bottom:2px;font-weight:700;
+  }
+  .hero .byline .sep{color:var(--line)}
+  .hero .role{font-size:var(--fs-5);color:var(--muted);margin:0 0 20px}
+  .hero .role b{color:var(--ink)}
+  .hero .intro{font-size:var(--fs-5);color:var(--muted);max-width:520px;margin:0 0 26px}
+
+  /* ---------- 照片位：用户自行替换 assets/photo.jpg 即可 ---------- */
+  .hero-art{flex:0 0 250px;display:flex;justify-content:center;position:relative;z-index:2}
+  .photo-frame{
+    width:220px;height:264px;position:relative;background:var(--paper-2);
+    border:1px solid var(--line);padding:10px 10px 42px;
+    box-shadow:0 14px 30px rgba(58,49,40,.14);
+    transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.2,.7,.3,1);
+  }
+  .photo-frame:hover{transform:rotate(0deg) translateY(-4px)}
+  .photo-frame .photo-window{
+    width:100%;height:100%;overflow:hidden;position:relative;
+    background:
+      repeating-linear-gradient(45deg,rgba(178,58,46,.05) 0 8px,transparent 8px 16px),
+      var(--paper);
+    display:grid;place-items:center;
+  }
+  .photo-frame .photo-window img{
+    width:100%;height:100%;object-fit:cover;object-position:center top;
+    position:absolute;inset:0;z-index:2;
+  }
+  /* 未放照片时的占位提示 */
+  .photo-frame .photo-hint{
+    text-align:center;color:var(--muted);font-size:var(--fs-6);
+    font-family:var(--serif);line-height:2;z-index:1;padding:0 8px;
+  }
+  .photo-frame .photo-hint .big{font-size:34px;display:block;color:var(--seal);opacity:.5}
+  .photo-frame figcaption{
+    position:absolute;left:0;right:0;bottom:12px;text-align:center;
+    font-family:var(--serif);font-size:var(--fs-6);color:var(--muted);letter-spacing:.12em;
+  }
+  .photo-frame .pin{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    width:16px;height:16px;border-radius:50%;
+    background:var(--seal);box-shadow:inset -2px -2px 0 rgba(0,0,0,.12),0 2px 4px rgba(58,49,40,.2);
+  }
 
   /* ---------- 关于我 ---------- */
   .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:stretch}
@@ -33,44 +69,70 @@
   .about-text p{color:var(--muted);margin:0 0 14px}
   .about-text p:last-child{margin-bottom:0}
   .facts{padding:26px 28px}
-  .fact{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .fact{
+    display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);
+    transition:padding-left .2s;
+  }
+  .fact:hover{padding-left:6px}
   .fact:last-child{border-bottom:none}
   .fact .k{font-family:var(--serif);color:var(--seal);font-weight:700;min-width:52px}
   .fact .v{color:var(--muted);font-size:var(--fs-5)}
 
   /* ---------- 技能 ---------- */
   .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-  .skill-group{padding:26px 26px 28px}
+  .skill-group{padding:26px 26px 28px;cursor:default}
   .skill-group h3{font-size:var(--fs-4);margin-bottom:16px;display:flex;align-items:center;gap:9px}
   .skill-group h3 .ico{
     width:30px;height:30px;border:1px solid var(--seal);border-radius:50%;
     display:grid;place-items:center;font-size:14px;color:var(--seal);
+    transition:transform .35s,background .35s,color .35s;
   }
+  .skill-group:hover h3 .ico{transform:rotate(12deg) scale(1.08);background:var(--seal);color:var(--paper)}
   .skill-group ul{list-style:none;padding:0;margin:0}
   .skill-group li{
     position:relative;padding-left:18px;margin-bottom:9px;
     font-size:var(--fs-5);color:var(--muted);
+    transition:transform .2s,color .2s;
   }
+  .skill-group li:hover{transform:translateX(4px);color:var(--ink)}
   .skill-group li::before{
     content:"";position:absolute;left:0;top:11px;width:6px;height:6px;
     border-radius:50%;background:var(--seal);opacity:.6;
   }
   .skill-group li b{color:var(--ink);font-weight:600}
 
-  /* ---------- 经历时间线 ---------- */
+  /* ---------- 经历时间线：点击展开详情 ---------- */
   .timeline{position:relative;padding-left:30px;margin-top:8px}
   .timeline::before{
     content:"";position:absolute;left:8px;top:6px;bottom:6px;
     width:2px;background:var(--line);
   }
-  .tl-item{position:relative;padding:0 0 26px 4px}
+  .tl-item{position:relative;padding:0 0 16px 4px}
   .tl-item::before{
     content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;
     border-radius:50%;background:var(--paper);border:3px solid var(--seal);
+    transition:transform .25s,background .25s;
   }
-  .tl-item h4{font-size:var(--fs-4);margin-bottom:4px}
-  .tl-item .meta{font-size:var(--fs-6);color:var(--seal);margin-bottom:8px}
-  .tl-item p{font-size:var(--fs-5);color:var(--muted);margin:0}
+  .tl-item.open::before{transform:scale(1.3);background:var(--seal)}
+  .tl-head{
+    display:flex;align-items:baseline;gap:10px;cursor:pointer;
+    padding:8px 10px;border-radius:var(--radius);transition:background .2s;
+    list-style:none;
+  }
+  .tl-head::-webkit-details-marker{display:none}
+  .tl-head:hover{background:rgba(178,58,46,.06)}
+  .tl-head h4{font-size:var(--fs-4);display:inline}
+  .tl-head .meta{font-size:var(--fs-6);color:var(--seal);margin-left:auto;white-space:nowrap}
+  .tl-head .chev{color:var(--muted);font-size:12px;transition:transform .3s}
+  .tl-item.open .chev{transform:rotate(90deg)}
+  .tl-detail{
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height .45s ease,opacity .35s ease,margin .35s;
+    margin:0 10px;
+  }
+  .tl-item.open .tl-detail{max-height:240px;opacity:1;margin:6px 10px 14px}
+  .tl-detail p{font-size:var(--fs-5);color:var(--muted);margin:0 0 10px}
+  .tl-detail a{font-size:var(--fs-6);border-bottom:1px dashed var(--seal)}
 
   /* ---------- 联系 ---------- */
   .contact-wrap{text-align:center;padding:38px 30px}
@@ -81,13 +143,18 @@
 
   @media(max-width:768px){
     .about-grid{grid-template-columns:1fr}
-    .hero-art{flex:1 1 100%;padding-top:10px}
-    .big-seal{width:150px;height:150px;font-size:40px}
-    .big-seal small{font-size:11px}
+    .hero-art{flex:1 1 100%;padding-top:18px}
+    .photo-frame{width:190px;height:228px}
+    .tl-head{flex-wrap:wrap}
+    .tl-head .meta{margin-left:0;width:100%}
+    .tl-head .chev{position:absolute;right:4px;top:10px}
   }
 </style>
 </head>
 <body>
+
+<!-- 滚动进度条 -->
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap nav">
@@ -104,10 +171,18 @@
 <main>
   <!-- Hero -->
   <section class="hero" id="top" data-nav-section>
+    <!-- 手作星星点缀 -->
+    <span class="doodle star star-a" aria-hidden="true">✦</span>
+    <span class="doodle star star-b" aria-hidden="true">✧</span>
+    <span class="doodle star star-c" aria-hidden="true">✦</span>
     <div class="wrap hero-inner">
       <div class="hero-copy reveal">
         <div class="kicker">Portfolio & Résumé · 2026</div>
-        <h1>何江鑫<span class="dot">.</span></h1>
+        <h1>把想法，<em>做成能体验的作品<span class="dot">.</span></em></h1>
+        <p class="byline">
+          <span>你好，我是</span><span class="name">何江鑫</span>
+          <span class="sep">/</span><span>Jiangxin He</span>
+        </p>
         <p class="role">西北大学 · 新闻传播学院 · <b>网络与新媒体专业</b></p>
         <p class="intro">用内容连接人，用工具放大创意。这里是我四次课程作业与个人能力的集中展示。</p>
         <div class="hero-actions">
@@ -115,9 +190,20 @@
           <a class="btn btn-ghost" href="#contact">联系我</a>
         </div>
       </div>
-      <div class="hero-art reveal">
-        <div class="seal big-seal">何江鑫<small>新媒体</small></div>
-      </div>
+      <figure class="hero-art reveal">
+        <div class="photo-frame">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="photo-window">
+            <div class="photo-hint">
+              <span class="big">✦</span>
+              照片位<br>把照片放到<br>assets/photo.jpg
+            </div>
+            <!-- 有照片时自动显示；没有也不影响页面 -->
+            <img src="assets/photo.jpg" alt="何江鑫的照片" onerror="this.style.display='none'">
+          </div>
+          <figcaption>HE JIANGXIN · 2026</figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -126,6 +212,7 @@
     <div class="section-head reveal"><h2>关于我</h2><span class="en">About</span></div>
     <div class="about-grid">
       <div class="paper-card about-text reveal">
+        <span class="tape" aria-hidden="true"></span>
         <p>我就读于<strong>西北大学新闻传播学院网络与新媒体专业</strong>，关注内容在数字媒介中的生产与传播方式，对短视频、交互叙事与 AIGC 工具的应用抱有持续兴趣。</p>
         <p>在课程实践中，我习惯把想法落地成可体验的作品：从策划、设计到实现，完整走通一条创作链路。我相信好的新媒体作品既要有内容的温度，也要有交互的巧思。</p>
       </div>
@@ -173,30 +260,51 @@
     </div>
   </section>
 
-  <!-- 经历 -->
+  <!-- 经历（点击展开详情） -->
   <section class="section wrap" id="experience" data-nav-section>
     <div class="section-head reveal"><h2>课程实践</h2><span class="en">Experience</span></div>
+    <p class="section-tip reveal">↓ 点击条目展开项目详情与在线链接</p>
     <div class="timeline">
-      <div class="tl-item reveal">
-        <h4>《活着》一分钟名著解读视频</h4>
-        <div class="meta">课程作业 01 · 视频策划与 AIGC 生产</div>
-        <p>完成选题论证、12 镜头分镜设计与 AI 生图提示词，走通从策划到成片的短视频创作链路。</p>
-      </div>
-      <div class="tl-item reveal">
-        <h4>我的个人灵感库</h4>
-        <div class="meta">课程作业 02 · 交互设计</div>
-        <p>设计带分类导航、关键词搜索与卡片浏览的灵感管理工具，练习信息架构与界面设计。</p>
-      </div>
-      <div class="tl-item reveal">
-        <h4>谁定义了真相？</h4>
-        <div class="meta">课程作业 03 · 视觉设计与信息可视化</div>
-        <p>制作 8 页单文件演示网页，用统一的剪纸视觉语言呈现新闻叙事与事实核查主题。</p>
-      </div>
-      <div class="tl-item reveal">
-        <h4>沉默的螺旋 · 互动课堂</h4>
-        <div class="meta">课程作业 04 · 互动教材开发</div>
-        <p>将传播学理论做成可操作的互动网页，含 Canvas 动画微课与三参数螺旋形成模拟器。</p>
-      </div>
+      <details class="tl-item reveal">
+        <summary class="tl-head">
+          <h4>《活着》一分钟名著解读视频</h4>
+          <span class="meta">作业 01 · 视频策划与 AIGC</span><span class="chev">›</span>
+        </summary>
+        <div class="tl-detail">
+          <p>完成选题论证、12 镜头分镜设计与 AI 生图提示词，走通从策划到成片的短视频创作链路。</p>
+          <a href="https://hhhjjx.github.io/2025106059何江鑫/任务1/" target="_blank" rel="noopener">查看作品 ↗</a>
+        </div>
+      </details>
+      <details class="tl-item reveal">
+        <summary class="tl-head">
+          <h4>我的个人灵感库</h4>
+          <span class="meta">作业 02 · 交互设计</span><span class="chev">›</span>
+        </summary>
+        <div class="tl-detail">
+          <p>设计带分类导航、关键词搜索与卡片浏览的灵感管理工具，练习信息架构与界面设计。</p>
+          <a href="https://hhhjjx.github.io/2025106059何江鑫/个人灵感库/" target="_blank" rel="noopener">查看作品 ↗</a>
+        </div>
+      </details>
+      <details class="tl-item reveal">
+        <summary class="tl-head">
+          <h4>谁定义了真相？</h4>
+          <span class="meta">作业 03 · 视觉设计</span><span class="chev">›</span>
+        </summary>
+        <div class="tl-detail">
+          <p>制作 8 页单文件演示网页，用统一的剪纸视觉语言呈现新闻叙事与事实核查主题。</p>
+          <a href="https://hhhjjx.github.io/2025106059何江鑫/谁定义了真相/" target="_blank" rel="noopener">查看作品 ↗</a>
+        </div>
+      </details>
+      <details class="tl-item reveal">
+        <summary class="tl-head">
+          <h4>沉默的螺旋 · 互动课堂</h4>
+          <span class="meta">作业 04 · 互动教材</span><span class="chev">›</span>
+        </summary>
+        <div class="tl-detail">
+          <p>将传播学理论做成可操作的互动网页，含 Canvas 动画微课与三参数螺旋形成模拟器。</p>
+          <a href="https://hhhjjx.github.io/2025106059何江鑫/沉默的螺旋/" target="_blank" rel="noopener">查看作品 ↗</a>
+        </div>
+      </details>
     </div>
   </section>
 
