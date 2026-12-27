@@ -9,6 +9,8 @@
 <style>
   /* ---------- 首页 Hero ---------- */
   .hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .ambient-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .skill-group{transition:transform .18s ease-out,box-shadow .25s}
   .hero::before{
     content:"HELLO";position:absolute;right:-18px;top:-10px;
     font-family:var(--serif);font-weight:700;font-size:clamp(120px,20vw,210px);
@@ -285,6 +287,7 @@
       <a href="index01.html">作品集</a>
       <a href="#game" data-section="game">玩一玩</a>
       <a href="#gallery3d" data-section="gallery3d">3D 展厅</a>
+      <a href="index08.html">圣诞树</a>
       <a href="#contact" data-section="contact">联系</a>
     </nav>
     <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
@@ -311,6 +314,7 @@
           <a class="btn btn-primary" href="index01.html">浏览作品集 →</a>
           <a class="btn btn-ghost" href="#game">玩小游戏 ✦</a>
           <a class="btn btn-ghost" href="#gallery3d">逛 3D 展厅</a>
+          <a class="btn btn-ghost" href="index08.html">拆圣诞礼物</a>
         </div>
       </div>
       <div class="hero-art reveal">
@@ -549,6 +553,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/ambient.js"></script>
 <script src="js/vendor/three.min.js"></script>
 <script src="js/gallery3d.js"></script>
 <script src="js/game.js"></script>
