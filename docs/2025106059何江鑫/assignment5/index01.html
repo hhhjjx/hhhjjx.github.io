@@ -45,7 +45,54 @@
   .work{animation:cardIn .4s ease both}
   @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-  /* ---------- 翻页导览 ---------- */
+  /* ---------- 3D 立体展台 ---------- */
+  .w3d-wrap{max-width:1000px;margin:8px auto 46px}
+  .w3d-shell{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:radial-gradient(circle at 50% 40%,#fbf7ef 0%,#efe5d2 62%,#e4d6bd 100%);
+    box-shadow:var(--shadow);overflow:hidden;touch-action:pan-y;
+  }
+  #w3dCanvas{display:block;width:100%;height:440px;cursor:grab}
+  #w3dCanvas:active{cursor:grabbing}
+  .w3d-hint{position:absolute;left:14px;top:14px;z-index:3;font-size:var(--fs-6);color:var(--muted);background:rgba(251,247,239,.85);border:1px solid var(--line);border-radius:99px;padding:5px 13px;pointer-events:none}
+  .w3d-viewtag{position:absolute;right:14px;top:14px;z-index:3;font-family:var(--serif);font-size:var(--fs-6);color:var(--seal);background:rgba(251,247,239,.85);border:1px solid var(--seal);border-radius:99px;padding:4px 12px;pointer-events:none}
+  .w3d-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid var(--seal);background:rgba(251,247,239,.9);color:var(--seal);font-size:24px;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+  .w3d-arrow:hover{background:var(--seal);color:var(--paper)}
+  .w3d-arrow.prev{left:14px}.w3d-arrow.next{right:14px}
+  .w3d-info{padding:18px 24px;background:var(--paper-2);border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .w3d-info .wi-no{font-family:var(--serif);font-size:var(--fs-3);color:var(--seal);font-weight:700;white-space:nowrap}
+  .w3d-info .wi-text{flex:1;min-width:200px}
+  .w3d-info .wi-text h2{font-size:var(--fs-3);margin-bottom:3px}
+  .w3d-info .wi-text p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .w3d-info .wi-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .w3d-info .mini-btn{font-family:var(--sans);font-size:var(--fs-6);padding:7px 14px;cursor:pointer;border:1px solid var(--seal);border-radius:99px;background:transparent;color:var(--seal);transition:all .2s;text-decoration:none;display:inline-grid;place-items:center}
+  .w3d-info .mini-btn:hover{background:var(--seal);color:var(--paper)}
+  .w3d-info .mini-btn.solid{background:var(--seal);color:var(--paper)}
+  .w3d-info .mini-btn.solid:hover{background:#8f2d23}
+  .w3d-dots{display:flex;gap:8px;justify-content:center;padding:14px 0 4px}
+  .w3d-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--seal);background:transparent;cursor:pointer;padding:0;transition:all .25s}
+  .w3d-dot.active{background:var(--seal);transform:scale(1.3)}
+  .w3d-count{font-family:var(--serif);font-size:var(--fs-6);color:var(--muted)}
+  /* 平面降级展板 */
+  .w3d-flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:22px}
+  .w3d-flat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s;color:inherit;text-decoration:none}
+  .w3d-flat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+  .wfc-art{aspect-ratio:16/10;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#fbf7ef,#efe5d2);border-bottom:1px solid var(--line)}
+  .wfc-art::before{content:"";position:absolute;width:130px;height:130px;border:2px dashed rgba(178,58,46,.25);border-radius:50%}
+  .wfc-no{position:absolute;top:12px;left:14px;font-family:var(--serif);font-size:12px;color:var(--muted)}
+  .wfc-char{font-family:var(--serif);font-size:72px;color:var(--seal);opacity:.8;position:relative}
+  .wfc-body{padding:12px 16px 16px}
+  .wfc-body h3{font-size:var(--fs-4);margin-bottom:4px}
+  .wfc-body p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .is-hidden{display:none!important}
+  @media(max-width:768px){
+    #w3dCanvas{height:340px}
+    .w3d-hint{font-size:11px;padding:4px 10px;left:10px;top:10px}
+    .w3d-arrow{width:38px;height:38px;font-size:20px}
+    .w3d-info{padding:14px 16px}
+  }
+
+  /* ---------- 翻页导览（备用样式） ---------- */
   .flipper{margin:8px 0 46px}
   .flipper-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
   .flipper-head h2{font-size:var(--fs-3)}
@@ -216,41 +263,29 @@
     <p>新媒体交互设计课程四次作业。每一件都是一次从问题到交互的完整实践。</p>
   </div>
 
-  <!-- 翻页导览 -->
-  <section class="flipper reveal" aria-roledescription="轮播" aria-label="作品翻页导览">
-    <div class="flipper-head"><h2>作品导览</h2><span class="hint">← 点击按钮、按方向键或在手机上滑动切换 →</span></div>
-    <div class="flip-stage" id="flipStage">
-      <article class="flip-slide active" data-index="0">
-        <div class="flip-art"><span class="no">NO.01</span><span class="big-char">活</span><span class="star">✦</span></div>
-        <div class="flip-copy"><span class="cat">视频 · 名著解读</span><h3>《活着》一分钟解读</h3>
-          <p>余华《活着》的短视频策划：从选题、12 镜头分镜到 AI 生图与成片合成。</p>
-          <a class="btn btn-primary" href="index02.html">查看详情 →</a></div>
-      </article>
-      <article class="flip-slide" data-index="1">
-        <div class="flip-art"><span class="no">NO.02</span><span class="big-char">感</span><span class="star">✧</span></div>
-        <div class="flip-copy"><span class="cat">交互设计 · 灵感管理</span><h3>我的个人灵感库</h3>
-          <p>带分类导航、关键词搜索与卡片浏览的个人灵感管理系统，信息架构清晰。</p>
-          <a class="btn btn-primary" href="index03.html">查看详情 →</a></div>
-      </article>
-      <article class="flip-slide" data-index="2">
-        <div class="flip-art"><span class="no">NO.03</span><span class="big-char">真</span><span class="star">✦</span></div>
-        <div class="flip-copy"><span class="cat">视觉设计 · 演示网页</span><h3>谁定义了真相？</h3>
-          <p>从《喜鹊谋杀案》看新闻叙事与事实核查，8 页单文件交互演示网页。</p>
-          <a class="btn btn-primary" href="index04.html">查看详情 →</a></div>
-      </article>
-      <article class="flip-slide" data-index="3">
-        <div class="flip-art"><span class="no">NO.04</span><span class="big-char">默</span><span class="star">✧</span></div>
-        <div class="flip-copy"><span class="cat">交互设计 · 互动课堂</span><h3>沉默的螺旋</h3>
-          <p>传播学互动教材：图文讲解、Canvas 动画微课与可操作的螺旋形成模拟器。</p>
-          <a class="btn btn-primary" href="index05.html">查看详情 →</a></div>
-      </article>
+  <!-- 3D 立体展台（作品导览） -->
+  <section class="w3d-wrap reveal" aria-label="作品 3D 立体展台">
+    <div class="flipper-head"><h2>作品导览 · 3D 展台</h2><span class="hint">← 拖拽旋转、按方向键或点击正中展板进入详情 →</span></div>
+    <div class="w3d-shell" id="w3dShell">
+      <span class="w3d-hint" id="w3dHint">← 拖拽旋转 · 点击正中展板查看详情 →</span>
+      <span class="w3d-viewtag" id="w3dViewtag">3D 模式</span>
+      <canvas id="w3dCanvas"></canvas>
+      <button class="w3d-arrow prev" id="w3dPrev" aria-label="上一件作品">‹</button>
+      <button class="w3d-arrow next" id="w3dNext" aria-label="下一件作品">›</button>
+
+      <!-- 平面降级展板（WebGL 不可用时启用） -->
+      <div class="w3d-flat is-hidden" id="w3dFlat" aria-label="平面作品展板"></div>
+
+      <div class="w3d-info" id="w3dInfo">
+        <span class="wi-no" id="w3dNo">01 / 04</span>
+        <div class="wi-text"><h2 id="w3dTitle">《活着》一分钟解读</h2><p id="w3dDesc">余华《活着》的短视频策划：从选题、12 镜头分镜到 AI 生图与成片合成。</p></div>
+        <div class="wi-actions">
+          <a class="mini-btn solid" id="w3dDetail" href="index02.html">查看详情 →</a>
+          <button class="mini-btn" id="w3dMode">切换平面展板</button>
+        </div>
+      </div>
     </div>
-    <div class="flip-controls">
-      <button class="flip-btn" id="flipPrev" aria-label="上一件作品">‹</button>
-      <div class="flip-dots" id="flipDots" role="tablist" aria-label="选择作品"></div>
-      <button class="flip-btn" id="flipNext" aria-label="下一件作品">›</button>
-      <span class="flip-count" id="flipCount">01 / 04</span>
-    </div>
+    <div class="w3d-dots" id="w3dDots" role="tablist" aria-label="选择作品"></div>
   </section>
 
   <section class="section" style="padding-top:20px">
@@ -424,6 +459,8 @@
 
 <button class="btn btn-primary" data-to-top style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .3s" aria-label="返回顶部">↑ 顶部</button>
 <script src="js/main.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/works3d.js"></script>
 <script>
   // 返回顶部按钮显隐（本页内联，避免影响其他页）
   var t=document.querySelector('[data-to-top]');
