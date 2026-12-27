@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="小猫接星星 · 何江鑫的互动小游戏">
+<title>小猫接星星 | 何江鑫 · 新媒体交互设计</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .page-hero{text-align:center;padding:56px 0 22px;position:relative}
+  .page-hero h1{font-size:var(--fs-1)}
+  .page-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal);margin-bottom:10px}
+  .page-hero p{color:var(--muted);margin:12px auto 0;max-width:600px}
+
+  .game-wrap{max-width:760px;margin:0 auto 30px;position:relative}
+  .game-shell{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden;
+  }
+  /* 顶部状态栏 */
+  .hud{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:4px 6px 14px;font-family:var(--serif);
+  }
+  .hud .hud-item{display:flex;align-items:baseline;gap:6px;font-size:var(--fs-5);color:var(--muted)}
+  .hud .hud-item b{font-size:var(--fs-3);color:var(--seal);font-weight:700;min-width:2ch}
+  .hud .hud-spacer{flex:1}
+  .hud .hearts{font-size:17px;letter-spacing:2px;color:var(--seal)}
+  .hud .hearts .lost{opacity:.22}
+  .hud .btns{display:flex;gap:8px}
+  .hud .mini-btn{
+    font-family:var(--sans);font-size:var(--fs-6);padding:6px 14px;cursor:pointer;
+    border:1px solid var(--seal);border-radius:99px;background:transparent;color:var(--seal);
+    transition:all .2s;
+  }
+  .hud .mini-btn:hover{background:var(--seal);color:var(--paper)}
+  .hud .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* 画布舞台 */
+  .stage{
+    position:relative;width:100%;border:1px solid var(--line);border-radius:var(--radius);
+    background:
+      radial-gradient(rgba(58,49,40,.05) 1px,transparent 1px),
+      radial-gradient(rgba(178,58,46,.025) 1px,transparent 1px),
+      linear-gradient(180deg,#fbf7ef,#f2e9d8);
+    background-size:8px 8px,14px 14px,100% 100%;
+    background-position:0 0,4px 6px,0 0;
+    overflow:hidden;touch-action:none;cursor:pointer;
+  }
+  #gameCanvas{display:block;width:100%;height:auto}
+
+  /* 覆盖层：开始 / 暂停 / 结束 */
+  .overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    background:rgba(244,237,224,.86);backdrop-filter:blur(3px);
+    padding:24px;z-index:5;transition:opacity .3s;
+  }
+  .overlay.hidden{opacity:0;pointer-events:none}
+  .overlay .seal-big{
+    width:76px;height:76px;border:3px double var(--seal);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--serif);font-weight:700;
+    font-size:30px;color:var(--seal);transform:rotate(-9deg);margin-bottom:18px;
+    box-shadow:inset 0 0 0 5px var(--paper-2);
+  }
+  .overlay h2{font-size:var(--fs-2);margin-bottom:10px}
+  .overlay p{font-size:var(--fs-5);color:var(--muted);margin:0 0 8px;max-width:420px}
+  .overlay .score-line{font-family:var(--serif);font-size:var(--fs-4);color:var(--ink);margin:10px 0 4px}
+  .overlay .score-line b{color:var(--seal);font-size:var(--fs-2)}
+  .overlay .btn{margin-top:18px}
+
+  .play-tips{
+    display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;
+    margin-top:16px;font-size:var(--fs-6);color:var(--muted);
+  }
+  .play-tips span{display:inline-flex;align-items:center;gap:6px}
+  .play-tips kbd{
+    font-family:var(--sans);font-size:11px;border:1px solid var(--line);
+    border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--paper-2);color:var(--ink);
+  }
+  .game-note{
+    max-width:760px;margin:0 auto;padding:20px 24px;
+    font-size:var(--fs-5);color:var(--muted);
+  }
+  .game-note h3{font-size:var(--fs-4);color:var(--ink);margin-bottom:8px}
+  @media(max-width:768px){
+    .page-hero{padding:42px 0 16px}
+    .game-shell{padding:12px}
+    .hud{gap:8px 12px}
+    .hud .hud-item b{font-size:var(--fs-4)}
+    .overlay .seal-big{width:62px;height:62px;font-size:24px;margin-bottom:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 滚动进度条 -->
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html">作品集</a>
+      <a href="index06.html" class="active">玩一玩</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap" style="position:relative">
+  <span class="doodle star star-a" aria-hidden="true">✦</span>
+  <span class="doodle star star-b" aria-hidden="true">✧</span>
+  <span class="doodle star star-c" aria-hidden="true">✦</span>
+  <span class="paw paw-a" aria-hidden="true"></span>
+  <span class="paw paw-b" aria-hidden="true"></span>
+
+  <div class="page-hero reveal">
+    <div class="kicker">Interlude · 互动小游戏</div>
+    <h1>小猫接星星</h1>
+    <p>让纸上的小猫动起来：接住落下的 ✦ 星星得分，躲开掉下来的墨点。轻松一下，也顺便试试网页里的交互手感。</p>
+  </div>
+
+  <section class="game-wrap reveal" aria-label="小猫接星星游戏">
+    <div class="game-shell">
+      <!-- 状态栏 -->
+      <div class="hud">
+        <span class="hud-item">得分 <b id="hudScore">0</b></span>
+        <span class="hud-item">最高 <b id="hudBest">0</b></span>
+        <span class="hud-item">剩余 <b id="hudTime">30</b>s</span>
+        <span class="hud-item hearts" id="hudHearts" aria-label="生命">♥♥♥</span>
+        <span class="hud-spacer"></span>
+        <span class="btns">
+          <button class="mini-btn" id="btnPause" disabled>暂停</button>
+          <button class="mini-btn" id="btnRestart">重来</button>
+        </span>
+      </div>
+
+      <!-- 游戏舞台 -->
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" width="720" height="420" aria-label="小猫接星星画布"></canvas>
+        <!-- 开始 / 暂停 / 结束 覆盖层 -->
+        <div class="overlay" id="overlay">
+          <div class="seal-big" id="overlaySeal">喵</div>
+          <h2 id="overlayTitle">来帮小猫接星星吧</h2>
+          <p id="overlayDesc">移动小猫接住 ✦ 星星，每颗 +10 分；碰到墨点会掉一颗心，接满 3 颗心就结束咯。</p>
+          <div class="score-line" id="overlayScore" hidden></div>
+          <button class="btn btn-primary" id="btnStart">开始游戏 →</button>
+        </div>
+      </div>
+
+      <div class="play-tips">
+        <span>🖱 鼠标 / 手指在画面里移动</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 或 <kbd>A</kbd><kbd>D</kbd> 控制方向</span>
+        <span><kbd>空格</kbd> 暂停 / 继续</span>
+      </div>
+    </div>
+
+    <div class="paper-card game-note reveal">
+      <h3>关于这个小游戏</h3>
+      <p>用原生 JavaScript 与 Canvas 手绘完成，没有引入任何游戏引擎：小猫、星星、墨点、纸纹都由代码逐帧绘制，配色沿用整个网站的宣纸米、墨棕与朱砂。它既是简历里的一个互动彩蛋，也是我在「交互反馈、状态管理与多端操控」上的一次练习。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">喵</div>
+  <div>何江鑫 · 新媒体交互设计 · 小猫接星星</div>
+</footer>
+
+<button class="btn btn-primary" data-to-top style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .3s" aria-label="返回顶部">↑ 顶部</button>
+<script src="js/main.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -103,6 +103,85 @@
     .flip-head .hint{display:none}
     .flipper-head{flex-direction:column;gap:2px}
   }
+
+  /* ---------- 互动彩蛋卡片 ---------- */
+  .game-teaser{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center;padding:26px 30px}
+  .gt-art{
+    height:180px;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(135deg,#efe6d4,#e5d7be);position:relative;overflow:hidden;
+    display:grid;place-items:center;
+  }
+  .gt-art::before{content:"";position:absolute;width:128px;height:128px;border:2px dashed rgba(178,58,46,.28);border-radius:50%}
+  .gt-cat{font-family:var(--serif);font-size:30px;color:var(--seal);position:relative;letter-spacing:.06em}
+  .gt-star{position:absolute;color:var(--seal);opacity:.65}
+  .gt-s1{top:18px;left:22px;font-size:22px}.gt-s2{top:26px;right:26px;font-size:18px}.gt-s3{bottom:20px;right:34px;font-size:16px}
+  .gt-cat-tag{font-size:var(--fs-6);color:var(--seal);letter-spacing:.12em}
+  .gt-copy h3{font-size:var(--fs-2);margin:6px 0 10px}
+  .gt-copy p{font-size:var(--fs-5);color:var(--muted);margin:0 0 18px;max-width:560px}
+  @media(max-width:768px){.game-teaser{grid-template-columns:1fr;padding:22px}.gt-art{height:140px}}
+
+  /* ---------- AI 创作展示区 ---------- */
+  .ai-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .ai-item{overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .ai-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .ai-item .ai-media{aspect-ratio:16/10;background:var(--paper-2);border-bottom:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .ai-item .ai-media img,.ai-item .ai-media video{width:100%;height:100%;object-fit:cover;display:block}
+  .ai-item .ai-body{padding:16px 20px 20px}
+  .ai-item .ai-body .ai-tag{font-size:var(--fs-6);color:var(--seal);letter-spacing:.1em}
+  .ai-item .ai-body h3{font-size:var(--fs-4);margin:5px 0 6px}
+  .ai-item .ai-body p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .ai-empty{
+    grid-column:1/-1;text-align:center;padding:38px 24px;color:var(--muted);
+    border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper-2);
+  }
+  .ai-empty .ai-empty-ico{font-size:28px;color:var(--seal);opacity:.6;display:block;margin-bottom:8px}
+  .ai-filter{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
+  .ai-filter button{
+    font-family:var(--sans);font-size:var(--fs-6);padding:7px 16px;cursor:pointer;
+    background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:99px;transition:all .2s;
+  }
+  .ai-filter button:hover{border-color:var(--seal);color:var(--seal)}
+  .ai-filter button.active{background:var(--seal);color:var(--paper);border-color:var(--seal)}
+  .ai-item{cursor:zoom-in}
+  .ai-item.is-hidden{display:none}
+  .ai-media{position:relative}
+  .ai-video-box{cursor:default}
+  .ai-badge{
+    position:absolute;top:10px;right:10px;font-size:11px;letter-spacing:.06em;
+    background:rgba(251,247,239,.92);color:var(--seal);border:1px solid var(--seal);
+    padding:2px 9px;border-radius:99px;pointer-events:none;
+  }
+  .ai-video-box video{object-fit:contain;background:#2b241d}
+
+  /* ---------- 灯箱 ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;background:rgba(34,28,22,.92);
+    display:flex;align-items:center;justify-content:center;padding:56px 64px;
+  }
+  .lightbox[hidden]{display:none}
+  .lb-inner{max-width:960px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .lb-media img,.lb-media video{
+    max-width:100%;max-height:72vh;display:block;border-radius:4px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);background:#1c1712;
+  }
+  .lb-caption{text-align:center;color:var(--paper)}
+  .lb-caption h3{font-size:var(--fs-3);margin-bottom:6px}
+  .lb-caption p{font-size:var(--fs-6);color:#d9cfc0;max-width:640px;margin:0 auto;line-height:1.7}
+  .lb-close,.lb-nav{
+    position:absolute;background:rgba(251,247,239,.12);color:var(--paper);
+    border:1px solid rgba(251,247,239,.3);cursor:pointer;transition:all .2s;
+    display:grid;place-items:center;
+  }
+  .lb-close:hover,.lb-nav:hover{background:var(--seal);border-color:var(--seal)}
+  .lb-close{top:16px;right:20px;width:42px;height:42px;border-radius:50%;font-size:26px;line-height:1}
+  .lb-nav{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:28px;line-height:1}
+  .lb-prev{left:16px}.lb-next{right:16px}
+  @media(max-width:768px){
+    .lightbox{padding:52px 14px}
+    .lb-nav{width:38px;height:38px;font-size:22px}
+    .lb-prev{left:8px}.lb-next{right:8px}
+    .lb-media img,.lb-media video{max-height:62vh}
+  }
 </style>
 </head>
 <body>
@@ -116,6 +195,7 @@
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">简历</a>
       <a href="index01.html" class="active">作品集</a>
+      <a href="index06.html">玩一玩</a>
       <a href="index.html#contact">联系</a>
     </nav>
     <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
@@ -225,6 +305,100 @@
       </article>
     </div>
   </section>
+
+  <!-- 互动彩蛋：小游戏 -->
+  <section class="section" style="padding-bottom:10px">
+    <div class="section-head reveal"><span class="sec-no">彩</span><h2>互动彩蛋</h2><span class="en">Play</span></div>
+    <div class="paper-card game-teaser reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="gt-art" aria-hidden="true">
+        <span class="gt-star gt-s1">✦</span><span class="gt-star gt-s2">✧</span><span class="gt-star gt-s3">✦</span>
+        <span class="gt-cat">=^･ω･^=</span>
+      </div>
+      <div class="gt-copy">
+        <span class="gt-cat-tag">原生 Canvas · 互动小游戏</span>
+        <h3>小猫接星星</h3>
+        <p>帮纸上的小猫接住落下的星星、躲开墨点。支持鼠标、触摸与方向键，还带最高分记录。点开玩一局，感受一下页面里的交互手感吧。</p>
+        <a class="btn btn-primary" href="index06.html">开始玩 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 创作展示区 -->
+  <section class="section" id="ai-lab" style="padding-bottom:10px">
+    <div class="section-head reveal"><span class="sec-no">创</span><h2>AI 创作实验室</h2><span class="en">AIGC Lab</span></div>
+    <p class="reveal" style="color:var(--muted);margin:-14px 0 20px">用豆包、即梦等 AI 工具生成的图像与视频实验。点击任意作品可放大查看。</p>
+
+    <div class="ai-filter reveal" role="group" aria-label="AI 作品筛选">
+      <button data-aifilter="all" class="active">全部 (8)</button>
+      <button data-aifilter="image">AI 图像 (7)</button>
+      <button data-aifilter="video">AI 视频 (1)</button>
+    </div>
+
+    <div class="ai-gallery" id="aiGallery">
+      <!-- 视频 -->
+      <article class="ai-item paper-card reveal" data-aitype="video" data-full="assets/ai/ai-showcase.mp4" data-kind="video" data-title="AI 动态影像" data-desc="用 AI 生成的 15 秒动态短片，探索从静态画面到动态叙事的转化。">
+        <div class="ai-media ai-video-box">
+          <video src="assets/ai/ai-showcase.mp4" poster="assets/ai/beach-family.webp" muted playsinline preload="metadata" controls></video>
+          <span class="ai-badge">▶ 视频</span>
+        </div>
+        <div class="ai-body"><span class="ai-tag">AIGC · 动态影像</span><h3>AI 动态影像</h3><p>一段 15 秒的 AI 生成短片，练习画面到动态叙事的转化。</p></div>
+      </article>
+
+      <!-- 图1 海边夕阳 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/beach-family.webp" data-kind="image" data-title="夕阳下的奔跑" data-desc="金色海岸线上，一家人迎着落日奔跑。用暖色调与长影营造治愈、温柔的家庭氛围。">
+        <div class="ai-media"><img src="assets/ai/beach-family.webp" alt="夕阳下海边一家人奔跑的暖色插画" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 暖色插画</span><h3>夕阳下的奔跑</h3><p>金色海岸与长影，用暖光讲一个关于陪伴的故事。</p></div>
+      </article>
+
+      <!-- 图2 水母锦鲤诗句 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/jellyfish-poem.webp" data-kind="image" data-title="沧波碧天长" data-desc="沧波漫卷碧天长，水母轻摇素练扬。锦鱼逐浪穿幽藻，贝蚌沉沙敛夜光。为诗句配上的深海意象。">
+        <div class="ai-media"><img src="assets/ai/jellyfish-poem.webp" alt="深海中发光的水母、锦鲤与诗句" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 诗意配图</span><h3>沧波碧天长</h3><p>为原创诗句生成的水母、锦鲤与珠贝共游的深海画面。</p></div>
+      </article>
+
+      <!-- 图3 巨鲸珊瑚诗句 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/whale-poem.webp" data-kind="image" data-title="深蓝起清鸣" data-desc="深蓝寂处起清鸣，巨鲸游过万潮平。珊瑚簇簇凝霞色，海星点点缀滩汀。以巨鲸与珊瑚呈现的海洋诗境。">
+        <div class="ai-media"><img src="assets/ai/whale-poem.webp" alt="深海巨鲸与珊瑚礁，配有诗句" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 诗意配图</span><h3>深蓝起清鸣</h3><p>巨鲸游过珊瑚礁，把一句诗变成可看见的深蓝空间。</p></div>
+      </article>
+
+      <!-- 图4 持百合的少女 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/lady-lily.webp" data-kind="image" data-title="百合与书" data-desc="拱廊、光环、百合与书卷，仿中世纪细密画与拉斐尔前派气质的人物创作。">
+        <div class="ai-media"><img src="assets/ai/lady-lily.webp" alt="中世纪风格手持百合与书的少女" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 古典人物</span><h3>百合与书</h3><p>拱廊与光环之间，尝试古典油画质感的静谧人物像。</p></div>
+      </article>
+
+      <!-- 图5 窗下读书 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/reading-lady.webp" data-kind="image" data-title="窗下读书" data-desc="竹影、书卷与远山楼阁，用工笔淡彩的国风语言描绘安静的阅读时刻。">
+        <div class="ai-media"><img src="assets/ai/reading-lady.webp" alt="古风女子在窗下读书的工笔画" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 国风工笔</span><h3>窗下读书</h3><p>竹影与远山之间，用淡彩工笔留住一个安静的下午。</p></div>
+      </article>
+
+      <!-- 图6 金枝纹样 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/floral-pattern.webp" data-kind="image" data-title="金枝纹样" data-desc="灰蓝底上的金色缠枝花草，适合作为包装、封面与页面装饰的连续纹样。">
+        <div class="ai-media"><img src="assets/ai/floral-pattern.webp" alt="灰蓝底金色缠枝花卉纹样" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 装饰纹样</span><h3>金枝纹样</h3><p>金色枝蔓与小白花，探索可复用的连续装饰图案。</p></div>
+      </article>
+
+      <!-- 图7 沉海古镜 -->
+      <article class="ai-item paper-card reveal" data-aitype="image" data-full="assets/ai/ancient-mirror.webp" data-kind="image" data-title="沉海古镜" data-desc="沉入汪洋的海兽葡萄镜，藏着大唐与四海相交的繁华印记。以文物想象连接历史与海洋。">
+        <div class="ai-media"><img src="assets/ai/ancient-mirror.webp" alt="海底的唐代海兽葡萄铜镜" loading="lazy"><span class="ai-badge">✦ 图像</span></div>
+        <div class="ai-body"><span class="ai-tag">AI 图像 · 文物想象</span><h3>沉海古镜</h3><p>用一面沉入海底的唐镜，把大唐与四海的故事视觉化。</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 灯箱放大预览 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品放大预览" hidden>
+    <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一件">‹</button>
+    <div class="lb-inner">
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-caption"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一件">›</button>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -239,6 +413,71 @@
   var t=document.querySelector('[data-to-top]');
   if(t){window.addEventListener('scroll',function(){var s=window.scrollY>500;t.style.opacity=s?'1':'0';t.style.pointerEvents=s?'auto':'none'},
     {passive:true});}
+
+  // AI 作品分类筛选
+  var aiBtns=document.querySelectorAll('[data-aifilter]');
+  var aiItems=document.querySelectorAll('[data-aitype]');
+  aiBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cat=btn.getAttribute('data-aifilter');
+      aiBtns.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var n=0;
+      aiItems.forEach(function(it){
+        var show=cat==='all'||it.getAttribute('data-aitype')===cat;
+        it.classList.toggle('is-hidden',!show);
+        if(show)n++;
+      });
+      visibleItems=Array.prototype.slice.call(aiItems).filter(function(it){return !it.classList.contains('is-hidden')});
+    });
+  });
+
+  // 灯箱放大预览
+  var lb=document.getElementById('lightbox');
+  var lbMedia=document.getElementById('lbMedia');
+  var lbTitle=document.getElementById('lbTitle');
+  var lbDesc=document.getElementById('lbDesc');
+  var visibleItems=Array.prototype.slice.call(aiItems);
+  var lbIdx=0;
+
+  function renderLb(){
+    var it=visibleItems[lbIdx];
+    if(!it)return;
+    var full=it.getAttribute('data-full');
+    var kind=it.getAttribute('data-kind');
+    lbMedia.innerHTML='';
+    if(kind==='video'){
+      var v=document.createElement('video');
+      v.src=full;v.controls=true;v.playsInline=true;
+      lbMedia.appendChild(v);
+    }else{
+      var im=document.createElement('img');
+      im.src=full;im.alt=it.getAttribute('data-title')||'';
+      lbMedia.appendChild(im);
+    }
+    lbTitle.textContent=it.getAttribute('data-title')||'';
+    lbDesc.textContent=it.getAttribute('data-desc')||'';
+  }
+  function openLb(idx){lbIdx=(idx+visibleItems.length)%visibleItems.length;renderLb();lb.hidden=false;document.body.style.overflow='hidden'}
+  function closeLb(){lb.hidden=true;lbMedia.innerHTML='';document.body.style.overflow=''}
+
+  aiItems.forEach(function(it){
+    if(it.getAttribute('data-aitype')==='video')return; // 视频卡片自带控件，不抢点击
+    it.addEventListener('click',function(){
+      var idx=visibleItems.indexOf(it);
+      if(idx>=0)openLb(idx);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  document.getElementById('lbPrev').addEventListener('click',function(){openLb(lbIdx-1)});
+  document.getElementById('lbNext').addEventListener('click',function(){openLb(lbIdx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowLeft')openLb(lbIdx-1);
+    else if(e.key==='ArrowRight')openLb(lbIdx+1);
+  });
 </script>
 </body>
 </html>

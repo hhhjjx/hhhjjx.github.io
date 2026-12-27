@@ -199,6 +199,8 @@
 
     // 键盘左右键（仅当导览在视口内时响应，避免干扰页面其它操作）
     document.addEventListener('keydown', function (e) {
+      var lb = document.getElementById('lightbox');
+      if (lb && !lb.hidden) return; // 灯箱打开时由其自身处理方向键
       var rect = stage.getBoundingClientRect();
       var inView = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
       if (!inView) return;
