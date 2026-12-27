@@ -327,8 +327,13 @@
 
     document.getElementById('g3dPrev').addEventListener('click', function () { select(current - 1); });
     document.getElementById('g3dNext').addEventListener('click', function () { select(current + 1); });
+    // 仅当 3D 展厅进入视口时响应方向键，避免与同页小游戏互相干扰
+    function inView() {
+      var r = shell.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.9 && r.bottom > window.innerHeight * 0.1;
+    }
     document.addEventListener('keydown', function (e) {
-      if (lb.hidden && mode === '3d' && !isTyping(e.target)) {
+      if (lb.hidden && mode === '3d' && inView() && !isTyping(e.target)) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1); }
       }

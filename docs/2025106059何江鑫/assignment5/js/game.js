@@ -382,7 +382,13 @@
     }
   }, { passive: false });
 
+  // 仅在游戏舞台进入视口时响应键盘，避免与同页 3D 展厅的方向键互相干扰
+  function inView() {
+    var r = stage.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.9 && r.bottom > window.innerHeight * 0.1;
+  }
   document.addEventListener('keydown', function (e) {
+    if (!inView()) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.left = true; if (state === 'playing') e.preventDefault(); }
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.right = true; if (state === 'playing') e.preventDefault(); }
     if (e.key === ' ' && (state === 'playing' || state === 'paused')) {
