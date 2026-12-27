@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3D 环形画廊 · 何江鑫的 AI 作品立体展厅">
+<title>3D 环形画廊 | 何江鑫 · 新媒体交互设计</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .page-hero{text-align:center;padding:54px 0 20px;position:relative}
+  .page-hero h1{font-size:var(--fs-1)}
+  .page-hero .kicker{font-size:var(--fs-6);letter-spacing:.2em;color:var(--seal);margin-bottom:10px}
+  .page-hero p{color:var(--muted);margin:12px auto 0;max-width:640px}
+
+  .gallery-wrap{max-width:1000px;margin:0 auto 20px}
+  .g3d-shell{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:
+      radial-gradient(circle at 50% 40%,#fbf7ef 0%,#efe5d2 62%,#e4d6bd 100%);
+    box-shadow:var(--shadow);overflow:hidden;touch-action:pan-y;
+  }
+  #g3dCanvas{display:block;width:100%;height:460px;cursor:grab}
+  #g3dCanvas:active{cursor:grabbing}
+  /* 顶部提示条 */
+  .g3d-hint{
+    position:absolute;left:14px;top:14px;z-index:3;
+    font-size:var(--fs-6);color:var(--muted);background:rgba(251,247,239,.85);
+    border:1px solid var(--line);border-radius:99px;padding:5px 13px;pointer-events:none;
+  }
+  .g3d-viewtag{
+    position:absolute;right:14px;top:14px;z-index:3;
+    font-family:var(--serif);font-size:var(--fs-6);color:var(--seal);
+    background:rgba(251,247,239,.85);border:1px solid var(--seal);
+    border-radius:99px;padding:4px 12px;pointer-events:none;
+  }
+  /* 左右旋转按钮 */
+  .g3d-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--seal);
+    background:rgba(251,247,239,.9);color:var(--seal);font-size:24px;cursor:pointer;
+    display:grid;place-items:center;transition:all .2s;
+  }
+  .g3d-arrow:hover{background:var(--seal);color:var(--paper)}
+  .g3d-arrow.prev{left:14px}.g3d-arrow.next{right:14px}
+  /* 当前作品信息卡 */
+  .g3d-info{
+    padding:18px 24px;background:var(--paper-2);border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .g3d-info .gi-no{font-family:var(--serif);font-size:var(--fs-3);color:var(--seal);font-weight:700;white-space:nowrap}
+  .g3d-info .gi-text{flex:1;min-width:200px}
+  .g3d-info .gi-text h2{font-size:var(--fs-3);margin-bottom:3px}
+  .g3d-info .gi-text p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .g3d-info .gi-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .g3d-info .mini-btn{
+    font-family:var(--sans);font-size:var(--fs-6);padding:7px 14px;cursor:pointer;
+    border:1px solid var(--seal);border-radius:99px;background:transparent;color:var(--seal);transition:all .2s;
+  }
+  .g3d-info .mini-btn:hover{background:var(--seal);color:var(--paper)}
+  .g3d-dots{display:flex;gap:8px;justify-content:center;padding:14px 0 4px}
+  .g3d-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--seal);background:transparent;cursor:pointer;padding:0;transition:all .25s}
+  .g3d-dot.active{background:var(--seal);transform:scale(1.3)}
+
+  /* 平面降级画廊 */
+  .flat-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:22px}
+  .flat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+  .flat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+  .flat-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .flat-card .fc-body{padding:12px 16px 16px}
+  .flat-card .fc-body h3{font-size:var(--fs-4);margin-bottom:3px}
+  .flat-card .fc-body p{font-size:var(--fs-6);color:var(--muted);margin:0}
+  .is-hidden{display:none!important}
+
+  .g3d-note{max-width:1000px;margin:0 auto;padding:18px 24px;font-size:var(--fs-5);color:var(--muted)}
+  .g3d-note h3{font-size:var(--fs-4);color:var(--ink);margin-bottom:8px}
+  /* 灯箱 */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(34,28,22,.92);display:flex;align-items:center;justify-content:center;padding:56px 64px}
+  .lightbox[hidden]{display:none}
+  .lb-inner{max-width:960px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .lb-media img,.lb-media video{max-width:100%;max-height:72vh;display:block;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#1c1712}
+  .lb-caption{text-align:center;color:var(--paper)}
+  .lb-caption h3{font-size:var(--fs-3);margin-bottom:6px}
+  .lb-caption p{font-size:var(--fs-6);color:#d9cfc0;max-width:640px;margin:0 auto;line-height:1.7}
+  .lb-close,.lb-nav{position:absolute;background:rgba(251,247,239,.12);color:var(--paper);border:1px solid rgba(251,247,239,.3);cursor:pointer;transition:all .2s;display:grid;place-items:center}
+  .lb-close:hover,.lb-nav:hover{background:var(--seal);border-color:var(--seal)}
+  .lb-close{top:16px;right:20px;width:42px;height:42px;border-radius:50%;font-size:26px;line-height:1}
+  .lb-nav{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:28px;line-height:1}
+  .lb-prev{left:16px}.lb-next{right:16px}
+  @media(max-width:768px){
+    .page-hero{padding:40px 0 16px}
+    #g3dCanvas{height:360px}
+    .g3d-hint{font-size:11px;padding:4px 10px;left:10px;top:10px}
+    .g3d-arrow{width:38px;height:38px;font-size:20px}
+    .g3d-info{padding:14px 16px}
+    .lightbox{padding:52px 14px}
+    .lb-nav{width:38px;height:38px;font-size:22px}
+    .lb-prev{left:8px}.lb-next{right:8px}
+    .lb-media img,.lb-media video{max-height:62vh}
+  }
+</style>
+</head>
+<body>
+
+<!-- 滚动进度条 -->
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">何</span> 何江鑫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">简历</a>
+      <a href="index01.html">作品集</a>
+      <a href="index06.html">玩一玩</a>
+      <a href="index07.html" class="active">3D 展厅</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="wrap" style="position:relative">
+  <span class="doodle star star-a" aria-hidden="true">✦</span>
+  <span class="doodle star star-b" aria-hidden="true">✧</span>
+  <span class="paw paw-a" aria-hidden="true"></span>
+
+  <div class="page-hero reveal">
+    <div class="kicker">3D Gallery · 环形展厅</div>
+    <h1>3D 环形画廊</h1>
+    <p>把 AI 作品放进一座可以转动的立体展厅：拖动或按方向键环视，点击正中的画作放大欣赏。若设备不支持 3D，会自动切换为平面画廊。</p>
+  </div>
+
+  <section class="gallery-wrap reveal" aria-label="3D 环形画廊">
+    <div class="g3d-shell" id="g3dShell">
+      <span class="g3d-hint" id="g3dHint">← 拖拽旋转 · 点击画作放大 →</span>
+      <span class="g3d-viewtag" id="g3dViewtag">3D 模式</span>
+      <canvas id="g3dCanvas"></canvas>
+      <button class="g3d-arrow prev" id="g3dPrev" aria-label="上一件">‹</button>
+      <button class="g3d-arrow next" id="g3dNext" aria-label="下一件">›</button>
+
+      <!-- 平面降级画廊（WebGL 不可用时启用） -->
+      <div class="flat-gallery is-hidden" id="flatGallery" aria-label="平面画廊"></div>
+
+      <div class="g3d-info" id="g3dInfo">
+        <span class="gi-no" id="giNo">01 / 08</span>
+        <div class="gi-text"><h2 id="giTitle">夕阳下的奔跑</h2><p id="giDesc">金色海岸与长影，用暖光讲一个关于陪伴的故事。</p></div>
+        <div class="gi-actions">
+          <button class="mini-btn" id="giZoom">放大查看</button>
+          <button class="mini-btn" id="giMode">切换平面画廊</button>
+        </div>
+      </div>
+    </div>
+    <div class="g3d-dots" id="g3dDots" role="tablist" aria-label="选择展品"></div>
+  </section>
+
+  <div class="paper-card g3d-note reveal">
+    <h3>关于这座 3D 展厅</h3>
+    <p>基于 Three.js 原生实现：8 件 AI 作品被排布成一个环形展台，展板带宣纸装裱边框与朱砂印点；支持鼠标拖拽、触摸滑动、方向键与按钮旋转，点击正对画作可放大。为兼顾性能与无障碍，限制了移动端像素比，并在设备不支持 WebGL 或用户偏好减少动态效果时，自动降级为同样内容的平面画廊。这是我在「三维空间交互与渐进增强」上的一次尝试。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="seal seal-sm">3D</div>
+  <div>何江鑫 · 新媒体交互设计 · 3D 环形画廊</div>
+</footer>
+
+<button class="btn btn-primary" data-to-top style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .3s" aria-label="返回顶部">↑ 顶部</button>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品放大预览" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一件">‹</button>
+  <div class="lb-inner">
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-caption"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+  </div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="下一件">›</button>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/gallery3d.js"></script>
+</body>
+</html>
