@@ -32,16 +32,16 @@
   var modalLink = document.getElementById('xmLink');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 礼物盒围挂位置（角度 / 半径 / 高度 / 缩放）
+  // 礼物盒围挂位置（角度 / 半径 / 高度 / 缩放）：贴合更高大树冠的外缘，尺寸与树形成协调比例
   var POS = [
-    { ang: 0.15,  r: 2.05, y: -1.55, s: 1.08 },
-    { ang: 1.95,  r: 2.00, y: -1.48, s: 1.04 },
-    { ang: 3.75,  r: 2.08, y: -1.58, s: 1.06 },
-    { ang: 5.40,  r: 1.98, y: -1.50, s: 1.02 },
-    { ang: 0.95,  r: 1.42, y: -0.35, s: 0.88 },
-    { ang: 2.95,  r: 1.40, y: -0.30, s: 0.88 },
-    { ang: 4.85,  r: 1.38, y: -0.38, s: 0.86 },
-    { ang: 1.85,  r: 0.85, y: 0.85,  s: 0.72 }
+    { ang: 0.15,  r: 2.62, y: -1.95, s: 0.74 },
+    { ang: 1.95,  r: 2.56, y: -1.88, s: 0.72 },
+    { ang: 3.75,  r: 2.64, y: -1.98, s: 0.74 },
+    { ang: 5.40,  r: 2.52, y: -1.90, s: 0.70 },
+    { ang: 0.95,  r: 1.82, y: -0.25, s: 0.62 },
+    { ang: 2.95,  r: 1.78, y: -0.18, s: 0.62 },
+    { ang: 4.85,  r: 1.76, y: -0.30, s: 0.60 },
+    { ang: 1.85,  r: 1.10, y: 1.35,  s: 0.52 }
   ];
 
   /* ---------- 当前礼物 & 圆点 ---------- */
@@ -139,7 +139,7 @@
   var renderer, scene, camera, treeGroup, giftObjs = [], starSprites = [], snow, topStar;
   var targetRotY = 0, rotY = 0, autoSpin = !reduceMotion, pauseSpinUntil = 0;
   var raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
-  function getHeight() { return window.innerWidth <= 768 ? 420 : 540; }
+  function getHeight() { return window.innerWidth <= 768 ? 480 : 620; }
 
   if (!has3d) {
     canvas.classList.add('is-hidden');
@@ -159,35 +159,35 @@
   // 松枝：一根带密集针叶的羽毛状枝条（根部在左侧）
   function makeBranchTexture() {
     var c = document.createElement('canvas');
-    c.width = 512; c.height = 256;
+    c.width = 512; c.height = 320;
     var g = c.getContext('2d');
     g.clearRect(0, 0, c.width, c.height);
     // 主枝
     g.strokeStyle = '#4A3828';
-    g.lineWidth = 6;
+    g.lineWidth = 7;
     g.lineCap = 'round';
     g.beginPath();
-    g.moveTo(18, 128);
-    g.quadraticCurveTo(240, 126, 492, 128);
+    g.moveTo(14, 160);
+    g.quadraticCurveTo(240, 154, 500, 160);
     g.stroke();
-    // 密集松针：沿主枝两侧向外放射，越靠尖端越短
+    // 密集松针：沿主枝两侧向外放射，越靠尖端越短，层次更厚
     var seed = 1337;
     function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    for (var i = 0; i < 340; i++) {
-      var t = Math.pow(rnd(), 0.75);
-      var bx = 26 + t * 462;
+    for (var i = 0; i < 620; i++) {
+      var t = Math.pow(rnd(), 0.68);
+      var bx = 20 + t * 476;
       var side = rnd() < 0.5 ? -1 : 1;
-      var taper = 1 - t * 0.72;
-      var len = (46 + rnd() * 54) * taper;
-      var spread = (0.55 + rnd() * 0.55) * side;
-      var ex = bx + len * (0.72 + rnd() * 0.28);
-      var ey = 128 + Math.sin(spread) * len + (rnd() - 0.5) * 10;
-      var light = Math.round(38 + rnd() * 46 + (1 - t) * 10);
-      g.strokeStyle = 'rgba(' + Math.round(18 + rnd() * 26) + ',' + light + ',' + Math.round(28 + rnd() * 28) + ',' + (0.72 + rnd() * 0.28) + ')';
-      g.lineWidth = 1.6 + rnd() * 1.6;
+      var taper = 1 - t * 0.62;
+      var len = (64 + rnd() * 74) * taper;
+      var spread = (0.52 + rnd() * 0.62) * side;
+      var ex = bx + len * (0.68 + rnd() * 0.30);
+      var ey = 160 + Math.sin(spread) * len + (rnd() - 0.5) * 12;
+      var light = Math.round(34 + rnd() * 48 + (1 - t) * 10);
+      g.strokeStyle = 'rgba(' + Math.round(14 + rnd() * 24) + ',' + light + ',' + Math.round(24 + rnd() * 26) + ',' + (0.78 + rnd() * 0.22) + ')';
+      g.lineWidth = 1.8 + rnd() * 2.0;
       g.beginPath();
-      g.moveTo(bx, 128);
-      g.quadraticCurveTo((bx + ex) / 2, (128 + ey) / 2 - side * 6, ex, ey);
+      g.moveTo(bx, 160);
+      g.quadraticCurveTo((bx + ex) / 2, (160 + ey) / 2 - side * 8, ex, ey);
       g.stroke();
     }
     var tex = new THREE.CanvasTexture(c);
@@ -356,20 +356,20 @@
       return;
     }
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(44, (canvas.clientWidth || 960) / getHeight(), 0.1, 100);
-    camera.position.set(0, 0.35, 10.2);
-    camera.lookAt(0, 0.15, 0);
+    camera = new THREE.PerspectiveCamera(46, (canvas.clientWidth || 960) / getHeight(), 0.1, 100);
+    camera.position.set(0, 0.45, 12.6);
+    camera.lookAt(0, 0.35, 0);
 
     // 光照：半球环境光 + 主平行光（投影）+ 暖色补光
     scene.add(new THREE.HemisphereLight(0xFFF6E2, 0x2B241B, 0.72));
     var dir = new THREE.DirectionalLight(0xFFF0CE, 1.25);
-    dir.position.set(5, 10, 7);
+    dir.position.set(6, 12, 8);
     dir.castShadow = true;
     dir.shadow.mapSize.set(isMobile ? 512 : 768, isMobile ? 512 : 768);
     dir.shadow.camera.near = 1;
-    dir.shadow.camera.far = 26;
-    dir.shadow.camera.left = -6; dir.shadow.camera.right = 6;
-    dir.shadow.camera.top = 7; dir.shadow.camera.bottom = -6;
+    dir.shadow.camera.far = 32;
+    dir.shadow.camera.left = -7; dir.shadow.camera.right = 7;
+    dir.shadow.camera.top = 9; dir.shadow.camera.bottom = -6;
     dir.shadow.bias = -0.0005;
     scene.add(dir);
     var warm = new THREE.PointLight(0xFFB85C, 0.9, 18);
@@ -382,16 +382,16 @@
     // 树干（带树皮纹理）
     var bark = makeBarkTexture();
     var trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.22, 0.34, 1.2, 16),
+      new THREE.CylinderGeometry(0.24, 0.38, 1.6, 16),
       new THREE.MeshStandardMaterial({ map: bark, roughness: 0.95, metalness: 0 })
     );
-    trunk.position.y = -2.35;
+    trunk.position.y = -2.65;
     trunk.castShadow = true; trunk.receiveShadow = true;
     treeGroup.add(trunk);
 
     // 松针枝条：分层螺旋排布，形成蓬松真实的树冠
     var branchTex = makeBranchTexture();
-    var branchGeo = new THREE.PlaneGeometry(1, 0.52);
+    var branchGeo = new THREE.PlaneGeometry(1, 0.62);
     // 共享材质池：避免每根枝条单独建材质，显著降低渲染与内存开销
     var branchMats = [0.72, 0.78, 0.84, 0.90].map(function (tint) {
       return new THREE.MeshStandardMaterial({
@@ -400,63 +400,77 @@
         roughness: 0.88, metalness: 0
       });
     });
-    var LAYERS = isMobile ? 10 : 16;
-    var yBottom = -2.15, yTop = 2.35;
+    // 所有松针片以 InstancedMesh 实例化渲染：4 个材质分组 = 4 次绘制，树冠茂密也不卡
+    var instLists = [[], [], [], []];
+    var dummy = new THREE.Object3D();
+    var mLocal = new THREE.Matrix4(), mDroop = new THREE.Matrix4(), mPivot = new THREE.Matrix4();
+    function addBranch(y, a, droopZ, len, coef, rx, rz, list) {
+      dummy.position.set(len * 0.5, 0, 0);
+      dummy.rotation.set(rx, 0, rz);
+      dummy.scale.set(len, len * coef, 1);
+      dummy.updateMatrix();
+      mLocal.copy(dummy.matrix);
+      mDroop.makeRotationZ(droopZ);
+      mPivot.makeRotationY(a);
+      mPivot.setPosition(0, y, 0);
+      list.push(new THREE.Matrix4().copy(mDroop).multiply(mLocal).premultiply(mPivot));
+    }
+    var LAYERS = isMobile ? 14 : 22;
+    var yBottom = -2.45, yTop = 3.35;
     for (var l = 0; l < LAYERS; l++) {
       var f = l / (LAYERS - 1);
       var y = yBottom + f * (yTop - yBottom);
-      var maxR = 2.85 * Math.pow(1 - f, 0.82) + 0.28;
-      var perLayer = Math.max(5, Math.round((isMobile ? 7 : 13) * (1 - f * 0.45)));
+      var maxR = 3.35 * Math.pow(1 - f, 0.82) + 0.22;
+      var perLayer = Math.max(6, Math.round((isMobile ? 11 : 19) * (1 - f * 0.36)));
       for (var m = 0; m < perLayer; m++) {
         var a = (m / perLayer) * Math.PI * 2 + l * 0.48;
         var len = maxR * (0.86 + ((l * 7 + m * 3) % 10) / 50);
-        var mat = branchMats[(l * 5 + m * 11) % branchMats.length]; // 深浅变化
-        var pivot = new THREE.Group();
-        pivot.position.y = y;
-        pivot.rotation.y = a;
-        var droop = new THREE.Group();
-        droop.rotation.z = -0.18 - f * 0.12;
-        var plane = new THREE.Mesh(branchGeo, mat);
-        plane.scale.set(len, len * 0.72, 1);
-        plane.rotation.x = -Math.PI / 2;
-        plane.position.x = len * 0.5;
-        // 松针为 alphaTest 平面，不参与阴影通道，避免高额 depth pass 开销
-        plane.castShadow = false;
-        plane.receiveShadow = false;
-        droop.add(plane);
-        pivot.add(droop);
-        treeGroup.add(pivot);
+        var list = instLists[(l * 5 + m * 11) % instLists.length]; // 深浅变化分组
+        var droopZ = -0.20 - f * 0.12;
+        // 每根枝条两片交叉倾斜的松针面：正面可见针叶宽面，树冠饱满不单薄
+        addBranch(y, a, droopZ, len, 0.94, -1.24, 0.09, list);
+        addBranch(y, a, droopZ, len, 0.84, -1.90, -0.09, list);
       }
     }
+    instLists.forEach(function (list, mi) {
+      if (!list.length) return;
+      var inst = new THREE.InstancedMesh(branchGeo, branchMats[mi], list.length);
+      for (var k = 0; k < list.length; k++) inst.setMatrixAt(k, list[k]);
+      inst.instanceMatrix.needsUpdate = true;
+      inst.frustumCulled = false;
+      inst.castShadow = false;
+      inst.receiveShadow = false;
+      treeGroup.add(inst);
+    });
 
     // 树顶金属五角星
     topStar = new THREE.Mesh(
-      new THREE.ExtrudeGeometry(starShape(0.36, 0.15, 5), {
-        depth: 0.08, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.018, bevelSegments: 2
+      new THREE.ExtrudeGeometry(starShape(0.42, 0.17, 5), {
+        depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2
       }),
       new THREE.MeshStandardMaterial({
         color: 0xE8B84B, metalness: 0.82, roughness: 0.22,
         emissive: 0x8A5E14, emissiveIntensity: 0.45
       })
     );
-    topStar.position.set(0, 2.62, 0);
+    topStar.position.set(0, 3.62, 0);
     topStar.castShadow = true;
     treeGroup.add(topStar);
     var topGlow = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTexture(), transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    topGlow.scale.set(1.5, 1.5, 1);
-    topGlow.position.set(0, 2.62, 0);
+    topGlow.scale.set(1.8, 1.8, 1);
+    topGlow.position.set(0, 3.62, 0);
     treeGroup.add(topGlow);
 
     // 暖色小灯串（分布于树冠，带光晕）
     var glow = glowTexture();
     var lightColors = [0xFFE09A, 0xFFC46B, 0xFFF2D0, 0xF0826B];
-    var lampCount = isMobile ? 26 : 44;
+    var lampCount = isMobile ? 38 : 68;
     for (var q = 0; q < lampCount; q++) {
       var tq = q / lampCount;
-      var ly = -1.9 + tq * 4.1;
-      var lmaxR = 2.6 * Math.pow(1 - tq, 0.85) + 0.25;
+      var ly = -2.15 + tq * 5.35;
+      var lmaxR = 3.1 * Math.pow(1 - tq, 0.92) + 0.20;
       var la = q * 2.39996;
       var lr = lmaxR * (0.88 + (q % 4) * 0.03);
       var col = lightColors[q % lightColors.length];
@@ -483,27 +497,27 @@
     // 雪地底座（接收真实投影）
     var snowTex = makeWrapTexture('dot');
     var ground = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.35, 3.45, 0.22, 64),
+      new THREE.CylinderGeometry(3.95, 4.05, 0.24, 64),
       new THREE.MeshStandardMaterial({ color: 0xF4EEE2, bumpMap: snowTex, bumpScale: 0.02, roughness: 0.92, metalness: 0 })
     );
-    ground.position.y = -2.98;
+    ground.position.y = -3.36;
     ground.receiveShadow = true;
     scene.add(ground);
     var rim = new THREE.Mesh(
-      new THREE.TorusGeometry(3.4, 0.045, 10, 80),
+      new THREE.TorusGeometry(4.0, 0.05, 10, 80),
       new THREE.MeshStandardMaterial({ color: 0xC49A52, metalness: 0.75, roughness: 0.3 })
     );
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = -2.88;
+    rim.position.y = -3.24;
     scene.add(rim);
 
     // 柔和飘雪
     var snowCount = isMobile ? 55 : 110;
     var sPos = new Float32Array(snowCount * 3);
     for (var j = 0; j < snowCount; j++) {
-      sPos[j * 3] = (Math.random() - 0.5) * 12;
-      sPos[j * 3 + 1] = (Math.random() - 0.5) * 7.5;
-      sPos[j * 3 + 2] = (Math.random() - 0.5) * 6;
+      sPos[j * 3] = (Math.random() - 0.5) * 15;
+      sPos[j * 3 + 1] = (Math.random() - 0.5) * 9.5;
+      sPos[j * 3 + 2] = (Math.random() - 0.5) * 7;
     }
     var sGeo = new THREE.BufferGeometry();
     sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
@@ -591,7 +605,7 @@
         for (var k = 0; k < arr.length; k += 3) {
           arr[k + 1] -= 0.007 + (k % 7) * 0.0005;
           arr[k] += Math.sin(t + k) * 0.0014;
-          if (arr[k + 1] < -3.4) arr[k + 1] = 3.6;
+          if (arr[k + 1] < -3.8) arr[k + 1] = 4.8;
         }
         snow.geometry.attributes.position.needsUpdate = true;
       }
