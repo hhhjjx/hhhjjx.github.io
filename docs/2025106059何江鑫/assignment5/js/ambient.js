@@ -42,9 +42,10 @@
   hero.insertBefore(cv, hero.firstChild);
   var ctx = cv.getContext('2d');
   var W = 0, H = 0, dpr = 1, particles = [];
+  var bounds = { W: 0, H: 0 }, birds = [];
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
+    W = bounds.W = hero.clientWidth; H = bounds.H = hero.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var count = W < 640 ? 18 : 34;
@@ -58,6 +59,22 @@
         phase: Math.random() * Math.PI * 2,
         gold: Math.random() < 0.45
       });
+    }
+    // 远飞的墨色飞鸟：三两只缓缓掠过纸面
+    var bc = W < 640 ? 2 : 4;
+    if (birds.length !== bc) {
+      birds = [];
+      for (var b = 0; b < bc; b++) {
+        var goingRight = Math.random() < 0.5;
+        birds.push({
+          x: Math.random() * W,
+          y: H * (0.08 + Math.random() * 0.32),
+          s: 5.5 + Math.random() * 5,
+          v: (0.18 + Math.random() * 0.26) * (goingRight ? 1 : -1),
+          flap: 5 + Math.random() * 2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
     }
   }
   resize();
@@ -90,6 +107,23 @@
       var alpha = 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.phase));
       ctx.fillStyle = p.gold ? 'rgba(201,150,47,' + alpha + ')' : 'rgba(178,58,46,' + (alpha * 0.8) + ')';
       drawStar(p.x, p.y, p.r * 1.9, t * 0.3 + p.phase);
+    }
+    // 墨色飞鸟：两笔翅膀，缓缓扇动
+    ctx.strokeStyle = 'rgba(58,49,40,.34)';
+    ctx.lineCap = 'round';
+    for (var b = 0; b < birds.length; b++) {
+      var bd = birds[b];
+      bd.x += bd.v;
+      if (bd.v > 0 && bd.x > W + 30) { bd.x = -30; bd.y = H * (0.08 + Math.random() * 0.32); }
+      if (bd.v < 0 && bd.x < -30) { bd.x = W + 30; bd.y = H * (0.08 + Math.random() * 0.32); }
+      var wing = Math.sin(t * bd.flap + bd.phase);
+      var s = bd.s, dir = bd.v >= 0 ? 1 : -1;
+      ctx.lineWidth = Math.max(1.1, s * 0.16);
+      ctx.beginPath();
+      ctx.moveTo(bd.x - s * dir, bd.y - wing * s * 0.55);
+      ctx.quadraticCurveTo(bd.x - s * 0.4 * dir, bd.y - s * 0.28 - wing * s * 0.42, bd.x, bd.y);
+      ctx.quadraticCurveTo(bd.x + s * 0.4 * dir, bd.y - s * 0.28 - wing * s * 0.42, bd.x + s * dir, bd.y - wing * s * 0.55);
+      ctx.stroke();
     }
     requestAnimationFrame(starTick);
   }

@@ -32,7 +32,13 @@ git push origin organize-assignments:main
 | 技能表述 | `Skills.md` → 同步到 `index.html` 技能区块 |
 | 新增 / 删除作品 | `index01.html` 卡片、`index02~05.html` 详情、各页上下篇导航，以及 `Readme.md` 目录结构 |
 | 配色 / 字体 / 间距 | `css/style.css` 顶部的 CSS 变量（色板、字体、字阶集中定义） |
-| 交互行为 | `js/main.js` |
+| 交互行为 | `js/main.js`（导航 / 入场 / 筛选 / 复制 / 星星彩蛋） |
+| 首页动态渲染 | `js/ambient.js`（视差、星屑、墨鸟） |
+| 流萤 / 墨涟漪 / 小墨灵 | `js/spirit.js`（首页、`index01`、`index08` 引入） |
+| 小猫接星星 | `js/game.js` + `index.html` 的 `#game` 区块（独立页 `index06.html`） |
+| 3D 环形画廊 | `js/gallery3d.js` + `index.html` 的 `#gallery3d` 区块（独立页 `index07.html`） |
+| 3D 圣诞礼物树 | `js/xmas3d.js` + `index.html` 的 `#xmas` 区块与 `#xmasModal`（独立页 `index08.html` 复用同一脚本） |
+| 灵趣元素样式 | `css/style.css` 末尾「纸上灵趣」一节 |
 
 ## 四、文档索引
 
@@ -50,6 +56,9 @@ git push origin organize-assignments:main
 
 ## 五、已知事项
 
-- 首页 Hero 右侧为纯手作朱砂印章装饰，不使用个人照片；如需更换视觉元素，改 `index.html` 的 `.seal-art` 区块即可。
+- 首页 Hero 右侧为拍立得小猫照片（`assets/cat.jpg`）+ 手写批注 + 朱砂「喵」角标；如需更换照片，替换该文件或改 `index.html` 的 `.polaroid` 区块即可。
 - 邮箱已替换为真实地址 `2662795539@qq.com`，联系区同时展示明文并支持一键复制。
-- 测试基线：Playwright 验证 3 个代表页面零 JS 错误、390px 无溢出、筛选交互正确。改动后应重新跑一遍。
+- 3D 圣诞礼物树已内嵌在首页 `#xmas`（Hero 正下方），`index08.html` 保留为可独立访问的完整版；两处共用 `js/xmas3d.js` 与同一套 DOM id。各页导航的「圣诞树」均指向 `index.html#xmas`。
+- 性能约定：`xmas3d.js` 只在接近视口时初始化、进入视口才逐帧渲染，`gallery3d.js` 同样只在视口内渲染 —— 改这两个脚本时不要退回无条件 `requestAnimationFrame` 循环，否则首页同时跑两个 WebGL 场景会变卡。
+- 灵趣层（流萤 / 墨涟漪 / 小墨灵）挂在 `main` 之下的 `z-index:0` 固定画布，内容层为 `z-index:1`；新增全屏浮层时注意层级不要低于 2。
+- 测试基线：桌面 1280×900 与 390px 窄屏下全部页面零 JS 错误、无横向溢出；首页需验证圣诞树可拖拽旋转 / 俯仰、点击礼物盒弹出弹窗、滚出视口后渲染休眠。改动后应重新跑一遍。

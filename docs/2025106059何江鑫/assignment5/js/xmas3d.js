@@ -102,6 +102,8 @@
     if (giftObjs[openGiftIdx]) giftObjs[openGiftIdx].openT = 0;
   }
   document.getElementById('xmClose').addEventListener('click', closeModal);
+  var xmStay = document.getElementById('xmStay');
+  if (xmStay) xmStay.addEventListener('click', closeModal);
   document.getElementById('xmLink').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) {
@@ -143,7 +145,7 @@
   var TILT_MIN = -0.12, TILT_MAX = 0.78;
   var CAM_DIST = 12.6, CAM_TARGET_Y = 0.35;
   var raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
-  function getHeight() { return window.innerWidth <= 768 ? 480 : 620; }
+  function getHeight() { return canvas.clientHeight || (window.innerWidth <= 768 ? 480 : 620); }
 
   if (!has3d) {
     canvas.classList.add('is-hidden');
@@ -156,7 +158,23 @@
     setCurrent(0, false);
     return;
   }
-  init3d();
+  // 延迟到圣诞树接近视口时再初始化，避免拖慢首页首屏；之后仅在树可见时才逐帧渲染
+  var booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    init3d();
+  }
+  if ('IntersectionObserver' in window) {
+    var bootIo = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) { bootIo.disconnect(); boot(); break; }
+      }
+    }, { rootMargin: '520px 0px' });
+    bootIo.observe(shell);
+  } else {
+    boot();
+  }
 
   /* ---------- 程序化贴图 ---------- */
 
@@ -586,11 +604,14 @@
       renderer.setSize(w, h, false);
     });
 
-    /* ---------- 渲染循环 ---------- */
-    var t0 = performance.now();
-    function tick(now) {
-      requestAnimationFrame(tick);
-      var t = (now - t0) / 1000;
+    /* ---------- 渲染循环：只在圣诞树可见时逐帧绘制，离开视口自动休眠 ---------- */
+    var t = 0, lastNow = 0, onScreen = true, running = false;
+    function frame(now) {
+      if (!onScreen) { running = false; return; }
+      var dt = (now - lastNow) / 1000;
+      lastNow = now;
+      if (dt > 0.1) dt = 0.1; // 切回页面 / 重新可见时不跳帧
+      t += dt;
       if (autoSpin && !dragging && now > pauseSpinUntil) targetRotY += 0.0018;
       rotY += (targetRotY - rotY) * 0.10;
       treeGroup.rotation.y = rotY;
@@ -627,8 +648,22 @@
         snow.geometry.attributes.position.needsUpdate = true;
       }
       renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    function wake() {
+      if (running) return;
+      running = true;
+      lastNow = performance.now();
+      requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) {
+      var visIo = new IntersectionObserver(function (es) {
+        onScreen = es[0].isIntersecting;
+        if (onScreen) wake();
+      }, { threshold: 0.02 });
+      visIo.observe(shell);
     }
     setCurrent(0, false);
-    tick(performance.now());
+    wake();
   }
 })();

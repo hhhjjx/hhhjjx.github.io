@@ -245,9 +245,67 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
   .nav-links{padding:8px 16px}
 }
 
+/* ============================================================
+   纸上灵趣 · 让手绘纸面"活"起来的细节层
+   ============================================================ */
+/* 内容层浮于流萤画布之上，流萤只在纸面与卡片间隙里游走 */
+main{position:relative;z-index:1}
+.site-footer{position:relative;z-index:1}
+.spirit-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* 旧纸边柔和的暗角 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 0%,transparent 58%,rgba(58,49,40,.05) 100%);
+}
+
+/* 小墨灵：跟着指针的墨滴精灵 */
+.ink-spirit{
+  position:fixed;left:0;top:0;width:32px;height:28px;z-index:30;
+  pointer-events:none;opacity:0;transition:opacity .6s ease;will-change:transform;
+  filter:drop-shadow(0 3px 4px rgba(58,49,40,.22));
+}
+.ink-spirit.awake{opacity:.92}
+.ink-spirit svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 70%}
+.ink-spirit .is-eyes{transform-box:fill-box;transform-origin:center;animation:spiritBlink 4.8s infinite}
+@keyframes spiritBlink{0%,9%,11%,52%,54%,100%{transform:scaleY(1)}10%,53%{transform:scaleY(.1)}}
+.ink-spirit.sleep .is-eyes{animation:none;transform:scaleY(.12)}
+.ink-spirit.hop svg{animation:spiritHop .4s cubic-bezier(.3,1.3,.5,1)}
+@keyframes spiritHop{
+  0%{transform:scale(1,1)}
+  35%{transform:scale(1.1,.86)}
+  70%{transform:scale(.94,1.1)}
+  100%{transform:scale(1,1)}
+}
+
+/* 章节标题：毛笔笔触从左向右"写"出来 */
+.section-head.reveal h2::after{
+  transform:rotate(-1deg) scaleX(0);transform-origin:left 60%;
+  transition:transform 1s cubic-bezier(.16,.84,.28,1) .2s;
+}
+.section-head.reveal.in h2::after{transform:rotate(-1deg) scaleX(1)}
+
+/* 章节序号圆印：悬停时像被盖了一下 */
+.section-head .sec-no{transition:transform .35s cubic-bezier(.2,.8,.3,1),background .3s,color .3s}
+.section-head:hover .sec-no{background:var(--seal);color:var(--paper);transform:rotate(9deg) scale(1.06)}
+
+/* 远山 · 宣纸水墨过渡带 */
+.ink-ridge{position:relative;height:150px;margin:-34px 0 -50px;overflow:hidden;pointer-events:none}
+.ink-ridge svg{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block}
+.ink-ridge .mist{
+  position:absolute;left:-10%;width:64%;height:44px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(251,247,239,.95) 0%,rgba(251,247,239,.55) 45%,rgba(251,247,239,0) 72%);
+  filter:blur(2px);opacity:.9;
+}
+.ink-ridge .m1{bottom:20px;animation:mistDrift 38s ease-in-out infinite alternate}
+.ink-ridge .m2{bottom:58px;width:48%;opacity:.65;animation:mistDrift 56s ease-in-out infinite alternate-reverse}
+@keyframes mistDrift{0%{transform:translateX(0)}100%{transform:translateX(72vw)}}
+@media(max-width:768px){.ink-ridge{height:92px;margin:-18px 0 -30px}}
+
 /* ---------- 减少动态效果（无障碍） ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .section-head.reveal h2::after{transform:rotate(-1deg) scaleX(1)}
+  .ink-spirit{display:none}
 }

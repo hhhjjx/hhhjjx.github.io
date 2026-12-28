@@ -155,6 +155,7 @@
     btnMode.textContent = '切换平面画廊';
     btnZoom.classList.remove('is-hidden');
     if (renderer) { renderer.setSize(canvas.clientWidth || 960, getHeight()); }
+    if (wakeGallery) wakeGallery();
   }
   btnMode.addEventListener('click', function () {
     if (!has3d) return;
@@ -169,6 +170,7 @@
   } catch (e) { has3d = false; }
 
   var renderer, scene, camera, group, panels = [];
+  var wakeGallery = null; // 视口可见时唤醒渲染循环
   function getHeight() { return window.innerWidth <= 768 ? 360 : 460; }
 
   if (!has3d || reduceMotion) {
@@ -347,15 +349,29 @@
       renderer.setSize(w, h, false);
     });
 
-    /* ---------- 渲染循环 ---------- */
-    function tick() {
-      requestAnimationFrame(tick);
-      if (mode !== '3d') return;
+    /* ---------- 渲染循环：仅当展厅在视口内时逐帧绘制，滚出后自动休眠 ---------- */
+    var onScreen = true, running = false;
+    function frame() {
+      if (!onScreen || mode !== '3d') { running = false; return; }
       angle += (targetAngle - angle) * 0.12;
       group.rotation.y = angle;
       renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    function wake() {
+      if (running || mode !== '3d') return;
+      running = true;
+      requestAnimationFrame(frame);
+    }
+    wakeGallery = wake;
+    if ('IntersectionObserver' in window) {
+      var visIo = new IntersectionObserver(function (es) {
+        onScreen = es[0].isIntersecting;
+        if (onScreen) wake();
+      }, { threshold: 0.02 });
+      visIo.observe(shell);
     }
     updateInfo();
-    tick();
+    wake();
   }
 })();

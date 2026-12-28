@@ -258,8 +258,76 @@
   .lb-nav{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:28px;line-height:1}
   .lb-prev{left:16px}.lb-next{right:16px}
 
+  /* ---------- 圣诞礼物树（3D 交互，首页直嵌） ---------- */
+  .xmas-zone{position:relative}
+  .xmas-wrap{max-width:1000px;margin:0 auto 20px}
+  .xmas-shell{
+    position:relative;border:1px solid #3a3128;border-radius:var(--radius);
+    background:radial-gradient(ellipse at 50% 32%,#3c4b3d 0%,#26332a 48%,#18211c 100%);
+    box-shadow:0 18px 42px rgba(24,33,28,.35);overflow:hidden;touch-action:pan-y;
+  }
+  #xmasCanvas{display:block;width:100%;height:620px;cursor:grab;touch-action:none}
+  #xmasCanvas:active{cursor:grabbing}
+  .xmas-hint{position:absolute;left:14px;top:14px;z-index:3;font-size:var(--fs-6);color:#efe5d2;background:rgba(24,33,28,.62);border:1px solid rgba(244,237,224,.25);border-radius:99px;padding:5px 13px;pointer-events:none}
+  .xmas-viewtag{position:absolute;right:14px;top:14px;z-index:3;font-family:var(--serif);font-size:var(--fs-6);color:#f0d79a;background:rgba(24,33,28,.62);border:1px solid rgba(240,215,154,.45);border-radius:99px;padding:4px 12px;pointer-events:none}
+  .xmas-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,215,154,.6);background:rgba(24,33,28,.65);color:#f0d79a;font-size:24px;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+  .xmas-arrow:hover{background:#C9962F;color:#18211c;border-color:#C9962F}
+  .xmas-arrow.prev{left:14px}.xmas-arrow.next{right:14px}
+  .xmas-info{padding:16px 24px;background:var(--paper-2);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .xmas-info .xi-label{font-family:var(--serif);font-size:var(--fs-6);color:var(--seal);letter-spacing:.12em;white-space:nowrap}
+  .xmas-info .xi-cur{flex:1;min-width:180px;font-size:var(--fs-4);color:var(--ink)}
+  .xmas-info .xi-tip{font-size:var(--fs-6);color:var(--muted)}
+  .xmas-dots{display:flex;gap:8px;justify-content:center;padding:14px 0 4px}
+  .xmas-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--seal);background:transparent;cursor:pointer;padding:0;transition:all .25s}
+  .xmas-dot.active{background:var(--seal);transform:scale(1.3)}
+  .xmas-flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding:24px}
+  .xmas-flat-card{
+    position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 18px 20px;cursor:pointer;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .25s,box-shadow .25s;
+    font-family:inherit;color:inherit;
+  }
+  .xmas-flat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+  .xfc-ribbon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:16px;height:100%;background:rgba(178,58,46,.14)}
+  .xfc-ribbon::before{content:"";position:absolute;left:0;right:0;top:44%;height:16px;background:rgba(178,58,46,.14)}
+  .xfc-glyph{font-family:var(--serif);font-size:46px;color:var(--seal);opacity:.85;position:relative;z-index:1}
+  .xfc-no{font-size:var(--fs-6);color:var(--muted);position:relative;z-index:1}
+  .xfc-title{font-size:var(--fs-4);color:var(--ink);position:relative;z-index:1}
+  .xfc-cat{font-size:var(--fs-6);color:var(--seal);position:relative;z-index:1}
+  .xmas-note{max-width:1000px;margin:0 auto;padding:18px 24px;font-size:var(--fs-5);color:var(--muted)}
+  .xmas-note h3{font-size:var(--fs-4);color:var(--ink);margin-bottom:8px}
+  /* 礼物打开弹窗 */
+  .xmas-modal{position:fixed;inset:0;z-index:200;background:rgba(30,36,28,.9);display:flex;align-items:center;justify-content:center;padding:56px 64px}
+  .xmas-modal[hidden]{display:none}
+  .xm-card{
+    max-width:560px;width:100%;background:var(--paper);border:2px solid var(--seal);
+    border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.45);padding:26px 30px 30px;
+    position:relative;text-align:center;animation:popIn .32s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
+  .xm-ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--seal);color:var(--paper);font-family:var(--serif);font-size:var(--fs-6);letter-spacing:.16em;padding:5px 20px;border-radius:99px}
+  .xm-media{height:200px;display:grid;place-items:center;margin-bottom:18px;position:relative;
+    background:linear-gradient(135deg,#fbf7ef,#eee3cc);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .xm-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .xm-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(178,58,46,.9);color:var(--paper);font-family:var(--serif);font-size:var(--fs-5);padding:8px 18px;border-radius:99px}
+  .xm-glyph{font-family:var(--serif);font-size:96px;color:var(--seal);opacity:.8}
+  .xm-cat{font-size:var(--fs-6);color:var(--seal);letter-spacing:.12em}
+  .xm-card h2{font-size:var(--fs-2);margin:7px 0 10px}
+  .xm-card p{font-size:var(--fs-5);color:var(--muted);margin:0 0 22px;line-height:1.7}
+  .xm-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .xm-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);font-size:22px;cursor:pointer;line-height:1;transition:all .2s}
+  .xm-close:hover{background:var(--seal);color:var(--paper);border-color:var(--seal)}
+
   @media(max-width:768px){
     .game-shell{padding:12px}
+    #xmasCanvas{height:480px}
+    .xmas-hint{font-size:11px;padding:4px 10px;left:10px;top:10px}
+    .xmas-arrow{width:38px;height:38px;font-size:20px}
+    .xmas-info{padding:14px 16px}
+    .xmas-modal{padding:52px 14px}
+    .xm-card{padding:22px 20px 24px}
+    .xm-media{height:160px}
+    .xm-glyph{font-size:72px}
     .hud{gap:8px 12px}
     .hud .hud-item b{font-size:var(--fs-4)}
     .overlay .seal-big{width:62px;height:62px;font-size:24px;margin-bottom:12px}
@@ -285,9 +353,9 @@
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html" class="active" data-section="top">简历</a>
       <a href="index01.html">作品集</a>
+      <a href="#xmas" data-section="xmas">圣诞树</a>
       <a href="#game" data-section="game">玩一玩</a>
       <a href="#gallery3d" data-section="gallery3d">3D 展厅</a>
-      <a href="index08.html">圣诞树</a>
       <a href="#contact" data-section="contact">联系</a>
     </nav>
     <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">☰</button>
@@ -314,7 +382,7 @@
           <a class="btn btn-primary" href="index01.html">浏览作品集 →</a>
           <a class="btn btn-ghost" href="#game">玩小游戏 ✦</a>
           <a class="btn btn-ghost" href="#gallery3d">逛 3D 展厅</a>
-          <a class="btn btn-ghost" href="index08.html">拆圣诞礼物</a>
+          <a class="btn btn-ghost" href="#xmas">拆圣诞礼物 ✦</a>
         </div>
       </div>
       <div class="hero-art reveal">
@@ -330,6 +398,54 @@
           <span class="seal-mini" aria-hidden="true">喵</span>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- 远山 · 雾岚：宣纸水墨的留白过渡 -->
+  <div class="ink-ridge" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8C8172" stop-opacity=".26"/>
+          <stop offset="1" stop-color="#8C8172" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4d4237" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#4d4237" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#ridgeBack)" d="M0,160 L0,92 C90,78 150,50 236,58 C322,66 372,98 466,92 C560,86 596,42 700,38 C802,36 846,84 946,90 C1038,96 1080,58 1164,56 C1244,54 1316,84 1382,94 C1410,98 1430,100 1440,98 L1440,160 Z"/>
+      <path fill="url(#ridgeFront)" d="M0,160 L0,118 C96,104 162,86 262,92 C362,98 424,118 522,112 C618,106 660,78 762,74 C852,70 892,104 982,110 C1078,116 1132,90 1222,90 C1312,90 1384,106 1440,116 L1440,160 Z"/>
+    </svg>
+    <span class="mist m1"></span>
+    <span class="mist m2"></span>
+  </div>
+
+  <!-- 圣诞礼物树（写实 3D · 直接嵌在首页） -->
+  <section class="section wrap play-zone xmas-zone" id="xmas" data-nav-section aria-label="3D 圣诞礼物树">
+    <span class="doodle star" style="top:30px;right:5%;font-size:24px" aria-hidden="true">✦</span>
+    <span class="doodle star" style="top:84px;left:1%;font-size:16px;color:var(--muted);animation-delay:1.4s" aria-hidden="true">✧</span>
+    <div class="section-head reveal"><span class="sec-no">礼</span><h2>圣诞礼物树</h2><span class="en">3D Gift Tree</span></div>
+    <p class="section-tip reveal">↓ 一棵写实的立体圣诞树直接长在首页：拖拽旋转、上下俯仰，点开枝头的礼物盒，拆出我的 8 份作品</p>
+    <div class="xmas-wrap reveal">
+      <div class="xmas-shell" id="xmasShell">
+        <span class="xmas-hint" id="xmasHint">↔ 拖拽旋转 · ↕ 俯仰视角 · 点击礼物盒</span>
+        <span class="xmas-viewtag" id="xmasViewtag">3D 模式</span>
+        <canvas id="xmasCanvas" aria-label="3D 圣诞礼物树，可拖拽旋转"></canvas>
+        <button class="xmas-arrow prev" id="xmasPrev" aria-label="上一份礼物">‹</button>
+        <button class="xmas-arrow next" id="xmasNext" aria-label="下一份礼物">›</button>
+        <div class="xmas-flat is-hidden" id="xmasFlat" aria-label="平面礼物墙"></div>
+        <div class="xmas-info" id="xmasInfo">
+          <span class="xi-label">圣诞礼物</span>
+          <span class="xi-cur" id="xmasCurrent">01 · 《活着》一分钟解读</span>
+          <span class="xi-tip">共 8 份作品 · 点击礼物盒打开</span>
+        </div>
+      </div>
+      <div class="xmas-dots" id="xmasDots" role="tablist" aria-label="选择礼物"></div>
+    </div>
+    <div class="paper-card xmas-note reveal">
+      <h3>关于这棵礼物树</h3>
+      <p>用 Three.js 原生写实渲染：松针枝条分层螺旋排布，以实例化渲染合并绘制调用，配合 PBR 材质、真实投影与雪地接触阴影。树顶立体五角星、枝头暖光灯串与飘雪营造圣诞夜氛围；8 只带包装纸纹理、缎带与蝴蝶结的礼盒按比例挂在枝梢，点开即弹出对应作品（四次课程作业 + 四件 AI 创作）。支持鼠标 / 触摸拖拽旋转与上下俯仰，←→ 切换礼物、↑↓ 调整视角。为了首页依旧轻快，它只在进入视口时逐帧渲染，滚出后自动休眠；设备不支持 WebGL 时降级为平面礼物墙。</p>
     </div>
   </section>
 
@@ -545,6 +661,22 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="下一件">›</button>
 </div>
 
+<!-- 礼物打开弹窗：圣诞树拆礼物 -->
+<div class="xmas-modal" id="xmasModal" role="dialog" aria-modal="true" aria-label="礼物内容" hidden>
+  <button class="xm-close" id="xmClose" aria-label="关闭">×</button>
+  <div class="xm-card">
+    <span class="xm-ribbon">✦ 拆开一份礼物 ✦</span>
+    <div class="xm-media" id="xmMedia"></div>
+    <div class="xm-cat" id="xmCat"></div>
+    <h2 id="xmTitle"></h2>
+    <p id="xmDesc"></p>
+    <div class="xm-actions">
+      <a class="btn btn-primary" id="xmLink" href="index02.html">查看作品详情 →</a>
+      <button class="btn btn-ghost" id="xmStay">继续逛树</button>
+    </div>
+  </div>
+</div>
+
 <button class="btn btn-primary" data-to-top style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .3s" aria-label="返回顶部">↑ 顶部</button>
 
 <footer class="site-footer">
@@ -555,7 +687,9 @@
 <script src="js/main.js"></script>
 <script src="js/ambient.js"></script>
 <script src="js/vendor/three.min.js"></script>
+<script src="js/xmas3d.js"></script>
 <script src="js/gallery3d.js"></script>
 <script src="js/game.js"></script>
+<script src="js/spirit.js"></script>
 </body>
 </html>
