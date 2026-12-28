@@ -138,6 +138,10 @@
 
   var renderer, scene, camera, treeGroup, giftObjs = [], starSprites = [], snow, topStar;
   var targetRotY = 0, rotY = 0, autoSpin = !reduceMotion, pauseSpinUntil = 0;
+  // 相机俯仰（弧度）：0 = 平视，正值 = 升高俯视，负值 = 略仰视
+  var tilt = 0.12, tiltTarget = 0.12;
+  var TILT_MIN = -0.12, TILT_MAX = 0.78;
+  var CAM_DIST = 12.6, CAM_TARGET_Y = 0.35;
   var raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
   function getHeight() { return window.innerWidth <= 768 ? 480 : 620; }
 
@@ -163,8 +167,8 @@
     var g = c.getContext('2d');
     g.clearRect(0, 0, c.width, c.height);
     // 主枝
-    g.strokeStyle = '#4A3828';
-    g.lineWidth = 7;
+    g.strokeStyle = '#3A3520';
+    g.lineWidth = 4.5;
     g.lineCap = 'round';
     g.beginPath();
     g.moveTo(14, 160);
@@ -357,8 +361,11 @@
     }
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(46, (canvas.clientWidth || 960) / getHeight(), 0.1, 100);
-    camera.position.set(0, 0.45, 12.6);
-    camera.lookAt(0, 0.35, 0);
+    function applyCamera() {
+      camera.position.set(0, CAM_TARGET_Y + Math.sin(tilt) * CAM_DIST, Math.cos(tilt) * CAM_DIST);
+      camera.lookAt(0, CAM_TARGET_Y, 0);
+    }
+    applyCamera();
 
     // 光照：半球环境光 + 主平行光（投影）+ 暖色补光
     scene.add(new THREE.HemisphereLight(0xFFF6E2, 0x2B241B, 0.72));
@@ -526,14 +533,20 @@
     }));
     scene.add(snow);
 
-    /* ---------- 拖拽旋转 ---------- */
-    var dragging = false, moved = false, startX = 0, startRot = 0;
-    function down(x) { dragging = true; moved = false; startX = x; startRot = targetRotY; autoSpin = false; }
-    function move(x) {
+    /* ---------- 拖拽旋转（水平转动 + 垂直俯仰） ---------- */
+    var dragging = false, moved = false, startX = 0, startY = 0, startRot = 0, startTilt = 0;
+    function down(x, y) {
+      dragging = true; moved = false;
+      startX = x; startY = y;
+      startRot = targetRotY; startTilt = tiltTarget;
+      autoSpin = false;
+    }
+    function move(x, y) {
       if (!dragging) return;
-      var dx = x - startX;
-      if (Math.abs(dx) > 6) moved = true;
+      var dx = x - startX, dy = y - startY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
       targetRotY = startRot + dx * 0.008;
+      tiltTarget = Math.max(TILT_MIN, Math.min(TILT_MAX, startTilt + dy * 0.0045));
     }
     function up(x, y) {
       if (!dragging) return;
@@ -541,14 +554,14 @@
       if (!moved) pick(x, y);
       else pauseSpinUntil = performance.now() + 3500;
     }
-    canvas.addEventListener('mousedown', function (e) { down(e.clientX); });
-    window.addEventListener('mousemove', function (e) { move(e.clientX); });
+    canvas.addEventListener('mousedown', function (e) { down(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); });
     window.addEventListener('mouseup', function (e) { if (dragging) up(e.clientX, e.clientY); });
-    canvas.addEventListener('touchstart', function (e) { if (e.touches[0]) down(e.touches[0].clientX); }, { passive: true });
+    canvas.addEventListener('touchstart', function (e) { if (e.touches[0]) down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     canvas.addEventListener('touchmove', function (e) {
-      if (e.touches[0]) { move(e.touches[0].clientX); e.preventDefault(); }
+      if (e.touches[0]) { move(e.touches[0].clientX, e.touches[0].clientY); e.preventDefault(); }
     }, { passive: false });
-    canvas.addEventListener('touchend', function (e) { if (e.changedTouches[0]) up(e.changedTouches[0].clientX); }, { passive: true });
+    canvas.addEventListener('touchend', function (e) { if (e.changedTouches[0]) up(e.changedTouches[0].clientX, e.changedTouches[0].clientY); }, { passive: true });
 
     document.getElementById('xmasPrev').addEventListener('click', function () { setCurrent(current - 1, true); });
     document.getElementById('xmasNext').addEventListener('click', function () { setCurrent(current + 1, true); });
@@ -558,9 +571,11 @@
       return r.top < window.innerHeight * 0.9 && r.bottom > window.innerHeight * 0.1;
     }
     document.addEventListener('keydown', function (e) {
-      if (modal.hidden && inView() && !reduceMotion) {
+      if (modal.hidden && inView()) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); setCurrent(current - 1, true); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); setCurrent(current + 1, true); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); tiltTarget = Math.min(TILT_MAX, tiltTarget + 0.09); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); tiltTarget = Math.max(TILT_MIN, tiltTarget - 0.09); }
       }
     });
 
@@ -579,6 +594,8 @@
       if (autoSpin && !dragging && now > pauseSpinUntil) targetRotY += 0.0018;
       rotY += (targetRotY - rotY) * 0.10;
       treeGroup.rotation.y = rotY;
+      tilt += (tiltTarget - tilt) * 0.10;
+      applyCamera();
       topStar.rotation.z = Math.sin(t * 1.1) * 0.05;
       topStar.rotation.y = t * 0.5;
       // 灯串呼吸闪烁
